@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Training outputs
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.keras
+runs/
+wandb/
+
+# Datasets
+data/
+datasets/
+*.pkl
+*.pickle
+*.csv
+
+# System
+.DS_Store
+Thumbs.db
