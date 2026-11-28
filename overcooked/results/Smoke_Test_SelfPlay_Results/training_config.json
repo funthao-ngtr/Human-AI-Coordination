@@ -1,0 +1,13 @@
+{
+  "method": "PPO Self-play",
+  "layout": "cramped_room",
+  "iterations": 2,
+  "num_workers": 2,
+  "num_gpus": 1,
+  "train_batch_size": 800,
+  "sgd_minibatch_size": 800,
+  "tensorflow": "2.12.0",
+  "ray": "2.2.0",
+  "numpy": "1.23.5",
+  "purpose": "smoke test only; not full reproduction"
+}

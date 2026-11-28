@@ -1,0 +1,39 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/ray/_private/runtime_env/context.py:69: DeprecationWarning: invalid escape sequence '\ '
+  passthrough_args = [s.replace(" ", "\ ") for s in passthrough_args]
+2026-11-27 17:17:35.762362: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-27 17:17:36.672310: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/tensorflow/lite/python/util.py:52: DeprecationWarning: jax.xla_computation is deprecated. Please use the AOT APIs.
+  from jax import xla_computation as _xla_computation
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/ray/air/_internal/remote_storage.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/pkg_resources/__init__.py:3146: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm.py:1716: DeprecationWarning: invalid escape sequence '\|'
+  """Adds a new policy to this Algorithm.
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/ray/rllib/algorithms/algorithm_config.py:2031: DeprecationWarning: invalid escape sequence '\ '
+  """Compiles complete multi-agent config (dict) from the information in `self`.
+/kaggle/working/.venv_overcooked_ppo_smoke/lib/python3.10/site-packages/ray/rllib/offline/estimators/doubly_robust.py:29: DeprecationWarning: invalid escape sequence '\p'
+  """The Doubly Robust estimator.
+[PATCH] TrainingCallbacks.on_train_result supports Ray 2.2 algorithm keyword
+WARNING - PPO RLLib - No observers have been added to this run
+INFO - PPO RLLib - Running command 'main'
+INFO - PPO RLLib - Started
+2026-11-27 17:17:54.940893: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1635] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 13756 MB memory:  -> device: 0, name: Tesla T4, pci bus id: 0000:00:04.0, compute capability: 7.5
+2026-11-27 17:17:54.944134: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1635] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 13756 MB memory:  -> device: 1, name: Tesla T4, pci bus id: 0000:00:05.0, compute capability: 7.5
+2026-11-27 17:17:55.244264: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:353] MLIR V1 optimization pass is not enabled
+2026-11-27 17:17:55.461420: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:424] Loaded cuDNN version 8600
+2026-11-27 17:17:56.632973: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo/lr/Assign' id:337 op device:{requested: '', assigned: ''} def:{{{node ppo/lr/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false](ppo/lr, ppo/lr/Initializer/initial_value)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+2026-11-27 17:17:57.542088: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo/ppo/dense_4/bias/Adam_1/Assign' id:1286 op device:{requested: '', assigned: ''} def:{{{node ppo/ppo/dense_4/bias/Adam_1/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false](ppo/ppo/dense_4/bias/Adam_1, ppo/ppo/dense_4/bias/Adam_1/Initializer/zeros)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+2026-11-27 17:17:58.459730: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo//ppo/dense_4/bias/Adam_1/Assign' id:2524 op device:{requested: '/device:GPU:0', assigned: ''} def:{{{node ppo//ppo/dense_4/bias/Adam_1/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false, _device="/device:GPU:0"](ppo//ppo/dense_4/bias/Adam_1, ppo//ppo/dense_4/bias/Adam_1/Initializer/zeros)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+2026-11-27 17:17:58.729610: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1635] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 13756 MB memory:  -> device: 0, name: Tesla T4, pci bus id: 0000:00:04.0, compute capability: 7.5
+2026-11-27 17:17:58.731591: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1635] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 13756 MB memory:  -> device: 1, name: Tesla T4, pci bus id: 0000:00:05.0, compute capability: 7.5
+2026-11-27 17:17:59.745919: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo/lr/Assign' id:337 op device:{requested: '', assigned: ''} def:{{{node ppo/lr/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false](ppo/lr, ppo/lr/Initializer/initial_value)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+2026-11-27 17:18:00.646543: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo/ppo/dense_4/bias/Adam_1/Assign' id:1286 op device:{requested: '', assigned: ''} def:{{{node ppo/ppo/dense_4/bias/Adam_1/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false](ppo/ppo/dense_4/bias/Adam_1, ppo/ppo/dense_4/bias/Adam_1/Initializer/zeros)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+2026-11-27 17:18:01.333234: W tensorflow/c/c_api.cc:300] Operation '{name:'ppo//ppo/dense_4/bias/Adam_1/Assign' id:2524 op device:{requested: '/device:GPU:0', assigned: ''} def:{{{node ppo//ppo/dense_4/bias/Adam_1/Assign}} = AssignVariableOp[_has_manual_control_dependencies=true, dtype=DT_FLOAT, validate_shape=false, _device="/device:GPU:0"](ppo//ppo/dense_4/bias/Adam_1, ppo//ppo/dense_4/bias/Adam_1/Initializer/zeros)}}' was changed by setting attribute after it was run by a session. This mutation will have no effect, and will trigger an error in the future. Either don't modify nodes after running them or create a new session.
+INFO - PPO RLLib - Result: {'average_sparse_reward': 0.0, 'average_total_reward': 27.43834364946398}
+INFO - PPO RLLib - Completed after 0:00:27
