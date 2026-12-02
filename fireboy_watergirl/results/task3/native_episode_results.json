@@ -1,0 +1,469 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "steps": 410,
+      "expected_steps": 410,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 45.0,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 2.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "exit": 6.0,
+        "gem_budget": 2.0,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "normal"
+    },
+    {
+      "level": 2,
+      "steps": 320,
+      "expected_steps": 320,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Good",
+      "return_": 36.8,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 0.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "exit": 6.0,
+        "gem_budget": 0.8,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 0.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "normal"
+    },
+    {
+      "level": 3,
+      "steps": 197,
+      "expected_steps": 197,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 44.0,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 0.0,
+        "interaction": 1.0,
+        "cooperation": 0.0,
+        "exit": 6.0,
+        "gem_budget": 2.0,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "normal"
+    },
+    {
+      "level": 4,
+      "steps": 406,
+      "expected_steps": 406,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 45.5,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 2.0,
+        "interaction": 0.5,
+        "cooperation": 0.0,
+        "exit": 6.0,
+        "gem_budget": 2.0,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "normal"
+    },
+    {
+      "level": 5,
+      "steps": 441,
+      "expected_steps": 441,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 45.0,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 0.0,
+        "interaction": 0.0,
+        "cooperation": 2.0,
+        "exit": 6.0,
+        "gem_budget": 2.0,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    },
+    {
+      "level": 6,
+      "steps": 2449,
+      "expected_steps": 2449,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 47.5,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 2.0,
+        "interaction": 0.5,
+        "cooperation": 2.0,
+        "exit": 6.0,
+        "gem_budget": 1.9999999999999996,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    },
+    {
+      "level": 7,
+      "steps": 1400,
+      "expected_steps": 1400,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Good",
+      "return_": 42.33333333333333,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 1.0,
+        "interaction": 0.0,
+        "cooperation": 4.0,
+        "exit": 6.0,
+        "gem_budget": 1.3333333333333333,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 0.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    },
+    {
+      "level": 8,
+      "steps": 539,
+      "expected_steps": 539,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 44.0,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 0.0,
+        "interaction": 1.0,
+        "cooperation": 0.0,
+        "exit": 6.0,
+        "gem_budget": 2.0,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    },
+    {
+      "level": 9,
+      "steps": 2547,
+      "expected_steps": 2547,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 48.0,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 2.0,
+        "interaction": 1.0,
+        "cooperation": 2.0,
+        "exit": 6.0,
+        "gem_budget": 1.9999999999999996,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    },
+    {
+      "level": 10,
+      "steps": 1864,
+      "expected_steps": 1864,
+      "success": true,
+      "terminated": true,
+      "truncated": false,
+      "deaths": 0,
+      "grade": "Perfect",
+      "return_": 49.5,
+      "components": {
+        "progress": 0.0,
+        "subgoal": 2.0,
+        "interaction": 0.5,
+        "cooperation": 4.0,
+        "exit": 6.0,
+        "gem_budget": 1.9999999999999998,
+        "gray_first": 0.0,
+        "success": 30.0,
+        "perfect": 5.0,
+        "death": 0.0,
+        "retry": 0.0
+      },
+      "reward_mode": "v3_no_gray"
+    }
+  ],
+  "timeout": "pass",
+  "death": "pass",
+  "repeated_reset": "pass",
+  "random_smoke": [
+    {
+      "level": 1,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 1,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 1,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 2,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 2,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 2,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 3,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 3,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 3,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 4,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 4,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 4,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 5,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 5,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 5,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 6,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 6,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 6,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 7,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 7,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 7,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 8,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 8,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 8,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 9,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 9,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 9,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 10,
+      "seed": 0,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 10,
+      "seed": 1,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    },
+    {
+      "level": 10,
+      "seed": 2,
+      "steps": 40,
+      "reason": "timeout",
+      "return_": 0.0
+    }
+  ]
+}

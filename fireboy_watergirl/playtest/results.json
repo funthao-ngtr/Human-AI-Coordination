@@ -1,0 +1,115 @@
+{
+  "backend": "Rect shim",
+  "levels": [
+    {
+      "level": 1,
+      "original": 2,
+      "split": "train",
+      "name": "Basic Navigation",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 410,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 2,
+      "original": 3,
+      "split": "train",
+      "name": "Independent Routes",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 320,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 3,
+      "original": 6,
+      "split": "train",
+      "name": "Mirror Chambers",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 197,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 4,
+      "original": 8,
+      "split": "train",
+      "name": "Reservoir Split",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 406,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 5,
+      "original": 1,
+      "split": "train",
+      "name": "Reference Temple I - Relay",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 441,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 6,
+      "original": 7,
+      "split": "train",
+      "name": "Loopback Temple",
+      "smoke": "pass",
+      "completion": "smoke only",
+      "steps": 1,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 7,
+      "original": 11,
+      "split": "train",
+      "name": "Central Lift",
+      "smoke": "pass",
+      "completion": "smoke only",
+      "steps": 1,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 8,
+      "original": 15,
+      "split": "train",
+      "name": "Team Synchronization",
+      "smoke": "pass",
+      "completion": "completed",
+      "steps": 539,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 9,
+      "original": 12,
+      "split": "test",
+      "name": "Color Network",
+      "smoke": "pass",
+      "completion": "smoke only",
+      "steps": 1,
+      "deaths": 0,
+      "error": null
+    },
+    {
+      "level": 10,
+      "original": 14,
+      "split": "test",
+      "name": "Supreme Cross Temple",
+      "smoke": "pass",
+      "completion": "smoke only",
+      "steps": 1,
+      "deaths": 0,
+      "error": null
+    }
+  ]
+}

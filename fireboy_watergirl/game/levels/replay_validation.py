@@ -10,7 +10,7 @@ if a.rect_shim:
     sys.path.insert(0,str(root/'playtest'))
     from rect_test_shim import Rect
     m=types.ModuleType('pygame');m.Rect=Rect;sys.modules['pygame']=m
-from env.firewater_env import FireWaterEnv
+from environment.legacy.firewater_env import FireWaterEnv
 records=json.loads(Path(__file__).with_name('validation_runs.json').read_text())
 failures=[]
 for row in records['levels']:

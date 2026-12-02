@@ -1,0 +1,17 @@
+{
+  "original_zip": "Human-AI-Coordination.zip",
+  "unchanged_sha256": {
+    "game/levels/level_01.json": "9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d",
+    "game/levels/level_02.json": "739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97",
+    "game/levels/level_03.json": "aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e",
+    "game/levels/level_04.json": "670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab",
+    "game/levels/level_05.json": "b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150",
+    "game/levels/level_06.json": "2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb",
+    "game/levels/level_07.json": "b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf",
+    "game/levels/level_08.json": "a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877",
+    "game/levels/level_09.json": "bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608",
+    "game/levels/level_10.json": "4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af",
+    "game/rewards/reward_config.yaml": "ebfcf7deff92b5f0bc549722298101ebba1e13fe95bfb2d0f808aa3460144e6a",
+    "game/rewards/rewards.py": "9f5ce41fb30e6bf2af015d282599c286302b6436986e5ee5cb72168737d11d50"
+  }
+}
