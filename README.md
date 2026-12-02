@@ -1,35 +1,34 @@
-# Nghiên cứu phối hợp giữa con người và AI
+# Human-AI Coordination
 
-**Tái hiện và thích nghi các phương pháp phối hợp Human-AI trên nhiều môi trường trò chơi.**
+Đồ án tái hiện Self-play (PPO SP) và PPO-BC trên Overcooked, sau đó chuyển giao và đánh giá trên Fireboy & Watergirl. BC là thành phần phục vụ Human Model/PPO-BC; không mặc định là phương pháp đánh giá thứ ba. Mục tiêu là tái hiện phương pháp, không phát triển thuật toán mới.
 
-## 1. Giới thiệu
+## Lộ trình
 
-Đồ án nghiên cứu các phương pháp phối hợp giữa con người và trí tuệ nhân tạo thông qua hai môi trường trò chơi hợp tác.
+- [Giai đoạn 2–6 và sản phẩm từng task](docs/project_roadmap.md)
+- [Tiến độ, giới hạn và bước tiếp theo](docs/project_status.md)
+- [Evaluation protocol](docs/evaluation_protocol.md)
 
-## 2. Các giai đoạn thực hiện
+Hiện tại: **Giai đoạn 2, Task 3–4 (2.3–2.4)**. Một số công việc xây dựng Fireboy & Watergirl thuộc Giai đoạn 5 đã được thực hiện trước. Không coi smoke test là kết quả tái hiện chính thức.
 
-### Giai đoạn 1: Overcooked
-- Nghiên cứu và tái hiện các phương pháp từ bài báo gốc.
-- Kiểm tra môi trường và quy trình huấn luyện.
-- Thực nghiệm các phương pháp Self-play, Behavior Cloning (BC) và PPO-BC.
-- Đánh giá kết quả tái hiện.
+## Cấu trúc
 
-### Giai đoạn 2: Fireboy & Watergirl
-- Xây dựng môi trường trò chơi hợp tác tùy chỉnh.
-- Thích nghi các phương pháp phối hợp đã nghiên cứu.
-- Thực nghiệm và đánh giá khả năng phối hợp Human-AI.
+| Thư mục | Vai trò |
+|---|---|
+| `overcooked/` | Môi trường, tái hiện, training, evaluation và artifact Overcooked |
+| `fireboy_watergirl/` | Game, Gymnasium, data, training và evaluation Fireboy & Watergirl |
+| `shared/` | Chỉ dùng cho thành phần thực sự dùng chung |
+| `docs/` | Lộ trình, tiến độ và protocol chung |
 
-## 3. Cấu trúc thư mục
+Trong mỗi môi trường, `configs/`, `training/`, `evaluation/`, `scripts/`, `tests/`, `results/` có vai trò riêng. Các đường dẫn Task 1–3 của Fireboy & Watergirl được giữ nguyên để bảo toàn khả năng tái lập. Các thư mục `.gitkeep` chỉ là chỗ chuẩn bị, không phải implementation đã hoàn thành.
 
-- `docs/`: Tài liệu nghiên cứu và phân tích bài báo.
-- `overcooked/`: Mã nguồn và thực nghiệm trên Overcooked.
-- `fireboy_watergirl/`: Môi trường và thực nghiệm Fireboy & Watergirl.
-- `shared/`: Các thuật toán và công cụ đánh giá dùng chung.
+## Kiểm thử và thực nghiệm
 
-## 4. Tiến độ
+- [Overcooked: báo cáo môi trường](overcooked/reports/Overcooked_Environment_Verification_Report.md), [PPO smoke test](overcooked/reports/SelfPlay_Smoke_Test_Report.md). Dùng môi trường dependencies riêng theo báo cáo/notebook, không ép dùng chung với Fireboy & Watergirl.
+- [Fireboy & Watergirl: hướng dẫn](fireboy_watergirl/README.md), [báo cáo Task 3](fireboy_watergirl/docs/task3/environment_test_report.md). Từ thư mục `fireboy_watergirl/` chạy `python -m pip install -r configs/task3/requirements-task3.txt` rồi `python scripts/task3/native_verify.py`.
+- Import environment chính thức của Fireboy & Watergirl: `from environment import FireWaterEnv` khi chạy từ thư mục game. `environment/legacy/` chỉ phục vụ kiểm thử và replay lịch sử.
 
-- [x] Tạo repository và cấu trúc thư mục.
-- [ ] Kiểm tra và hoàn thiện môi trường Overcooked.
-- [ ] Tái hiện các phương pháp trên Overcooked.
-- [ ] Xây dựng môi trường Fireboy & Watergirl.
-- [ ] Thích nghi và đánh giá các phương pháp phối hợp.
+## Quản lý artifact
+
+Giữ nguyên smoke-test run Overcooked hiện có, gồm checkpoint nhỏ và metrics. File `.gitignore` có ngoại lệ cho run này. Không tải pickle từ nguồn không tin cậy. Các checkpoint huấn luyện lớn về sau lưu riêng (Kaggle/Git LFS hoặc kho phù hợp), kèm đường dẫn, phiên bản, cấu hình và checksum trong báo cáo. Không commit demonstration người chơi thô mặc định. CSV metrics, báo cáo và cấu hình vẫn được Git theo dõi.
+
+Khi kết thúc mỗi task, cập nhật `docs/project_status.md` và lưu log thực tế; phân biệt rõ đã chạy, chưa chạy và hạn chế. Không thay đổi gameplay, reward hay phương pháp chỉ để đạt test.

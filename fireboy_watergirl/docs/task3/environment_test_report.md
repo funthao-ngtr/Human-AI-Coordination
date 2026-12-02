@@ -148,3 +148,7 @@ All 10 V3 levels can be initialized, executed, and completed through scripted tr
 The environment is ready for subsequent RL integration, subject to the documented reward and observation limitations. These limitations should be reviewed before formal policy training.
 
 **Task 3 final status: PASS WITH LIMITATIONS.**
+
+## Bổ sung — Native Linux verification (02/12/2026)
+
+Kết quả lưu trong `results/task3/native_summary.json` và `native_test_log.txt`: Python 3.10.22 (đường dẫn log Linux), Gymnasium 1.4.0, Pygame 2.6.1, NumPy 1.26.4, pytest 9.2.0, PyYAML 6.0.4. 67 tests PASS, 2 warnings về observation bounds, 0.43 giây; pytest exit code 0; checker 10/10, replay 10/10, smoke 30/30. Đây là lần chạy native bổ sung, không xóa báo cáo Windows trước đó. Trạng thái vẫn PASS WITH LIMITATIONS; các giới hạn reward không thay đổi.

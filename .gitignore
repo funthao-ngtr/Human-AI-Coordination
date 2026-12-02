@@ -10,8 +10,9 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Training artifacts
+# Future training artifacts (store complete runs separately)
 checkpoints/
+checkpoint_*/
 *.ckpt
 *.pt
 *.pth
@@ -20,26 +21,24 @@ checkpoints/
 runs/
 wandb/
 events.out.tfevents.*
-
-# Large serialized artifacts
 *.pkl
 *.pickle
 
-# Datasets
+# Preserve the small, existing technical smoke-test run in full.
+!/overcooked/results/Smoke_Test_SelfPlay_Results/**/
+!/overcooked/results/Smoke_Test_SelfPlay_Results/**/*.pkl
+!/overcooked/results/Smoke_Test_SelfPlay_Results/**/events.out.tfevents.*
+
+# Human demonstrations: private by default; commit only documentation.
+**/data/**
+!**/data/**/
+!**/data/**/.gitkeep
+!**/data/**/README.md
 datasets/
 
-# Ignore data directories by default, but allow documented datasets
-**/data/*
-!**/data/**/
-!**/data/**/*.csv
-!**/data/**/README.md
-!**/data/**/.gitkeep
-
-# IDE
+# IDE and OS metadata
 .vscode/
 .idea/
-
-# Operating system metadata
 .DS_Store
 Thumbs.db
 *Zone.Identifier

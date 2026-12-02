@@ -1,0 +1,42 @@
+{
+  "source": "Human-AI-Coordination-main (1).zip",
+  "recovery_source": "Human-AI-Coordination(1).zip",
+  "original_files": 118,
+  "original_files_preserved": 118,
+  "modified_original_files": [
+    ".gitignore",
+    "README.md",
+    "fireboy_watergirl/docs/task3/environment_test_report.md"
+  ],
+  "restored_files": [
+    "fireboy_watergirl/data/.gitkeep",
+    "overcooked/configs/ppo_bc/.gitkeep",
+    "overcooked/configs/self_play/.gitkeep",
+    "overcooked/data/.gitkeep",
+    "overcooked/environment/.gitkeep",
+    "overcooked/evaluation/.gitkeep",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000001/algorithm_state.pkl",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000001/policies/ppo/policy_state.pkl",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000002/algorithm_state.pkl",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000002/policies/ppo/policy_state.pkl",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/config.pkl",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/params.pkl",
+    "overcooked/results/ppo_bc/.gitkeep",
+    "overcooked/results/self_play/.gitkeep",
+    "overcooked/tests/.gitkeep",
+    "overcooked/training/behavior_cloning/.gitkeep",
+    "overcooked/training/ppo_bc/.gitkeep",
+    "overcooked/training/self_play/.gitkeep"
+  ],
+  "checkpoint_sha256": {
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000001/algorithm_state.pkl": "a47f387a55ea65dd29aebf762f8f39457659a06231359eeb9e7444944e0f21c2",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000001/policies/ppo/policy_state.pkl": "1369ddb481f74c262ffffbc1fc09f2d260ef040ff0897853ec880fb3f962cdd2",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000002/algorithm_state.pkl": "ea701dfd5942bc5a7cca47708f30394fe734a03fc46958c7ee92484887a07bf3",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/checkpoint_000002/policies/ppo/policy_state.pkl": "fabfee5e02f9b35cb89f75b36e6e586d395b9f0baf4914ae56651b0ac22495d4",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/config.pkl": "8d4a32dafca2886cca6af377a21d082f399cb364c2a364911a0c873701867451",
+    "overcooked/results/Smoke_Test_SelfPlay_Results/ray_results/PPO_cramped_room_True/params.pkl": "fdb6ce0ce04e177a9d7737ef2a58b41c1f14825f665f6ac9d8d8d87980c1b57a"
+  },
+  "shared_smoke_artifacts_identical": true,
+  "offline_regression": "66 passed; native checker excluded; replay JSON unchanged",
+  "git_add_dry_run": "all restored files and required CSV included"
+}
