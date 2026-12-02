@@ -1,0 +1,4 @@
+index,method,partner,layout,seed,episode,checkpoint,horizon,episode_length,reached_horizon,episode_return,sparse_reward,shaped_reward,soups_delivered,soup_event_key,episode_info_available
+0,PPO Self-play,PPO,cramped_room,2026,1,checkpoint_000002,400,400,True,0,0,0,0,soup_delivery,True
+1,PPO Self-play,PPO,cramped_room,2026,2,checkpoint_000002,400,400,True,0,0,0,0,soup_delivery,True
+2,PPO Self-play,PPO,cramped_room,2026,3,checkpoint_000002,400,400,True,0,0,0,0,soup_delivery,True
