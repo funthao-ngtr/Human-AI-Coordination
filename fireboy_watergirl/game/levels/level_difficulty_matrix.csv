@@ -1,0 +1,11 @@
+﻿level_id,original_map_id,name,split,difficulty,width,height,platforms,lava,water,acid,buttons,levers,doors,elevators,flowers,goals,navigation_score,interaction_score,coordination_score,coordination_type,coordination_requirement,completion
+1,2,Basic Navigation,train,EASY,1200,700,0,1,1,0,0,0,0,0,2,2,1,0,0,independent,Vượt hồ theo thuộc tính; hai nhân vật tự đến đích,completed
+2,3,Independent Routes,train,EASY,1200,700,3,1,1,1,0,0,0,0,5,2,2,0,0,independent_routes,"Xuất phát đối diện, dùng bậc trung tâm để hội tụ",completed
+3,6,Mirror Chambers,train,NORMAL,1200,700,0,0,0,0,0,2,2,0,2,2,1,2,2,cross_assistance,Fireboy mở cửa bên phải cho Watergirl; Watergirl mở cửa bên trái cho Fireboy,completed
+4,8,Reservoir Split,train,NORMAL,1200,700,0,1,1,0,0,2,1,0,2,2,2,2,2,complementary,Mỗi nhân vật kích hoạt cần gạt đúng màu; cửa AND mở khi cả hai active,completed
+5,1,Reference Temple I - Relay,train,HARD,1200,700,0,0,0,0,2,0,1,0,2,2,1,2,3,reciprocal_relay,"Giữ nút trước cửa, đối tác qua cửa giữ nút sau, rồi người thứ nhất qua",completed
+6,7,Loopback Temple,train,HARD,1750,1200,6,1,1,1,2,1,2,0,7,2,3,3,3,sequential_relay,Leo nhiều tầng; relay ở tầng giữa; cần gạt mở cửa cuối,smoke only
+7,11,Central Lift,train,HARD,1700,1150,4,1,1,0,2,2,1,1,3,2,3,3,3,lift_relay,Điều khiển thang nâng và tiếp cận tầng trên; relay qua cửa cuối,smoke only
+8,15,Team Synchronization,train,HARD,1500,700,0,0,0,0,0,3,2,0,2,2,1,3,4,synchronous,Hai cần gạt riêng mở cửa AND; hai nhân vật cùng kích hoạt team lever theo hướng yêu cầu,completed
+9,12,Color Network,test,HARD,1800,1250,6,1,1,1,2,2,3,0,7,2,3,3,3,sequential_transfer,Hai cần gạt mở hai cửa; relay ở tầng trên theo hướng từ phải sang trái,smoke only
+10,14,Supreme Cross Temple,test,SUPREME,1800,1250,6,1,1,1,2,4,2,1,6,2,4,4,4,multi_stage_transfer,"Cửa AND, thang nâng, relay tầng trên; hai đích riêng",smoke only

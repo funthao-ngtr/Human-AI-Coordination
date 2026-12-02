@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+.pytest_cache/
 .venv/
 venv/
 .env
@@ -9,7 +10,7 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Training outputs
+# Training artifacts
 checkpoints/
 *.ckpt
 *.pt
@@ -18,14 +19,27 @@ checkpoints/
 *.keras
 runs/
 wandb/
+events.out.tfevents.*
 
-# Datasets
-data/
-datasets/
+# Large serialized artifacts
 *.pkl
 *.pickle
-*.csv
 
-# System
+# Datasets
+datasets/
+
+# Ignore data directories by default, but allow documented datasets
+**/data/*
+!**/data/**/
+!**/data/**/*.csv
+!**/data/**/README.md
+!**/data/**/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system metadata
 .DS_Store
 Thumbs.db
+*Zone.Identifier
