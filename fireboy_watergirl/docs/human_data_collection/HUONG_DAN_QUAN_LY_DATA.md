@@ -33,7 +33,7 @@ Game EXE Windows → queue local → HTTPS POST /v1/episodes
 | Database pilot local | server_data/pilot.sqlite3 |
 | Snapshot Railway đã tải | server_data/railway/episodes.sqlite3 |
 | Export Railway pilot | data/human_human/railway_pilot/ |
-| Cấu hình client Railway WSL | configs/task4/collector.railway.json |
+| Cấu hình client Railway WSL | configs/human_data_collection/collector.railway.json |
 | Kho local Windows người chơi | %LOCALAPPDATA%\FireWaterResearch\task4\ |
 
 Railway nhận dữ liệu độc lập với laptop; không cần bật WSL hoặc terminal local trong lúc bạn bè chơi. Service phải online. Theo dõi quota và thời hạn trial (lúc triển khai hiển thị 30 ngày hoặc $5); không giả định server miễn phí vô hạn. Không xóa volume. Dữ liệu local gồm pending, sent, practice, partial; sent vẫn giữ bản sao đã ACK, practice không gửi, partial có thể không hoàn chỉnh.
@@ -123,7 +123,7 @@ DB="server_data/railway/episodes_${STAMP}.sqlite3"
 OUT="data/human_human/railway_${STAMP}"
 railway service files download /tmp/episodes_backup.sqlite3 "$DB" && 
 python -c 'import sqlite3,sys; c=sqlite3.connect(__import__("pathlib").Path(sys.argv[1]).resolve().as_uri()+"?mode=ro",uri=True); r=c.execute("PRAGMA integrity_check").fetchall(); print(r); assert r==[("ok",)]' "$DB" && 
-python scripts/task4/export_dataset.py --db "$DB" --out "$OUT"
+python scripts/human_data_collection/export_dataset.py --db "$DB" --out "$OUT"
 ```
 
 Dùng tên theo thời gian để không ghi đè snapshot trước. Nếu download hoặc integrity check lỗi, dừng và xử lý trước khi export. Mở thư mục:
@@ -240,7 +240,7 @@ py -3.13 -m venv .venv_build
   --noconfirm --clean --onedir --console --name FireWaterCollector `
   --add-data "game\levels;game\levels" `
   --add-data "game\rewards\reward_config.yaml;game\rewards" collect_human_data.py
-Copy-Item .\configs\task4\collector.json .\dist\FireWaterCollector\collector.json -Force
+Copy-Item .\configs\human_data_collection\collector.json .\dist\FireWaterCollector\collector.json -Force
 .\dist\FireWaterCollector\FireWaterCollector.exe
 ```
 

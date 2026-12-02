@@ -24,7 +24,7 @@ except ImportError:
     m.Env=Env;m.spaces=types.SimpleNamespace(MultiDiscrete=MultiDiscrete,Box=Box,Dict=Dict);sys.modules['gymnasium']=m
 if __name__=='__main__':
     import pytest
-    code=pytest.main(['-q',str(root/'tests/test_task3.py'),str(root/'game/rewards/test_reward.py'),str(root/'tests/test_rl_env.py'),str(root/'tests/test_sparse_logger.py'),'-k','not gymnasium_checker'])
+    code=pytest.main(['-q',str(root/'tests/test_environment.py'),str(root/'game/rewards/test_reward.py'),str(root/'tests/test_rl_env.py'),str(root/'tests/test_sparse_logger.py'),'-k','not gymnasium_checker'])
     if code:raise SystemExit(code)
     from episode_test import run
-    run(root/'results'/'task3'/'episode_results.json')
+    run(root/'results'/'environment_validation'/'episode_results.json')

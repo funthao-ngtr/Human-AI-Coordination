@@ -38,7 +38,7 @@ def draw_world_surface(pg, env, now):
 
 def default_config():
     external=Path(sys.executable).parent/'collector.json' if getattr(sys,'frozen',False) else ROOT/'collector.json'
-    return external if external.exists() else ROOT/'configs'/'task4'/'collector.json'
+    return external if external.exists() else ROOT/'configs'/'human_data_collection'/'collector.json'
 
 
 def play(root, queue, build_id):

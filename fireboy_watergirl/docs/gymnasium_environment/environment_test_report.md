@@ -3,7 +3,7 @@
 Ngày kiểm thử: 02/12/2026. Trạng thái: **Đạt có điều kiện — chưa nghiệm thu native Gymnasium và chưa freeze toàn bộ reward Task 1.**
 
 ## 1. Phạm vi và backend
-Python 3.13.5. Không cài được Gymnasium/Pygame qua pip; tải trực tiếp cũng không thành công. Log `results/task3/dependency_install_log.txt`. Offline harness dùng Rect shim và Gym API stub để kiểm tra logic; không thay thế native checker, không đưa shim vào runtime chính thức. Test GUI parity chưa thực hiện.
+Python 3.13.5. Không cài được Gymnasium/Pygame qua pip; tải trực tiếp cũng không thành công. Log `results/environment_validation/dependency_install_log.txt`. Offline harness dùng Rect shim và Gym API stub để kiểm tra logic; không thay thế native checker, không đưa shim vào runtime chính thức. Test GUI parity chưa thực hiện.
 
 ## 2. Kết quả kiểm thử thực tế
 | Hạng mục | Kết quả |
@@ -33,7 +33,7 @@ Team return = tổng scalar reward, không nhân đôi theo số agent. Các qu�
 | 09 | Test | 2547 | Perfect | 2 | 1 | 2 | 48.0000 |
 | 10 | Test | 1864 | Perfect | 2 | 0.5 | 4 | 49.5000 |
 
-Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `truncated=False`, `deaths=0`. Log breakdown: `results/task3/episode_results.json`; log pytest: `results/task3/test_log.txt`; hash map/config/engine: `results/task3/source_integrity.json`.
+Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `truncated=False`, `deaths=0`. Log breakdown: `results/environment_validation/episode_results.json`; log pytest: `results/environment_validation/test_log.txt`; hash map/config/engine: `results/environment_validation/source_integrity.json`.
 
 ## 4. Lỗi phát hiện và khắc phục
 - Test thang level 7 tìm pressure button nhưng map dùng lever (StopIteration): sửa fixture và action đúng; không đổi map/physics.
@@ -43,7 +43,7 @@ Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `trunc
 - Route graph chưa có: dùng fallback progress=0 được quy định trong Task 1. Không tuyên bố fully shaped reward.
 
 ## 5. Phạm vi chưa nghiệm thu
-- Native `check_env()` và Pygame.Rect: phải chạy `scripts/task3/native_verify.py` với dependency thật.
+- Native `check_env()` và Pygame.Rect: phải chạy `scripts/environment_validation/native_verify.py` với dependency thật.
 - Detector bảo thủ chỉ nhận các outcome đã định nghĩa; có thể bỏ sót một số cơ chế phối hợp/đường đi hợp lệ. Graph tiến độ và cơ chế ngoài V3 chưa triển khai.
 - Headless RL không được chứng minh frame-identical với GUI. Observation chưa chứa toàn bộ detector history; chưa chứng minh Markov.
 - Không đánh giá RL training, difficulty thực nghiệm, tỷ lệ thắng policy hoặc chống mọi exploit. 10/10 là scripted replay.
@@ -51,14 +51,14 @@ Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `trunc
 ## 6. Tái lập
 Chạy từ thư mục `fireboy_watergirl`:
 ```bash
-python -m pip install -r configs/task3/requirements-task3.txt
-python scripts/task3/native_verify.py
+python -m pip install -r configs/gymnasium_environment/requirements-environment.txt
+python scripts/environment_validation/native_verify.py
 ```
-Native script chạy pytest (gồm checker chính thức), checker tất cả 10 map, replay và smoke. Output tại `results/task3/native_test_log.txt`, `results/task3/native_episode_results.json`, `results/task3/native_summary.json` nếu chạy thành công. Không dùng bản offline để nghiệm thu native.
+Native script chạy pytest (gồm checker chính thức), checker tất cả 10 map, replay và smoke. Output tại `results/environment_validation/native_test_log.txt`, `results/environment_validation/native_episode_results.json`, `results/environment_validation/native_summary.json` nếu chạy thành công. Không dùng bản offline để nghiệm thu native.
 
 Chỉ để tái lập offline logic test (không xác nhận Gymnasium):
 ```bash
-python scripts/task3/offline_verify.py
+python scripts/environment_validation/offline_verify.py
 ```
 
 ## 7. Kết luận
@@ -132,7 +132,7 @@ All 10 levels reproduced the expected episode lengths. These results demonstrate
 
 ## 5. Verification Artifacts
 
-All native verification artifacts are stored in results/task3/:
+All native verification artifacts are stored in results/environment_validation/:
 
 - native_console_log.txt: Complete verification console output.
 - native_test_log.txt: Unit test results.
@@ -151,4 +151,4 @@ The environment is ready for subsequent RL integration, subject to the documente
 
 ## Bổ sung — Native Linux verification (02/12/2026)
 
-Kết quả lưu trong `results/task3/native_summary.json` và `native_test_log.txt`: Python 3.10.22 (đường dẫn log Linux), Gymnasium 1.4.0, Pygame 2.6.1, NumPy 1.26.4, pytest 9.2.0, PyYAML 6.0.4. 67 tests PASS, 2 warnings về observation bounds, 0.43 giây; pytest exit code 0; checker 10/10, replay 10/10, smoke 30/30. Đây là lần chạy native bổ sung, không xóa báo cáo Windows trước đó. Trạng thái vẫn PASS WITH LIMITATIONS; các giới hạn reward không thay đổi.
+Kết quả lưu trong `results/environment_validation/native_summary.json` và `native_test_log.txt`: Python 3.10.22 (đường dẫn log Linux), Gymnasium 1.4.0, Pygame 2.6.1, NumPy 1.26.4, pytest 9.2.0, PyYAML 6.0.4. 67 tests PASS, 2 warnings về observation bounds, 0.43 giây; pytest exit code 0; checker 10/10, replay 10/10, smoke 30/30. Đây là lần chạy native bổ sung, không xóa báo cáo Windows trước đó. Trạng thái vẫn PASS WITH LIMITATIONS; các giới hạn reward không thay đổi.

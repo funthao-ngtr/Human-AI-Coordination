@@ -17,13 +17,13 @@ Patch bổ sung cho `funthao-ngtr/Human-AI-Coordination`, thư mục `fireboy_wa
 |---|---|
 | `collect_human_data.py` | GUI Human-Human, đăng ký mã, consent, chọn level, đổi vai, practice, episode menu. |
 | `src/firewater/collection.py` | Per-tick recorder, schema validator, durable queue, HTTPS client. |
-| `scripts/task4/serve_collection.py` | Write-only HTTP API; triển khai public sau TLS proxy. SQLite idempotent by UUID + checksum. |
-| `scripts/task4/export_dataset.py` | Xuất SQLite thành train/quarantine + manifest (test phải bằng 0 với DB mới). |
-| `scripts/task4/native_verify.py` | Native integration/replay/renderer smoke trên 10 scripted traces Task 2, lưu temporary data, không upload. |
-| `tests/test_task4_collection.py` | Offline recorder / split / timeout / HTTP / retry / dedup / export tests. |
-| `configs/task4/collector.example.json` | Mẫu cấu hình, chưa có URL/token thật. |
-| `PLAY_TASK4.bat`, `SYNC_TASK4.bat` | Chạy trên máy Windows đã cài Python/deps. |
-| `BUILD_TASK4_WINDOWS.bat` | Tạo Windows onedir release bằng PyInstaller, chưa build trong môi trường ChatGPT. |
+| `scripts/human_data_collection/serve_collection.py` | Write-only HTTP API; triển khai public sau TLS proxy. SQLite idempotent by UUID + checksum. |
+| `scripts/human_data_collection/export_dataset.py` | Xuất SQLite thành train/quarantine + manifest (test phải bằng 0 với DB mới). |
+| `scripts/human_data_collection/native_verify.py` | Native integration/replay/renderer smoke trên 10 scripted traces Task 2, lưu temporary data, không upload. |
+| `tests/test_human_data_collection.py` | Offline recorder / split / timeout / HTTP / retry / dedup / export tests. |
+| `configs/human_data_collection/collector.example.json` | Mẫu cấu hình, chưa có URL/token thật. |
+| `PLAY_HUMAN_COLLECTOR.bat`, `SYNC_HUMAN_DATA.bat` | Chạy trên máy Windows đã cài Python/deps. |
+| `BUILD_HUMAN_COLLECTOR.bat` | Tạo Windows onedir release bằng PyInstaller, chưa build trong môi trường ChatGPT. |
 | `deploy/task4/` | Docker + Caddy + persistent SQLite volume, mẫu cấu hình secret. |
 
 ## 3. Kiểm thử trên máy Windows trước khi gửi game
@@ -31,9 +31,9 @@ Patch bổ sung cho `funthao-ngtr/Human-AI-Coordination`, thư mục `fireboy_wa
 Mở PowerShell tại thư mục `fireboy_watergirl/` (có `environment/` và `game_engine/`).
 
 ```powershell
-py -3 -m pip install -r configs/task4/requirements-task4.txt
-py -3 -m pytest -q tests/test_task4_collection.py
-py -3 scripts/task4/native_verify.py
+py -3 -m pip install -r configs/human_data_collection/requirements-collection.txt
+py -3 -m pytest -q tests/test_human_data_collection.py
+py -3 scripts/human_data_collection/native_verify.py
 ```
 
 Script native kiểm tra renderer không làm biến đổi trạng thái lúc khởi tạo, ghi đầy đủ các scripted trajectories và replay lại state/obs/action/reward/termination. Không dùng scripted trajectories làm human data. Không chạy tiếp pilot nếu native test FAIL. Sau đó cần chơi thử thực tế bằng GUI, kiểm tra phím nhảy kết hợp di chuyển, cả hai phím cùng lúc, death, timeout, practice, retry, và kiểm tra level 9–10 không xuất hiện/không chọn được. Mức 60 giây có thể khó với người mới; pilot để xác định có cần sửa horizon hay không. Không âm thầm thay horizon giữa các lượt hoặc thay chỉ ở test.
@@ -45,8 +45,8 @@ Trong PowerShell 1, tại thư mục `fireboy_watergirl/`:
 ```powershell
 $token = py -3 -c "import secrets; print(secrets.token_urlsafe(32))"
 $env:FIREWATER_UPLOAD_TOKEN = $token
-@{upload_url='http://127.0.0.1:8080/v1/episodes'; upload_token=$token; allow_http_local=$true; build_id='task4-local-pilot'} | ConvertTo-Json | Set-Content -Encoding UTF8 configs/task4/collector.json
-py -3 scripts/task4/serve_collection.py --host 127.0.0.1 --port 8080 --db server_data/pilot.sqlite3
+@{upload_url='http://127.0.0.1:8080/v1/episodes'; upload_token=$token; allow_http_local=$true; build_id='task4-local-pilot'} | ConvertTo-Json | Set-Content -Encoding UTF8 configs/human_data_collection/collector.json
+py -3 scripts/human_data_collection/serve_collection.py --host 127.0.0.1 --port 8080 --db server_data/pilot.sqlite3
 ```
 
 Trong PowerShell 2 tại cùng thư mục:
@@ -62,7 +62,7 @@ py -3 collect_human_data.py --data-root "$env:TEMP\firewater-task4-pilot"
 Xuất dữ liệu local để kiểm tra:
 
 ```powershell
-py -3 scripts/task4/export_dataset.py --db server_data/pilot.sqlite3 --out data/human_human/pilot
+py -3 scripts/human_data_collection/export_dataset.py --db server_data/pilot.sqlite3 --out data/human_human/pilot
 ```
 
 Lưu ý: `127.0.0.1` chỉ truy cập được trên máy chạy server. Không gửi cấu hình này cho người chơi ở xa. Không dùng URL HTTP public hoặc vô hiệu hóa TLS.
@@ -90,7 +90,7 @@ Kiểm tra `https://<hostname-thật>/health` trả về `{"status":"ok"}`. Ch�
 
 ### 4.2. Cấu hình client production
 
-Trên máy build Windows, tạo `configs/task4/collector.json` từ mẫu (file đã có ignore) và điền:
+Trên máy build Windows, tạo `configs/human_data_collection/collector.json` từ mẫu (file đã có ignore) và điền:
 
 ```json
 {
@@ -105,7 +105,7 @@ Thay cả 2 placeholder bằng giá trị thật; token phải trùng với serv
 
 ### 4.3. Đóng gói gửi bạn bè
 
-Chạy `BUILD_TASK4_WINDOWS.bat` trên Windows. PyInstaller tạo `dist/FireWaterCollector/` và copy file config (nếu tồn tại) ra cạnh EXE. Test chính bản EXE, kiểm tra network và upload thành công trước khi phát hành. Nén **toàn bộ** thư mục `dist/FireWaterCollector/` thành ZIP, không chỉ gửi EXE. Người chơi giải nén và mở `FireWaterCollector.exe` (không cần cài Python nếu bản build đã chạy được). Nếu không build EXE, có thể gửi source cho máy đã cài dependencies và chạy `PLAY_TASK4.bat`.
+Chạy `BUILD_HUMAN_COLLECTOR.bat` trên Windows. PyInstaller tạo `dist/FireWaterCollector/` và copy file config (nếu tồn tại) ra cạnh EXE. Test chính bản EXE, kiểm tra network và upload thành công trước khi phát hành. Nén **toàn bộ** thư mục `dist/FireWaterCollector/` thành ZIP, không chỉ gửi EXE. Người chơi giải nén và mở `FireWaterCollector.exe` (không cần cài Python nếu bản build đã chạy được). Nếu không build EXE, có thể gửi source cho máy đã cài dependencies và chạy `PLAY_HUMAN_COLLECTOR.bat`.
 
 Không phát hành nếu giao diện báo `LOCAL ONLY`. Nếu người chơi offline, app giữ dữ liệu local, retry khi đang mở hoặc lần mở sau. Sau lượt cuối, yêu cầu chờ `Pending 0` khi có mạng rồi thoát; nếu vẫn pending thì mở lại game sau khi có mạng. Không có OS background agent tự upload khi game đã đóng. Có thể dùng `FireWaterCollector.exe --sync-only` từ terminal trong thư mục release. Không xóa thư mục dữ liệu local cho đến khi xác nhận server nhận đủ.
 
@@ -114,7 +114,7 @@ Không phát hành nếu giao diện báo `LOCAL ONLY`. Nếu người chơi off
 Tại thư mục project trên máy chủ:
 
 ```bash
-docker compose --env-file deploy/task4/.env -f deploy/task4/compose.yaml exec server python scripts/task4/export_dataset.py --db /data/episodes.sqlite3 --out /data/export
+docker compose --env-file deploy/task4/.env -f deploy/task4/compose.yaml exec server python scripts/human_data_collection/export_dataset.py --db /data/episodes.sqlite3 --out /data/export
 docker compose --env-file deploy/task4/.env -f deploy/task4/compose.yaml cp server:/data/export ./data/human_human
 ```
 

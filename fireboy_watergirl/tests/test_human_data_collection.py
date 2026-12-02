@@ -8,8 +8,8 @@ import uuid
 from urllib import request,error
 import pytest
 from src.firewater.collection import EpisodeRecorder,UploadQueue,validate_episode,split_for,OBS_SIZE
-from scripts.task4.serve_collection import IngestServer,init_db,store_episode
-from scripts.task4.export_dataset import export
+from scripts.human_data_collection.serve_collection import IngestServer,init_db,store_episode
+from scripts.human_data_collection.export_dataset import export
 from collect_human_data import key_action
 
 

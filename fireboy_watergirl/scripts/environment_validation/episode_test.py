@@ -49,4 +49,4 @@ def run(output):
     Path(output).write_text(json.dumps(result,indent=2));return result
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',default=str(ROOT/'results'/'task3'/'episode_results.json'));run(p.parse_args().output)
+    p=argparse.ArgumentParser();p.add_argument('--output',default=str(ROOT/'results'/'environment_validation'/'episode_results.json'));run(p.parse_args().output)

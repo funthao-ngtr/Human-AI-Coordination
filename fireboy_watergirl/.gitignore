@@ -2,7 +2,7 @@
 # Task 4 - Private data and credentials
 /server_data/
 /data/human_human/
-/configs/task4/collector.json
+/configs/human_data_collection/collector.json
 /deploy/task4/.env
 
 # Build artifacts
@@ -14,4 +14,4 @@
 *.sqlite3-wal
 __pycache__/
 .pytest_cache/
-/configs/task4/collector.railway.json
+/configs/human_data_collection/collector.railway.json
