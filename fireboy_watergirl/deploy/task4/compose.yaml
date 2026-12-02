@@ -1,0 +1,27 @@
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/task4/Dockerfile
+    environment:
+      FIREWATER_UPLOAD_TOKEN: ${FIREWATER_UPLOAD_TOKEN:?Set a secret upload token}
+    volumes:
+      - collector_data:/data
+    restart: unless-stopped
+    read_only: true
+  caddy:
+    image: caddy:2
+    environment:
+      COLLECTOR_DOMAIN: ${COLLECTOR_DOMAIN:?Set a public DNS hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+volumes:
+  collector_data:
+  caddy_data:
+  caddy_config:

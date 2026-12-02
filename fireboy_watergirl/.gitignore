@@ -1,0 +1,16 @@
+
+# Task 4 - Private data and credentials
+/server_data/
+/data/human_human/
+/configs/task4/collector.json
+/deploy/task4/.env
+
+# Build artifacts
+/dist/
+/build/
+*.spec
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+__pycache__/
+.pytest_cache/
