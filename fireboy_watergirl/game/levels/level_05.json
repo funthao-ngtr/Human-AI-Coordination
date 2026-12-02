@@ -1,0 +1,134 @@
+{
+  "world": {
+    "width": 1200,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [],
+  "hazards": [],
+  "buttons": [
+    {
+      "id": "REF1_FRONT_PLATE",
+      "rect": [
+        420,
+        612,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "REF1_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "yellow"
+    },
+    {
+      "id": "REF1_BACK_PLATE",
+      "rect": [
+        745,
+        612,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "REF1_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "yellow"
+    }
+  ],
+  "levers": [],
+  "doors": [
+    {
+      "id": "REF1_GATE",
+      "rect": [
+        600,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "yellow"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        300,
+        570,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        340,
+        570,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        1000,
+        542,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1090,
+        542,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 5,
+  "original_map_id": 1,
+  "name": "Reference Temple I - Relay",
+  "difficulty": "HARD",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      80,
+      578
+    ],
+    "water": [
+      140,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Giữ nút trước cửa, đối tác qua cửa giữ nút sau, rồi người thứ nhất qua",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "REF1_GATE": "any"
+  }
+}

@@ -1,0 +1,10 @@
+version: V3
+status: provisional_pending_full_validation
+train: [1, 2, 3, 4, 5, 6, 7, 8]
+test: [9, 10]
+original_map_ids: [2, 3, 6, 8, 1, 7, 11, 15, 12, 14]
+max_lives: 1
+rl_max_steps: 3600
+observation_mode: shared
+selection_rule: train_only
+# No test levels for training or hyperparameter tuning.

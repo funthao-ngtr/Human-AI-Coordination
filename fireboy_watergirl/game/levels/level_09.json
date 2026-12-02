@@ -1,0 +1,314 @@
+{
+  "world": {
+    "width": 1800,
+    "height": 1250,
+    "ground_y": 1185
+  },
+  "platforms": [
+    [
+      250,
+      975,
+      1300,
+      14
+    ],
+    [
+      250,
+      765,
+      1300,
+      14
+    ],
+    [
+      250,
+      555,
+      1300,
+      14
+    ],
+    [
+      1570,
+      1080,
+      100,
+      14
+    ],
+    [
+      130,
+      870,
+      100,
+      14
+    ],
+    [
+      1570,
+      660,
+      100,
+      14
+    ]
+  ],
+  "hazards": [
+    {
+      "rect": [
+        500,
+        963,
+        105,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        1160,
+        963,
+        105,
+        12
+      ],
+      "type": "lava"
+    },
+    {
+      "rect": [
+        1320,
+        753,
+        105,
+        12
+      ],
+      "type": "acid"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "L12_ORANGE_PRE",
+      "rect": [
+        1160,
+        547,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L12_ORANGE_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "orange"
+    },
+    {
+      "id": "L12_ORANGE_POST",
+      "rect": [
+        690,
+        547,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L12_ORANGE_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "orange"
+    }
+  ],
+  "levers": [
+    {
+      "id": "L12_GREEN",
+      "rect": [
+        1200,
+        965,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L12_GREEN_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "green",
+      "direction": -1
+    },
+    {
+      "id": "L12_PURPLE",
+      "rect": [
+        550,
+        755,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L12_PURPLE_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "purple",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L12_GREEN_GATE",
+      "rect": [
+        820,
+        830,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "green"
+    },
+    {
+      "id": "L12_PURPLE_GATE",
+      "rect": [
+        900,
+        620,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "purple"
+    },
+    {
+      "id": "L12_ORANGE_GATE",
+      "rect": [
+        900,
+        410,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "orange"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        543,
+        835,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1203,
+        835,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1345,
+        627,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1380,
+        627,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1611,
+        602,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        171,
+        812,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1611,
+        1022,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        430,
+        477,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        530,
+        477,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 9,
+  "original_map_id": 12,
+  "name": "Color Network",
+  "difficulty": "HARD",
+  "split": "test",
+  "spawns": {
+    "fire": [
+      90,
+      1143
+    ],
+    "water": [
+      145,
+      1143
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Hai cần gạt mở hai cửa; relay ở tầng trên theo hướng từ phải sang trái",
+  "display": {
+    "crop_top": 312,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L12_GREEN_GATE": "any",
+    "L12_PURPLE_GATE": "any",
+    "L12_ORANGE_GATE": "any"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "world": {
+    "width": 1750,
+    "height": 1200,
+    "ground_y": 1135
+  },
+  "platforms": [
+    [
+      250,
+      925,
+      1250,
+      14
+    ],
+    [
+      250,
+      715,
+      1250,
+      14
+    ],
+    [
+      300,
+      505,
+      1200,
+      14
+    ],
+    [
+      1530,
+      1030,
+      100,
+      14
+    ],
+    [
+      130,
+      820,
+      100,
+      14
+    ],
+    [
+      1520,
+      610,
+      100,
+      14
+    ]
+  ],
+  "hazards": [
+    {
+      "rect": [
+        520,
+        913,
+        105,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        1120,
+        913,
+        105,
+        12
+      ],
+      "type": "lava"
+    },
+    {
+      "rect": [
+        1320,
+        703,
+        105,
+        12
+      ],
+      "type": "acid"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "L7_PRE",
+      "rect": [
+        700,
+        707,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L7_MID_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "green"
+    },
+    {
+      "id": "L7_POST",
+      "rect": [
+        1050,
+        707,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L7_MID_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "green"
+    }
+  ],
+  "levers": [
+    {
+      "id": "L7_TOP",
+      "rect": [
+        1250,
+        495,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L7_FINAL"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "orange",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L7_MID_GATE",
+      "rect": [
+        900,
+        570,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "green"
+    },
+    {
+      "id": "L7_FINAL",
+      "rect": [
+        800,
+        360,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "orange"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        563,
+        785,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1163,
+        785,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1345,
+        577,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1380,
+        577,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1561,
+        552,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        171,
+        762,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1571,
+        972,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        480,
+        427,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        640,
+        427,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 6,
+  "original_map_id": 7,
+  "name": "Loopback Temple",
+  "difficulty": "HARD",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      90,
+      1093
+    ],
+    "water": [
+      145,
+      1093
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Leo nhiều tầng; relay ở tầng giữa; cần gạt mở cửa cuối",
+  "display": {
+    "crop_top": 300,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L7_MID_GATE": "any",
+    "L7_FINAL": "any"
+  }
+}

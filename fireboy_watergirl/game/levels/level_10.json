@@ -1,0 +1,343 @@
+{
+  "world": {
+    "width": 1800,
+    "height": 1250,
+    "ground_y": 1185
+  },
+  "platforms": [
+    [
+      300,
+      975,
+      720,
+      14
+    ],
+    [
+      1200,
+      975,
+      300,
+      14
+    ],
+    [
+      300,
+      765,
+      1200,
+      14
+    ],
+    [
+      300,
+      555,
+      1200,
+      14
+    ],
+    [
+      1520,
+      870,
+      100,
+      14
+    ],
+    [
+      180,
+      660,
+      100,
+      14
+    ]
+  ],
+  "hazards": [
+    {
+      "rect": [
+        260,
+        1173,
+        100,
+        12
+      ],
+      "type": "lava"
+    },
+    {
+      "rect": [
+        500,
+        1173,
+        100,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        740,
+        1173,
+        90,
+        12
+      ],
+      "type": "acid"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "L14_PRE",
+      "rect": [
+        1120,
+        757,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L14_TOP_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "cyan"
+    },
+    {
+      "id": "L14_POST",
+      "rect": [
+        700,
+        757,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L14_TOP_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "cyan"
+    }
+  ],
+  "levers": [
+    {
+      "id": "L14_FIRE",
+      "rect": [
+        300,
+        1175,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "fire",
+      "targets": [
+        "L14_CENTER_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "red",
+      "direction": -1
+    },
+    {
+      "id": "L14_WATER",
+      "rect": [
+        540,
+        1175,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "water",
+      "targets": [
+        "L14_CENTER_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "blue",
+      "direction": -1
+    },
+    {
+      "id": "L14_LIFT_LOW",
+      "rect": [
+        980,
+        1175,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L14_ELEVATOR"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "purple",
+      "direction": -1
+    },
+    {
+      "id": "L14_LIFT_HIGH",
+      "rect": [
+        1250,
+        965,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L14_ELEVATOR"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "purple",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L14_CENTER_GATE",
+      "rect": [
+        880,
+        1025,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "orange"
+    },
+    {
+      "id": "L14_TOP_GATE",
+      "rect": [
+        900,
+        620,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "cyan"
+    }
+  ],
+  "elevators": [
+    {
+      "id": "L14_ELEVATOR",
+      "rect": [
+        1060,
+        1173,
+        90,
+        12
+      ],
+      "start_y": 1173,
+      "end_y": 963,
+      "speed": 9,
+      "color": "purple"
+    }
+  ],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        303,
+        1045,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        543,
+        1045,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        765,
+        1047,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        800,
+        1047,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        1555,
+        825,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        215,
+        615,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        650,
+        477,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1250,
+        477,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {
+    "L14_CENTER_GATE": "all"
+  },
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 10,
+  "original_map_id": 14,
+  "name": "Supreme Cross Temple",
+  "difficulty": "SUPREME",
+  "split": "test",
+  "spawns": {
+    "fire": [
+      90,
+      1143
+    ],
+    "water": [
+      145,
+      1143
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Cửa AND, thang nâng, relay tầng trên; hai đích riêng",
+  "display": {
+    "crop_top": 312,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L14_CENTER_GATE": "all",
+    "L14_TOP_GATE": "any",
+    "L14_ELEVATOR": "any"
+  }
+}

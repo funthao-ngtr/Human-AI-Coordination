@@ -1,0 +1,170 @@
+{
+  "world": {
+    "width": 1500,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [],
+  "hazards": [],
+  "buttons": [],
+  "levers": [
+    {
+      "id": "L15_FIRE",
+      "rect": [
+        300,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "fire",
+      "targets": [
+        "L15_GATE2"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "red",
+      "direction": -1
+    },
+    {
+      "id": "L15_WATER",
+      "rect": [
+        490,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "water",
+      "targets": [
+        "L15_GATE2"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "blue",
+      "direction": -1
+    },
+    {
+      "id": "L15_TEAM",
+      "rect": [
+        940,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L15_FINAL_GATE"
+      ],
+      "required_players": 2,
+      "on_direction": 1,
+      "color": "yellow",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L15_GATE2",
+      "rect": [
+        670,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "orange"
+    },
+    {
+      "id": "L15_FINAL_GATE",
+      "rect": [
+        1170,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "yellow"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        200,
+        570,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        230,
+        570,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        1320,
+        542,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1410,
+        542,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {
+    "L15_GATE2": "all"
+  },
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 8,
+  "original_map_id": 15,
+  "name": "Team Synchronization",
+  "difficulty": "HARD",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      80,
+      578
+    ],
+    "water": [
+      140,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Hai cần gạt riêng mở cửa AND; hai nhân vật cùng kích hoạt team lever theo hướng yêu cầu",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L15_GATE2": "all",
+    "L15_FINAL_GATE": "any"
+  }
+}

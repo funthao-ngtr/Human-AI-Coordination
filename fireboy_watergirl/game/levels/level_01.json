@@ -1,0 +1,102 @@
+{
+  "world": {
+    "width": 1200,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [],
+  "hazards": [
+    {
+      "rect": [
+        340,
+        608,
+        85,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        680,
+        608,
+        85,
+        12
+      ],
+      "type": "lava"
+    }
+  ],
+  "buttons": [],
+  "levers": [],
+  "doors": [],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        370,
+        480,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        710,
+        480,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        1010,
+        542,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1100,
+        542,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 1,
+  "original_map_id": 2,
+  "name": "Basic Navigation",
+  "difficulty": "EASY",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      80,
+      578
+    ],
+    "water": [
+      140,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Vượt hồ theo thuộc tính; hai nhân vật tự đến đích",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {}
+}
