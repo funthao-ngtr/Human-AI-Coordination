@@ -1,0 +1,12 @@
+# Initial weights; not tuned by RL experiments.
+progress: 2.0
+subgoal: 1.0
+interaction: 0.5
+cooperation: 2.0
+exit: 3.0
+gem_budget: 2.0
+gray_first: 3.0
+success: 30.0
+perfect: 5.0
+death: -30.0
+retry: -10.0
