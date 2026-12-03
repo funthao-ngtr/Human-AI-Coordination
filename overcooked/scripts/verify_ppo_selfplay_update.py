@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Verify a trained Overcooked PPO Self-play checkpoint can update and restore.
+"""Verify PPO Self-play policy sharing, one PPO update, and checkpoint restore.
 
-Run inside the same Python environment used for the original Overcooked-AI
-implementation. This diagnostic resumes an existing checkpoint, performs one
-additional PPO iteration, saves a new checkpoint, and verifies restoration.
-It does not claim that one iteration demonstrates learning quality.
+This diagnostic resumes a prior RLlib checkpoint, runs one additional PPO
+iteration, saves a fresh checkpoint, and verifies that its policy weights
+restore exactly. One iteration is an implementation test, not a learning
+quality or paper-reproduction result.
 """
 from __future__ import annotations
 
@@ -17,19 +17,21 @@ import dill
 import numpy as np
 
 
-def load_params(checkpoint: Path):
-    config_path = checkpoint.parent / "config.pkl"
-    if not config_path.is_file():
-        raise FileNotFoundError(
-            f"Missing config.pkl beside checkpoint: {config_path}"
-        )
-    with config_path.open("rb") as handle:
-        return dill.load(handle)
+def find_config(checkpoint: Path) -> Path:
+    for parent in (checkpoint.parent, *checkpoint.parents):
+        candidate = parent / "config.pkl"
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(
+        f"Could not find config.pkl in checkpoint ancestors of {checkpoint}"
+    )
 
 
 def snapshot_policy(policy):
-    weights = policy.get_weights()
-    return {key: np.array(value, copy=True) for key, value in weights.items()}
+    return {
+        key: np.array(value, copy=True)
+        for key, value in policy.get_weights().items()
+    }
 
 
 def compare_weights(before, after):
@@ -40,7 +42,6 @@ def compare_weights(before, after):
     for key in before:
         if before[key].shape != after[key].shape:
             raise AssertionError(f"Weight shape changed for {key}")
-        delta = float(np.max(np.abs(after[key] - before[key]))) if before[key].size else 0.0
         total_delta += float(np.sum(np.abs(after[key] - before[key])))
         if not np.array_equal(before[key], after[key]):
             changed.append(key)
@@ -50,11 +51,9 @@ def compare_weights(before, after):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--checkpoint", required=True, type=Path,
-                        help="Existing RLlib checkpoint directory (checkpoint_XXXXXX)")
-    parser.add_argument("--repo-root", type=Path, default=None,
-                        help="Overcooked-AI repository root; defaults to OVERCOOKED_REPO_ROOT")
-    parser.add_argument("--output-dir", type=Path, required=True,
-                        help="Directory in which the verification checkpoint will be saved")
+                        help="Existing RLlib checkpoint directory, e.g. checkpoint_000002")
+    parser.add_argument("--repo-root", type=Path, default=None)
+    parser.add_argument("--output-dir", required=True, type=Path)
     args = parser.parse_args()
 
     checkpoint = args.checkpoint.expanduser().resolve()
@@ -69,42 +68,48 @@ def main():
     repo_root = repo_root.expanduser().resolve()
     sys.path.insert(0, str(repo_root / "src"))
 
-    from human_aware_rl.rllib.rllib import (
-        load_trainer,
-        save_trainer,
-    )
+    from human_aware_rl.rllib.rllib import gen_trainer_from_params
 
-    params = load_params(checkpoint)
-    args.output_dir.expanduser().resolve().mkdir(parents=True, exist_ok=True)
+    config_path = find_config(checkpoint)
+    with config_path.open("rb") as handle:
+        params = dill.load(handle)
+
+    output_dir = args.output_dir.expanduser().resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     trainer = None
     restored = None
     try:
-        print(f"Loading checkpoint: {checkpoint}", flush=True)
-        trainer = load_trainer(str(checkpoint), true_num_workers=False)
+        print(f"Config: {config_path}", flush=True)
+        print(f"Restoring existing checkpoint: {checkpoint}", flush=True)
+
+        # Construct a compatible trainer from the saved experiment parameters.
+        # Use one local worker and CPU for this diagnostic to reduce overhead.
+        params["training_params"]["num_workers"] = 0
+        params["training_params"]["num_gpus"] = 0
+        trainer = gen_trainer_from_params(params)
+        trainer.restore(str(checkpoint))
 
         policy_ids = list(trainer.config["multiagent"]["policies"].keys())
         if policy_ids != ["ppo"]:
-            raise AssertionError(f"Expected one shared PPO policy, got {policy_ids}")
+            raise AssertionError(f"Expected exactly one shared PPO policy, got {policy_ids}")
 
         mapping_fn = trainer.config["multiagent"]["policy_mapping_fn"]
-        mapped_ids = {
+        mapped = {
             agent_id: mapping_fn(agent_id, None, None)
             for agent_id in ("ppo_0", "ppo_1")
         }
         print(f"Policy IDs: {policy_ids}", flush=True)
-        print(f"Agent-to-policy mapping: {mapped_ids}", flush=True)
-        if mapped_ids != {"ppo_0": "ppo", "ppo_1": "ppo"}:
-            raise AssertionError(f"Agents do not share PPO policy: {mapped_ids}")
+        print(f"Agent-to-policy mapping: {mapped}", flush=True)
+        if mapped != {"ppo_0": "ppo", "ppo_1": "ppo"}:
+            raise AssertionError(f"Agents do not share the same PPO policy: {mapped}")
 
-        policy = trainer.get_policy("ppo")
-        before = snapshot_policy(policy)
-
+        before = snapshot_policy(trainer.get_policy("ppo"))
         result = trainer.train()
-        after = snapshot_policy(policy)
+        after = snapshot_policy(trainer.get_policy("ppo"))
         changed, total_delta = compare_weights(before, after)
         if not changed:
-            raise AssertionError("No PPO policy weights changed after trainer.train()")
+            raise AssertionError("No PPO policy tensors changed after one train() iteration")
 
         print("UPDATE PASS", flush=True)
         print(f"Changed tensors: {len(changed)}/{len(before)}", flush=True)
@@ -113,21 +118,23 @@ def main():
         print(f"Timesteps total: {result.get('timesteps_total')}", flush=True)
         print(f"Episode reward mean: {result.get('episode_reward_mean')}", flush=True)
 
-        save_path = save_trainer(
-            trainer, params, path=str(args.output_dir.expanduser().resolve())
-        )
-        print(f"Saved verification checkpoint: {save_path}", flush=True)
-
+        saved_checkpoint = trainer.save(str(output_dir))
+        saved_path = getattr(saved_checkpoint, "checkpoint", saved_checkpoint)
+        saved_path = str(saved_path)
+        print(f"Saved verification checkpoint: {saved_path}", flush=True)
         expected = snapshot_policy(trainer.get_policy("ppo"))
+
         trainer.stop()
         trainer = None
 
-        restored = load_trainer(save_path, true_num_workers=False)
+        # Rebuild from the same saved experiment parameters, then restore.
+        restored = gen_trainer_from_params(params)
+        restored.restore(saved_path)
         actual = snapshot_policy(restored.get_policy("ppo"))
         if expected.keys() != actual.keys() or any(
             not np.array_equal(expected[key], actual[key]) for key in expected
         ):
-            raise AssertionError("Restored policy weights do not match saved weights")
+            raise AssertionError("Restored policy weights differ from saved weights")
 
         print("RESTORE PASS: restored PPO weights exactly match saved weights", flush=True)
         print("OVERALL PASS: shared policy, PPO update, checkpoint save and restore", flush=True)
