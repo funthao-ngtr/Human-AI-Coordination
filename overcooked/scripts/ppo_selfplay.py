@@ -110,6 +110,10 @@ def main():
     )
     results_dir.mkdir(parents=True, exist_ok=True)
 
+    # Reuse the same architecture configuration as the model diagnostic.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from overcooked.training.self_play.model import sacred_overrides
+
     sacred_args = [
         "with",
         f"training_params.num_gpus={gpus}",
@@ -123,6 +127,8 @@ def main():
         "verbose=" + ("True" if args.verbose else "False"),
         f"results_dir={results_dir}",
     ]
+
+    sacred_args.extend(sacred_overrides())
 
     print("===== PPO SELF-PLAY LAUNCHER =====", flush=True)
     print(f"Original source: {source}", flush=True)
