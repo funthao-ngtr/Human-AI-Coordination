@@ -42,3 +42,9 @@ datasets/
 .DS_Store
 Thumbs.db
 *Zone.Identifier
+
+# Preserve PPO Self-play implementation verification artifacts.
+!/overcooked/results/PPO_SelfPlay_Implementation_Results/**/
+!/overcooked/results/PPO_SelfPlay_Implementation_Results/**/*.pkl
+!/overcooked/results/PPO_SelfPlay_Implementation_Results/**/*.pickle
+!/overcooked/results/PPO_SelfPlay_Implementation_Results/**/events.out.tfevents.*
