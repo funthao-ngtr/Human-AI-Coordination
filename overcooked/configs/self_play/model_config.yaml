@@ -1,0 +1,11 @@
+# Pinned upstream defaults, not a claim of exact 2019 paper hyperparameters.
+upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
+model_params:
+  NUM_HIDDEN_LAYERS: 3
+  SIZE_HIDDEN_LAYERS: 64
+  NUM_FILTERS: 25
+  NUM_CONV_LAYERS: 3
+  CELL_SIZE: 256
+  D2RL: false
+  use_lstm: false
+shared_policy: true
