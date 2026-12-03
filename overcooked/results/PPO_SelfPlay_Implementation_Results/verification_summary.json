@@ -1,0 +1,28 @@
+{
+    "algorithm": "PPO Self-play",
+    "layout": "cramped_room",
+    "seed": 0,
+    "status": "PASS",
+    "exit_code": 0,
+    "policy_ids": [
+        "ppo"
+    ],
+    "agent_policy_mapping": {
+        "ppo_0": "ppo",
+        "ppo_1": "ppo"
+    },
+    "shared_policy_verified": true,
+    "policy_update_verified": true,
+    "changed_tensors": 16,
+    "total_tensors": 16,
+    "total_absolute_weight_delta": 13.722092,
+    "training_iteration": 3,
+    "timesteps_total": 2400,
+    "episode_reward_mean": 17.543420979515737,
+    "checkpoint_save_verified": true,
+    "checkpoint_restore_verified": true,
+    "restored_weights_exact_match": true,
+    "verification_checkpoint": "checkpoint_000003",
+    "result_source": "Observed verification console output",
+    "exported_at": "2026-12-03T09:05:50.316244+00:00"
+}
