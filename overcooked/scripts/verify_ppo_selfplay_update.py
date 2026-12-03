@@ -68,7 +68,31 @@ def main():
     repo_root = repo_root.expanduser().resolve()
     sys.path.insert(0, str(repo_root / "src"))
 
-    from human_aware_rl.rllib.rllib import gen_trainer_from_params
+    from human_aware_rl.rllib.rllib import (
+        TrainingCallbacks,
+        gen_trainer_from_params,
+    )
+
+    # Match the Ray 2.2 callback compatibility fix used by the existing launcher.
+    def compatible_on_train_result(
+        self, trainer=None, result=None, algorithm=None, **kwargs
+    ):
+        runner = trainer if trainer is not None else algorithm
+        if runner is None or result is None:
+            raise TypeError("Ray callback did not provide runner/result")
+        timestep = result["timesteps_total"]
+        runner.workers.foreach_worker(
+            lambda worker: worker.foreach_env(
+                lambda env: env.anneal_reward_shaping_factor(timestep)
+            )
+        )
+        runner.workers.foreach_worker(
+            lambda worker: worker.foreach_env(
+                lambda env: env.anneal_bc_factor(timestep)
+            )
+        )
+
+    TrainingCallbacks.on_train_result = compatible_on_train_result
 
     config_path = find_config(checkpoint)
     with config_path.open("rb") as handle:
