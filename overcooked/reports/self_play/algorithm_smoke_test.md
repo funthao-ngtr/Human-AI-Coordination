@@ -127,4 +127,4 @@ overcooked/
 
 Phần kiểm thử kỹ thuật xác nhận launcher, shared policy, rollout, cập nhật weights, checkpoint save/restore và logging hoạt động trong cấu hình thử nghiệm. Sau khi lưu artifact, báo cáo và hoàn thiện phần đối chiếu source với paper, có thể đóng Task 1 trong phạm vi PPO Self-play và chuyển sang phase huấn luyện chính thức. Kết quả này không phải bằng chứng đã tái hiện hiệu năng định lượng của paper.
 
-**Repository layout update:** Current executable scripts are in `scripts/self_play/`. The paths above describe the original verification; compatibility entry points remain at the old locations.
+**Repository layout update:** Current executable scripts are in `scripts/self_play/`. The paths above describe the original verification; the old entry points have been removed.

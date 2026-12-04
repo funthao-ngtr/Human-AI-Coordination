@@ -60,4 +60,4 @@ Smoke testing does not establish policy quality or paper reproduction. Only two 
 ## Conclusion
 Original Task 3 pipeline: OVERALL PASS for technical smoke testing on Kaggle. Relocated source: unit tests and CLI PASS, end-to-end recheck pending.
 
-Current layout: method-specific scripts and tests are under self_play/. Legacy entry points remain for older notebooks. End-to-end recheck of this layout remains pending.
+Current layout: method-specific scripts and tests are under self_play/. Legacy entry points have been removed; update notebook paths before rerunning. End-to-end recheck of this layout remains pending.
