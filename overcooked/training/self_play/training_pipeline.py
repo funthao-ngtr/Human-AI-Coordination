@@ -27,7 +27,7 @@ def run(args):
             stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             root = (args.results_dir/'self_play'/layout/f'seed_{seed}'/stamp).resolve()
             root.mkdir(parents=True, exist_ok=False)
-            command = [sys.executable, str(ROOT/'scripts/ppo_selfplay.py'), '--repo-root', str(args.repo_root.resolve()), '--mode', args.mode, '--layout', layout, '--seed', str(seed), '--results-dir', str(root/'ray')]
+            command = [sys.executable, str(ROOT/'scripts/self_play/ppo_selfplay.py'), '--repo-root', str(args.repo_root.resolve()), '--mode', args.mode, '--layout', layout, '--seed', str(seed), '--results-dir', str(root/'ray')]
             defaults = dict(iterations=2,workers=2,gpus=1,batch_size=800,minibatch_size=800,save_freq=1) if args.mode=='smoke' else dict(iterations=420,workers=30,gpus=1,batch_size=12000,minibatch_size=2000,save_freq=25)
             for name, default in defaults.items():
                 value = getattr(args,name)

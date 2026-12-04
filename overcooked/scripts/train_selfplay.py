@@ -1,8 +1,6 @@
-"""Run from the project root using the verified Python environment."""
-import sys
+"""Compatibility entry point for existing notebooks; use scripts/self_play/train_selfplay.py for new runs."""
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from overcooked.training.self_play.training_pipeline import parser, run
+import runpy
 
-if __name__ == '__main__':
-    run(parser().parse_args())
+if __name__ == "__main__":
+    runpy.run_path(str(Path(__file__).resolve().parent / "self_play" / "train_selfplay.py"), run_name="__main__")
