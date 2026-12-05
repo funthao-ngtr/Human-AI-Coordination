@@ -1,0 +1,6 @@
+method: self_play
+layout: counter_circuit_o_1order
+paper:
+  lr: 0.0008
+  shaping_horizon: 2500000
+  approximate_curve_endpoint: 8000000
