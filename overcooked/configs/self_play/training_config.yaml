@@ -1,6 +1,6 @@
 method: self_play
 upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
-formal_approved: false
+formal_approved: true
 # All budgets are environment timesteps, not agent actions.
 common:
   horizon: 400
@@ -50,7 +50,7 @@ profiles:
     checkpoint_every: 2
     recipe: paper_adapted
   formal:
-    # Preferred 2M budget; pending quota and common comparison-budget confirmation.
+    # Approved Self-play budget; PPO-BC owner may use this as reference.
     iterations: 417
     workers: 2
     batch_size: 4800
