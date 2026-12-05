@@ -1,0 +1,6 @@
+method: self_play
+layout: coordination_ring
+paper:
+  lr: 0.0006
+  shaping_horizon: 3500000
+  approximate_curve_endpoint: 10000000

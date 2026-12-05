@@ -1,0 +1,6 @@
+method: self_play
+layout: forced_coordination
+paper:
+  lr: 0.0008
+  shaping_horizon: 2500000
+  approximate_curve_endpoint: 7500000

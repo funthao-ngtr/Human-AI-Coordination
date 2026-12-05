@@ -1,0 +1,3 @@
+method: self_play
+formal_seeds: [0, 1, 2]
+pilot_seed: 0
