@@ -50,7 +50,8 @@ profiles:
     checkpoint_every: 2
     recipe: paper_adapted
   formal:
-    iterations: 209
+    # Preferred 2M budget; pending quota and common comparison-budget confirmation.
+    iterations: 417
     workers: 2
     batch_size: 4800
     minibatch_size: 800
@@ -71,7 +72,7 @@ recipes:
     entropy_start: 0.1
     entropy_end: 0.1
     entropy_horizon: 300000
-    # Provisional reduced-budget schedule; lock after pilot.
+    # Pilot-tested schedule on cramped_room; retain when changing nominal training budget.
     shaping_horizon: 600000
     use_phi: false
     old_dynamics: true
