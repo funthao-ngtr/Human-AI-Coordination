@@ -1,6 +1,6 @@
 # Đối chiếu paper và implementation thực tế — PPO Self-play
 
-**Task 6.1–6.2 | Phiên bản preliminary, 06/12/2026**
+**Task 6.1–6.2 | Phiên bản preliminary cập nhật 06/12/2026 — 3/5 layouts**
 
 Phạm vi: PPO Self-play của đồ án DS201 trên Overcooked. Không đánh giá BC Human Model/PPO-BC. Phân biệt paper 2019, source upstream được ghim và cấu hình nhóm; source upstream không mặc nhiên là bản code nguyên gốc năm 2019.
 
@@ -52,7 +52,21 @@ Bảng chi tiết: [hyperparameter_comparison.csv](hyperparameter_comparison.csv
 - Mỗi agent nhận sparse team reward cộng event shaping riêng. Callback cập nhật factor dựa trên timesteps_total; resume áp lại factor từ trạng thái đã commit.
 - Lưu checkpoint mỗi 5 iterations và khi hoàn tất hoặc tạm dừng; kiểm tra algorithm_state.pkl trước khi cập nhật session_state.json. Ghi metrics theo segment, loại bản ghi chưa commit và trùng iteration khi xuất CSV.
 - Resume đã được kiểm tra bằng archive/restore trong cùng session và process mới ở Task 4; chưa chứng minh RNG/rollout bitwise hoặc khôi phục qua reset Kaggle thật.
-- Cramped Room có 3 run hoàn tất; 4 layout còn lại là cấu hình dự kiến. Model verification cũ có 5 PASS nhưng mục Counter Circuit mang ID counter_circuit, không đủ chứng minh formal ID counter_circuit_o_1order đã chạy với recipe mới.
+- Cramped Room, Asymmetric Advantages và Coordination Ring có 9 run hoàn tất; Forced Coordination và Counter Circuit còn chờ kết quả. Model verification cũ có 5 PASS nhưng mục Counter Circuit mang ID counter_circuit, không đủ chứng minh formal ID counter_circuit_o_1order đã chạy với recipe mới.
+
+## 4.1. Xác minh cấu hình thực tế sau 9 runs
+
+Đối chiếu toàn bộ 9 resolved_config.json tại commit kết quả `9dc32d2558188b3a4eae44ed12c57246c970aa1d`: mọi trường chung giống nhau khi loại layout, seed và LR; LR lần lượt 0.001, 0.001, 0.0006 đúng cấu hình từng layout. Hai commit nguồn và hash diff rỗng nhất quán; đây là bằng chứng về tracked source, không phải kiểm chứng mọi dependency hoặc trạng thái runtime.
+
+| Layout | Seeds | LR | Shaping horizon | Workers | Batch/minibatch | Steps/seed | Bằng chứng |
+|---|---|---:|---:|---:|---|---:|---|
+| Cramped Room | 0,1,2 | 0.001 | 600000 | 2 | 4800/800 | 2001600 | [Kết quả](../../results/self_play/cramped_room/) |
+| Asymmetric Advantages | 0,1,2 | 0.001 | 600000 | 2 | 4800/800 | 2001600 | [Kết quả](../../results/self_play/asymmetric_advantages/) |
+| Coordination Ring | 0,1,2 | 0.0006 | 600000 | 2 | 4800/800 | 2001600 | [Kết quả](../../results/self_play/coordination_ring/) |
+| Forced Coordination | Dự kiến 0,1,2 | 0.0008 | 600000 | 2 | 4800/800 | 2001600 | Chưa xác nhận |
+| Counter Circuit | Dự kiến 0,1,2 | 0.0008 | 600000 | 2 | 4800/800 | 2001600 | Chưa xác nhận |
+
+Ba layout đã hoàn thành có 417 iterations/seed, mỗi iteration tăng đúng 4800 environment steps. Không thay đổi recipe formal. Chênh lệch shaping horizon so với paper đặc biệt lớn ở Coordination Ring (600k/3.5M ≈ 17.1%; CR và AA 600k/2.5M = 24%). Đây là giới hạn và giả thuyết cần kiểm tra, không phải kết luận nhân quả.
 
 ## 5. Quy ước reward và so sánh paper
 
@@ -60,4 +74,4 @@ Trong rllib.py, reward agent i = sparse team reward + factor × dense reward c�
 
 ## 6. Kết luận
 
-Tái hiện nguyên lý PPO Self-play và nhiều thông số công bố, nhưng kiến trúc/encoder, quy mô huấn luyện, shaping horizon, runtime framework và thống kê có khác biệt. Đây là bản tái hiện điều chỉnh theo tài nguyên, không phải exact replication. Chưa kết luận mức tương đồng performance trên 5 layouts hoặc với human partners. Phần BC/PPO-BC do người phụ trách tương ứng bổ sung.
+Tái hiện nguyên lý PPO Self-play và nhiều thông số công bố, nhưng kiến trúc/encoder, quy mô huấn luyện, shaping horizon, runtime framework và thống kê có khác biệt. Đây là bản tái hiện điều chỉnh theo tài nguyên, không phải exact replication. Đã có bằng chứng thực thi 9/15 runs, nhưng chất lượng học khác nhau giữa layouts (xem reproduction_report.md). Chưa kết luận mức tương đồng performance trên 5 layouts hoặc với human partners. Phần BC/PPO-BC do người phụ trách tương ứng bổ sung.
