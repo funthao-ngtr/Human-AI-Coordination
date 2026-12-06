@@ -36,9 +36,9 @@ Nguồn: [training_results.csv](../../results/self_play/cramped_room/training_re
 | Mean | 5.9333 | 11.8667 | 5.6640 | 3244.51 |
 | Sample SD | 0.9238 | 1.8475 | 1.0451 | — |
 
-Tổng 1,251 metric rows, 6,004,800 environment steps, 9,733.54 s (~2.70 giờ) wall time training. Final sparse SEM=0.5333. Mean reward cuối là thống kê training, không phải điểm đánh giá độc lập. Checkpoint cuối mỗi seed được lưu trong repo; chưa chạy inference độc lập từ các checkpoint formal này.
+Tổng 1,251 metric rows, 6,004,800 environment steps, 9,733.53 s (~2.70 giờ) wall time training. Final sparse SEM=0.5333. Mean reward cuối là thống kê training, không phải điểm đánh giá độc lập. Checkpoint cuối mỗi seed được lưu trong repo; chưa chạy inference độc lập từ các checkpoint formal này.
 
-Sparse reward tăng ở giai đoạn đầu, giảm quanh giai đoạn giảm shaping, sau đó phục hồi một phần. Không quy kết nguyên nhân cho shaping horizon vì thiếu đối chứng; chưa kết luận hội tụ. Total reward sau shaping bằng 2× sparse trong dữ liệu quan sát, phù hợp cơ chế reward cho hai agent. Không so trực tiếp với Figure 8 khi đơn vị chưa được chuẩn hóa.
+Sparse reward tăng ở giai đoạn đầu, giảm quanh giai đoạn giảm shaping, sau đó phục hồi một phần. Không quy kết nguyên nhân cho shaping horizon vì thiếu đối chứng; chưa kết luận hội tụ. Total reward tại các mốc cuối bằng 2× sparse trong dữ liệu quan sát, phù hợp cơ chế reward cho hai agent. Không so trực tiếp với Figure 8 khi đơn vị chưa được chuẩn hóa.
 
 ## 4. Thành phần tái hiện và giới hạn
 

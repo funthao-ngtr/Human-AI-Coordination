@@ -56,7 +56,7 @@ Bảng chi tiết: [hyperparameter_comparison.csv](hyperparameter_comparison.csv
 
 ## 5. Quy ước reward và so sánh paper
 
-Trong rllib.py, reward agent i = sparse team reward + factor × dense reward của i. Vì cả hai agent cùng nhận sparse reward, tổng hai reward có thể gấp đôi team reward khi factor=0. CSV phân biệt episode_reward_mean và sparse_reward_mean; quan sát Cramped Room xác nhận tỷ lệ 2 ở giai đoạn sau shaping. Không so sánh trực tiếp total reward với paper nếu chưa xác minh định nghĩa, đơn vị, horizon, smoothing và chế độ evaluation tương ứng. Paper báo standard error, notebook hiện xuất sample SD; muốn báo SEM tính SD/sqrt(n) tại từng mốc đủ dữ liệu. Không thay SD bằng SEM một cách âm thầm.
+Trong rllib.py, reward agent i = sparse team reward + factor × dense reward của i. Vì cả hai agent cùng nhận sparse reward, tổng hai reward có thể gấp đôi team reward khi factor=0. CSV phân biệt episode_reward_mean và sparse_reward_mean; quan sát Cramped Room cho thấy tỷ lệ 2 ở các mốc cuối; không áp dụng đồng nhất ngay sau mốc 600k. Không so sánh trực tiếp total reward với paper nếu chưa xác minh định nghĩa, đơn vị, horizon, smoothing và chế độ evaluation tương ứng. Paper báo standard error, notebook hiện xuất sample SD; muốn báo SEM tính SD/sqrt(n) tại từng mốc đủ dữ liệu. Không thay SD bằng SEM một cách âm thầm.
 
 ## 6. Kết luận
 
