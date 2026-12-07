@@ -9,9 +9,23 @@ class ConfigTests(unittest.TestCase):
                 self.assertEqual(c["iterations"]*c["batch_size"],96000)
                 self.assertEqual(c["batch_size"]//c["minibatch_size"],6)
                 self.assertEqual(fingerprint(c),fingerprint(resolve(profile,layout,0)))
-    def test_formal_locked(self):
+    def test_formal_budget(self):
+        self.assertEqual(resolve("formal","cramped_room",0)["iterations"],417)
         with self.assertRaises(ValueError):
-            resolve("formal","cramped_room",0)
+            resolve("formal","cramped_room",99)
+    def test_recovery(self):
+        for layout,horizon in (("coordination_ring",3500000),("forced_coordination",2500000),("counter_circuit_o_1order",2500000)):
+            for seed in (0,1,2):
+                old=resolve("formal",layout,seed)
+                new=resolve("shaping_recovery",layout,seed)
+                self.assertEqual(new["shaping_horizon"],horizon)
+                self.assertEqual(new["iterations"]*new["batch_size"],4003200)
+                self.assertEqual(old["shaping_horizon"],600000)
+                self.assertEqual({k:v for k,v in old.items() if k not in ("profile","iterations","shaping_horizon")},{k:v for k,v in new.items() if k not in ("profile","iterations","shaping_horizon")})
+        with self.assertRaises(ValueError):
+            resolve("shaping_recovery","cramped_room",0)
+        with self.assertRaises(ValueError):
+            resolve("shaping_recovery","coordination_ring",99)
     def test_smoke(self):
         self.assertEqual(resolve("resume_smoke","cramped_room",0)["iterations"],2)
     def test_unknown_layout(self):

@@ -18,7 +18,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--repo-root", required=True, type=Path)
     p.add_argument("--output-root", required=True, type=Path)
-    p.add_argument("--profile", required=True, choices=["resume_smoke","pilot_a","pilot_b","pilot_c","pilot_d","formal"])
+    p.add_argument("--profile", required=True, choices=["resume_smoke","pilot_a","pilot_b","pilot_c","pilot_d","formal","shaping_recovery"])
     p.add_argument("--layout", required=True, choices=LAYOUTS)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-hours", type=float, default=7)
