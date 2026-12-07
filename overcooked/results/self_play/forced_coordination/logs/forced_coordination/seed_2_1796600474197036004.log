@@ -1,0 +1,19 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING - PPO RLLib - No observers have been added to this run
+INFO - PPO RLLib - Running command 'main'
+INFO - PPO RLLib - Started
+/kaggle/working/overcooked_ai/.venv_overcooked_ppo/lib/python3.10/site-packages/ray/rllib/utils/pre_checks/env.py:434: DeprecationWarning: `np.bool` is a deprecated alias for the builtin `bool`. To silence this warning, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  if not isinstance(done_, (bool, np.bool, np.bool_)):
+SESSION STATUS {
+  "fingerprint": "707d84cc99dee566f0ff52d37282452e2972b47e4aa16067299b82703f813804",
+  "status": "completed",
+  "iteration": 417,
+  "timesteps": 2001600,
+  "checkpoint": "checkpoints/segment_20261206T234118_iter_000417/checkpoint_000417"
+}
+INFO - PPO RLLib - Result: {'average_sparse_reward': 0.0, 'average_total_reward': 0.0}
+INFO - PPO RLLib - Completed after 0:54:47
+Back up the ENTIRE run directory before ending this Kaggle session: /kaggle/working/PPO_SelfPlay_Forced_Coordination/self_play/formal/forced_coordination/seed_2
