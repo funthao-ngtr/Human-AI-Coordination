@@ -34,7 +34,7 @@ Observation bounds vô cực; progress reward chưa có route graph; V3 không c
 ## Bằng chứng
 
 - [Overcooked environment verification](../overcooked/reports/Overcooked_Environment_Verification_Report.md)
-- [Overcooked smoke test](../overcooked/reports/self_play/algorithm_smoke_test.md)
+- [Overcooked smoke test](../overcooked/reports/self_play/paper_faithful_report.md#2-technical-verification-tasks-3133)
 - [Fireboy & Watergirl Task 3 report](../fireboy_watergirl/docs/task3/environment_test_report.md)
 - [Native summary](../fireboy_watergirl/results/task3/native_summary.json)
 

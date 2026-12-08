@@ -23,7 +23,7 @@ Trong mỗi môi trường, `configs/`, `training/`, `evaluation/`, `scripts/`, 
 
 ## Kiểm thử và thực nghiệm
 
-- [Overcooked: báo cáo môi trường](overcooked/reports/Overcooked_Environment_Verification_Report.md), [PPO smoke test](overcooked/reports/self_play/algorithm_smoke_test.md). Dùng môi trường dependencies riêng theo báo cáo/notebook, không ép dùng chung với Fireboy & Watergirl.
+- [Overcooked: báo cáo môi trường](overcooked/reports/Overcooked_Environment_Verification_Report.md), [PPO smoke test](overcooked/reports/self_play/paper_faithful_report.md#2-technical-verification-tasks-3133). Dùng môi trường dependencies riêng theo báo cáo/notebook, không ép dùng chung với Fireboy & Watergirl.
 - [Fireboy & Watergirl: hướng dẫn](fireboy_watergirl/README.md), [báo cáo Task 3](fireboy_watergirl/docs/task3/environment_test_report.md). Từ thư mục `fireboy_watergirl/` chạy `python -m pip install -r configs/task3/requirements-task3.txt` rồi `python scripts/task3/native_verify.py`.
 - Import environment chính thức của Fireboy & Watergirl: `from environment import FireWaterEnv` khi chạy từ thư mục game. `environment/legacy/` chỉ phục vụ kiểm thử và replay lịch sử.
 
@@ -35,4 +35,4 @@ Khi kết thúc mỗi task, cập nhật `docs/project_status.md` và lưu log t
 
 ## Self-play hiện hành
 
-Dùng [Paper-faithful](overcooked/reports/self_play/paper_faithful_report.md) và [training plan](overcooked/reports/self_play/training_plan.md). Kết quả cấu hình cũ được lưu tại [outdated_repo](outdated_repo/self_play/README.md); không dùng để đánh giá cấu hình mới. Repository tác giả năm 2019 dùng để đối chiếu, runtime vẫn là RLlib port đã pin. PPO-BC và Fireboy & Watergirl không thay đổi.
+Dùng [Paper-faithful](overcooked/reports/self_play/paper_faithful_report.md). Kết quả cấu hình cũ được lưu tại [outdated_repo](outdated_repo/self_play/README.md); không dùng để đánh giá cấu hình mới. Repository tác giả năm 2019 dùng để đối chiếu, runtime vẫn là RLlib port đã pin. PPO-BC và Fireboy & Watergirl không thay đổi.

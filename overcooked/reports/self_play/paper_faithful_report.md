@@ -1,18 +1,23 @@
-# Paper-faithful Self-play: resource-adjusted reproduction
+# PPO Self-play — paper-faithful reproduction
 
-## Scope
-Retain the group's pinned modern Overcooked-AI/RLlib implementation, using the 2019 source only as a reference. No PPO-BC, Human Model, human data or Fireboy & Watergirl code is changed. Do not claim exact replication. Technical smoke verification passed; pilot and formal performance are pending.
+**Status (08/12/2026):** training smoke PASS; pilot training in progress (user-reported); formal training and independent evaluation pending. This is a resource-adjusted reproduction, not exact replication.
 
-References:
-- Carroll et al. (2019), Appendix B, Table 2 and Figure 8: https://arxiv.org/abs/1910.05789
-- Original reference: https://github.com/HumanCompatibleAI/human_aware_rl/tree/2507b93885ceba21475f157fc1824bd3945e6a8e
-- Original reward aggregation: human_aware_rl/baselines_utils.py and Overcooked submodule 6eaceb0a9a2501f1b9fccbf4c7016d6662ed1108.
-- Current upstream: HumanCompatibleAI/overcooked_ai @ 739950a079cdaed5a44fcc662efc40244c205d06.
+## 1. Method and configuration (Tasks 3.1–3.4, 3.6)
 
-## Configuration
-All five layouts: shared PPO policy, dense width 32, 3 CNN layers (25 filters each), gamma .99, lambda .98, clip .05, grad clip .1, entropy .1, value coefficient .5 (paper-based), 8 SGD epochs. Constant LR, no explicit KL penalty (implementation choice). Team dense reward is the sum of the two individual dense rewards, added to each agent's common sparse reward with the original annealing horizon. No BC partners. Modern encoder and RLlib differ from the original Baselines stack.
+Reference: [Carroll et al. (2019), Appendix B, Table 2, Figure 8](https://arxiv.org/abs/1910.05789); [2019 implementation](https://github.com/HumanCompatibleAI/human_aware_rl/tree/2507b93885ceba21475f157fc1824bd3945e6a8e); [pinned RLlib port](https://github.com/HumanCompatibleAI/overcooked_ai/tree/739950a079cdaed5a44fcc662efc40244c205d06). The original code is a reference, not the executable runtime.
 
-| Layout | LR | Shaping horizon (environment steps) |
+| Component | Active profile | Difference / rationale |
+|---|---|---|
+| Method | Shared PPO policy; no BC partner or BC loss | Upstream PPO optimizer retained |
+| Model | CNN 25 filters × 3 (5×5, 3×3, 3×3); 3 dense layers, width 32 | Modern observation encoder, not original 20 masks |
+| PPO | Gamma .99, lambda .98, clip .05, grad clip .1, VF .5, entropy .1, 8 SGD epochs | KL 0 is a port choice |
+| Reward | Old dynamics; team sparse + annealed team dense per agent; no phi | Isolated patch matches original scalar team shaping |
+| Resources | 2 workers, batch 4800, minibatch 800 | Paper: ~30 parallel environments, batch 12000/2000 |
+| Training | 417 iterations, 2,001,600 environment steps per seed | Reduced from paper's larger layout-dependent budget |
+| Seeds | 0 pilot; formal 0, 1, 2 | Paper: 5 |
+| Internal evaluation | Horizon 400, every 50 iterations, 5 games | Not final independent evaluation |
+
+| Layout | Constant LR | Shaping horizon (steps) |
 |---|---:|---:|
 | cramped_room | .001 | 2500000 |
 | asymmetric_advantages | .001 | 2500000 |
@@ -20,44 +25,35 @@ All five layouts: shared PPO policy, dense width 32, 3 CNN layers (25 filters ea
 | forced_coordination | .0008 | 2500000 |
 | counter_circuit_o_1order | .0008 | 2500000 |
 
-Resource adaptations: 2 workers, batch 4800, minibatch 800, 417 iterations / 2001600 environment steps per seed, horizon 400. The shaping factor remains positive at this budget, so post-shaping learning and paper-level performance are not established. Seed 0 is a pilot; formal comparison requires seeds 0, 1, 2 and a common sparse-reward evaluation protocol. The original paper uses larger budgets and five seeds.
+Detailed comparison: [CSV](hyperparameter_comparison.csv). Executable configuration: [configs](../../configs/self_play/). Shaping remains active at the 2M endpoint; post-shaping performance is unverified.
 
-## Minimal verification and run
-From the project root (PyYAML required):
-```sh
-python -m unittest discover -s overcooked/tests/self_play -p 'test_session_config_selfplay.py'
-python -m unittest discover -s overcooked/tests/self_play -p 'test_team_shaping.py'
-```
-Use the existing validated Python 3.10 / TensorFlow 2.12 / Ray 2.2 environment. Clone the pinned upstream into a NEW dedicated directory, never a clone shared with PPO-BC. Set PYTHONPATH to project root and upstream/src. The runner explicitly patches only that clone, records the diff fingerprint, and checks the actual RLlib configuration.
-```sh
-python overcooked/scripts/self_play/train_selfplay_session.py --repo-root /path/to/dedicated/overcooked_ai --output-root /path/to/smoke_results --profile paper_faithful --layout asymmetric_advantages --seed 0 --isolated-team-shaping --segment-iterations 2
-```
-For a fresh pilot use a DIFFERENT output root and omit --segment-iterations. For a resume use the same project commit, upstream diff, output root and --resume. Old baseline checkpoints cannot be loaded as paper_faithful training resumes. Current repository notebooks pin the smoke-tested revision 8963b02; historical executed notebooks are archived. The independently supplied paper_faithful notebooks use the same intended recipe, but have their own project fingerprint.
+**Reward interpretation:** each agent receives r_sparse + alpha × (dense_0 + dense_1). RLlib episode_reward_mean sums both agent returns; use sparse_reward_mean (team reward counted once) for training comparisons. Raw shaped_reward_mean excludes alpha. Do not reconstruct total reward from moving averages with varying alpha. Independent evaluation uses sparse return.
 
-## Task 1–4 disposition
-1. Retain PPO, shared-policy rollout and algorithm implementation. Test team shaping and smoke run.
-2. Retain observation encoder and model implementation; new profile overrides width. Check policy model at startup.
-3. Retain checkpoint and pipeline machinery; add opt-in wrapper patch, actual config validation and diagnostics. Test a short run before committing GPU budget.
-4. Retain old profiles and seeds; new candidate profile uses layout-specific references and records deviations.
-
-Previous configurations, reports, notebooks and training artifacts are archived under outdated_repo/self_play/pre_cleanup. Legacy configuration profiles remain in the validated resolver for compatibility, not as active experiment choices. No prior training artifacts are discarded or treated as evidence for the new profile. PPO-BC owner should review equivalent shared assumptions before formal comparison, but BC checkpoints/data need not be regenerated solely for this change. PPO-BC means a PPO agent learning with a frozen BC partner, not an additive BC loss on PPO unless explicitly implemented and justified.
-
-## CPU verification (2026-12-08)
-
-Evidence: user-provided Kaggle console output from the repository-check notebook; the original log file was not downloaded. The pasted excerpt does not include a checkout SHA, so exact tested revision is not independently established.
+## 2. Technical verification (Tasks 3.1–3.3)
 
 | Check | Result |
 |---|---|
-| compileall (Self-play training, scripts, tests) | PASS (exit 0) |
-| test_session_config_selfplay.py | 6/6 PASS (0.963 s) |
-| test_team_shaping.py | 2/2 PASS (0.001 s) |
-| Total unit tests | 8/8 PASS |
+| CPU compileall | PASS |
+| Config / team shaping unit tests | 6/6 + 2/2 PASS |
+| GPU training smoke, AA seed 0 | 2 iterations / 9600 steps, resumed to 10 / 48000 |
+| Runtime checks | 7/7 PASS |
+| PPO weight update | 16 tensors changed; max absolute delta .2699370384 |
+| Team shaping probe | 1200 steps each at alpha 1, .5, 0; two asymmetric dense events per setting; max error 0 |
 
-Covered tests: test_formal_budget, test_paper_faithful, test_pilot_budget, test_recovery, test_smoke, test_unknown_layout, test_invalid_anchor, test_team_reward.
+Evidence: [smoke artifacts](../../results/self_play/paper_faithful/smoke_test/). Runtime project commit 8963b021b028bb3c035dcab89a30b296a98489be, upstream 739950a079cdaed5a44fcc662efc40244c205d06. CPU results are from a pasted Kaggle excerpt without checkout SHA or original log. The GPU smoke ZIP contains metrics and checks, not checkpoint binaries. Resume was tested in two processes within one Kaggle session, not across a full reset. Sparse reward was zero in the team-shaping probe, so nonzero sparse handling was not directly verified. No formal performance or convergence claim.
 
+## 3. Training and evaluation plan (Task 3.5 / Stage 4)
 
-## Reward conventions
-At each step each agent receives the same team reward: r_i = r_sparse + alpha * (dense_0 + dense_1). RLlib episode_reward_mean sums both agents' returns, so it is twice the per-agent shaped return (over the same episodes). sparse_reward_mean is the team task score counted once; shaped_reward_mean is raw team shaping, without alpha. Moving averages and varying alpha prevent reconstructing total reward from the separately averaged fields using one fixed alpha. Use sparse_reward_mean for training curves comparable in meaning to Figure 8, not RLlib episode_reward_mean. Independent evaluation uses team sparse return; do not mix training and evaluation.
+Use the [five training notebooks](../../notebooks/self_play/) and the verified Python 3.10 / TF 2.12 / Ray 2.2 stack. They pin the training revision: never change the project or upstream fingerprint while resuming. Use a dedicated upstream clone and preserve the entire run directory. Start seed 0 per layout, then expand to seeds 1 and 2 after pilot review. Formal plan: 15 runs, 30,024,000 environment steps. Cramped Room, Asymmetric Advantages and Coordination Ring pilots were reported in progress on 08/12; other layouts pending verification.
 
-## Runtime evidence (2026-12-08)
-User-supplied Kaggle artifacts: selfplay_paper_faithful_smoke_test.zip and executed runtime smoke notebook. Project commit 8963b021b028bb3c035dcab89a30b296a98489be; upstream 739950a079cdaed5a44fcc662efc40244c205d06. Asymmetric Advantages seed 0. Fresh 2 iterations (9600 steps), resumed to 10 (48000). All seven checks in smoke_summary.json PASS; 16 PPO tensors changed, max absolute delta 0.2699370384. Actual config confirmed width 32, constant LR .001, KL 0, horizon 2.5M, single PPO policy and no BC partner. Environment test: 1200 steps each at alpha 1, .5, 0; two asymmetric dense events per setting; max error 0. Sparse sum in these reward-test rollouts was 0, so nonzero sparse reward handling was not directly tested by that probe. CPU compileall exit 0 and 8/8 config/synthetic unit tests PASS (reported console excerpt). Smoke run is intentionally paused at iteration 10. No final held-out evaluation, no convergence claim, and no formal three-seed result. See [evidence](../../results/self_play/paper_faithful/smoke_test/README.md).
+Use the [evaluation protocol](../../../docs/evaluation_protocol.md) and [evaluation smoke notebook](../../notebooks/evaluation/evaluation_smoke_test.ipynb) separately from training. Evaluation smoke, timing pilot, HProxy verification and formal results remain pending. No PPO-BC training changes.
+
+For fresh CLI runs use the dedicated upstream clone, set PYTHONPATH to project root and upstream/src, and invoke:
+```sh
+python overcooked/scripts/self_play/train_selfplay_session.py --repo-root /path/to/upstream --output-root /path/to/results --profile paper_faithful --layout asymmetric_advantages --seed 0 --isolated-team-shaping
+```
+For a short training smoke, use a different output root and add --segment-iterations 2; for resume use the original fingerprints and --resume.
+
+## 4. History and limitations
+
+Legacy training results are in [outdated_repo](../../../outdated_repo/self_play/README.md); never use them as current-profile evidence. [Original separate reports](../../../outdated_repo/self_play/report_cleanup_20261208/README.md) are archived unchanged. Configuration, evidence and results are kept separately; update this report only when new verified findings arrive.
