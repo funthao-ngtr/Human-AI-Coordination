@@ -70,7 +70,7 @@ def seed_everything(seed: int) -> None:
 
 def first_episode_info(result: dict) -> dict:
     infos = result.get("ep_infos", [])
-    if not infos:
+    if infos is None or len(infos) == 0:
         return {}
     info = infos[0]
     if isinstance(info, (list, tuple, np.ndarray)):
@@ -153,20 +153,22 @@ def main() -> int:
         raise FileNotFoundError(f"Config not found: {config_path}")
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     horizon = int(cfg["environment"]["horizon"])
-    episodes = int(args.episodes if args.episodes is not None else (cfg["evaluation"]["rollouts_per_checkpoint"] if args.mode == "formal" else 3))
+    episodes = int(args.episodes if args.episodes is not None else (cfg["evaluation"]["rollouts_per_checkpoint"] if args.mode == "formal" else cfg["evaluation"][args.mode + "_episodes"]))
     if args.mode == "formal" and (episodes != cfg["evaluation"]["rollouts_per_checkpoint"] or args.training_seed not in cfg["evaluation"]["training_seeds"] or not cfg["resource_policy"]["formal_batch_approved"]):
         raise ValueError("Formal run requires approved settings, configured seed and rollout count")
     base_eval_seed = int(
         args.evaluation_seed if args.evaluation_seed is not None
         else cfg["evaluation"]["evaluation_seed_base"]
     )
+    if args.mode == "formal" and base_eval_seed != cfg["evaluation"]["evaluation_seed_base"]:
+        raise ValueError("Formal evaluation seed base is fixed")
     event_key = cfg["evaluation"].get("soup_event_key", "soup_delivery")
     old_dynamics = bool(cfg["environment"].get("old_dynamics", True))
 
     if episodes < 1 or horizon < 1:
         raise ValueError("episodes and horizon must be positive")
     checkpoint = args.checkpoint.resolve()
-    if not checkpoint.is_dir() or not (checkpoint / "rllib_checkpoint.json").is_file():
+    if not checkpoint.is_dir() or not (checkpoint / "rllib_checkpoint.json").is_file() or not (checkpoint / "algorithm_state.pkl").is_file():
         raise FileNotFoundError(f"Invalid RLlib checkpoint directory: {checkpoint}")
     source_config = checkpoint.parent / "config.pkl"
     if not source_config.is_file():
@@ -343,8 +345,7 @@ def main() -> int:
                 })
                 print(f"Episode {episode_idx + 1} FAILED: {exc!r}", flush=True)
     finally:
-        # load_agent_pair returns an AgentPair rather than the trainer handle.
-        # Do not delete the adapter until all evaluation episodes have ended.
+        # Release the restored trainer and temporary checkpoint adapter.
         trainer.stop()
         ray.shutdown()
         shutil.rmtree(adapter_root, ignore_errors=True)
