@@ -1,86 +1,47 @@
-# Evaluation configuration for Overcooked Human-AI Coordination.
-# Paper references are retained; resource-adjusted values must be locked after a
-# timing pilot on a properly trained checkpoint. Do not use the smoke checkpoint
-# for research-performance claims.
-
-project: "Overcooked Human-AI Coordination"
-protocol_version: "1.0"
-
+# Shared evaluation protocol v2. Formal evaluation remains gated pending timing/provenance.
+protocol_version: "2.0"
 environment:
+  upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
   horizon: 400
   old_dynamics: true
   layouts:
-    - name: "Cramped Room"
-      id: "cramped_room"
-    - name: "Asymmetric Advantages"
-      id: "asymmetric_advantages"
-    - name: "Coordination Ring"
-      id: "coordination_ring"
-    - name: "Forced Coordination"
-      id: "forced_coordination"
-    - name: "Counter Circuit"
-      id: "counter_circuit_o_1order"
-
+    - {name: Cramped Room, id: cramped_room}
+    - {name: Asymmetric Advantages, id: asymmetric_advantages}
+    - {name: Coordination Ring, id: coordination_ring}
+    - {name: Forced Coordination, id: forced_coordination}
+    - {name: Counter Circuit, id: counter_circuit_o_1order}
 methods:
   ppo_self_play:
-    display_name: "PPO Self-play"
-    policy_ids: ["ppo", "ppo"]
-    partner: "PPO"
+    display_name: PPO Self-play
   ppo_bc:
-    display_name: "PPO-BC"
-    policy_ids: ["ppo", "bc"]
-    partner: "BC"
-
+    display_name: PPO-BC
 evaluation:
-  # Paper reference values. Final values remain pending the runtime pilot.
+  paper_rollouts: 100
+  paper_training_seed_count: 5
   rollouts_per_checkpoint: 100
-  rollouts_status: "paper_reference_pending_resource_pilot"
-  training_seed_count: 5
-  training_seed_status: "paper_reference_pending_checkpoint_manifest"
-  resource_adjusted_training_seed_count_considered: 3
+  training_seeds: [0, 1, 2]
   evaluation_seed_base: 20261202
-  evaluation_seed_derivation: "base + episode_index; seed is distinct from training_seed"
-  metrics:
-    - episode_return
-    - sparse_reward
-    - shaped_reward
-    - episode_length
-    - soups_delivered
-    - reached_horizon
-  soup_event_key: "soup_delivery"
-
+  soup_event_key: soup_delivery
+  action_selection: upstream_stochastic
+  smoke_episodes: 3
+  pilot_episodes: 10
 partner_matrix:
-  - method: "ppo_self_play"
-    partner: "PPO"
-    policy_ids: ["ppo", "ppo"]
-    player_order: "symmetric"
-  - method: "ppo_bc"
-    partner: "BC"
-    policy_ids: ["ppo", "bc"]
-    player_order: "ppo_first"
-  - method: "ppo_bc"
-    partner: "BC"
-    policy_ids: ["bc", "ppo"]
-    player_order: "bc_first"
-
-checkpoint_manifest:
-  # Add one verified record for every method x layout x training seed.
-  # Example smoke-test record below is explicitly NOT a research checkpoint.
-  - method: "ppo_self_play"
-    layout: "cramped_room"
-    training_seed: null
-    checkpoint: "/kaggle/input/datasets/tivinkhoghnh/smoke-test-selfplay-results/Overcooked_PPO_SelfPlay_Results/ray_results/PPO_cramped_room_True_nw=2_vf=0.000100_es=0.200000_en=0.100000_kl=0.200000_0_2026-11-27_17-17-41en67s8gr/checkpoint_000002"
-    partner: "PPO"
-    status: "pipeline_smoke_test_only_training_seed_unverified"
-
+  - {method: ppo_self_play, partner: ppo, player_order: symmetric}
+  - {method: ppo_self_play, partner: hproxy, player_order: ppo_first}
+  - {method: ppo_self_play, partner: hproxy, player_order: partner_first}
+  - {method: ppo_bc, partner: hproxy, player_order: ppo_first}
+  - {method: ppo_bc, partner: hproxy, player_order: partner_first}
+  # PPO-BC + training BC is a separate optional diagnostic, not primary comparison.
+checkpoint_inventory:
+  self_play_run_template: "self_play/paper_faithful/{layout}/seed_{seed}"
+  self_play_checkpoint_source: session_state.json
+  ppo_bc_checkpoints: {}  # teammate supplies completed checkpoint paths + provenance
+  hproxy_models: {}  # layout -> held-out model directory; same model for both methods
 resource_policy:
   timing_pilot_required: true
-  pilot_checkpoint_must_be_research_trained: true
-  record_runtime_seconds: true
-  lock_rollouts_and_seed_count_before_full_batch: true
-  rationale_required_for_any_reduction_from_paper: true
-
+  formal_batch_approved: false
+  rationale: "Three training seeds match current resource-adjusted training plan. Retain 100 evaluation rollouts pending measured runtime."
 outputs:
-  episode_csv: "evaluation_results.csv"
-  error_csv: "evaluation_errors.csv"
-  summary_csv: "evaluation_summary.csv"
+  episode_csv: evaluation_results.csv
+  error_csv: evaluation_errors.csv
+  summary_csv: evaluation_summary.csv
