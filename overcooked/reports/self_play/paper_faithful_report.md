@@ -42,4 +42,17 @@ For a fresh pilot use a DIFFERENT output root and omit --segment-iterations. For
 
 Previous configurations, runner, tests, reports and executed notebooks are preserved as snapshots in outdated_repo/self_play; existing active legacy paths remain for historical commands. No old training artifacts are deleted or treated as evidence for the new profile. PPO-BC owner should review equivalent shared assumptions before formal comparison, but BC checkpoints/data need not be regenerated solely for this change. PPO-BC means a PPO agent learning with a frozen BC partner, not an additive BC loss on PPO unless explicitly implemented and justified.
 
-Status: source/config update only; local unit tests, GPU rollout/update, checkpoint restore and final evaluation have not been executed in this branch yet. Do not report PASS until verified.
+## CPU verification (2026-12-08)
+
+Evidence: user-provided Kaggle console output from the repository-check notebook; the original log file was not downloaded. The pasted excerpt does not include a checkout SHA, so exact tested revision is not independently established.
+
+| Check | Result |
+|---|---|
+| compileall (Self-play training, scripts, tests) | PASS (exit 0) |
+| test_session_config_selfplay.py | 6/6 PASS (0.963 s) |
+| test_team_shaping.py | 2/2 PASS (0.001 s) |
+| Total unit tests | 8/8 PASS |
+
+Covered tests: test_formal_budget, test_paper_faithful, test_pilot_budget, test_recovery, test_smoke, test_unknown_layout, test_invalid_anchor, test_team_reward.
+
+Status: CPU configuration and synthetic reward tests reported PASS; GPU rollout/update, checkpoint restore, actual environment reward integration and final evaluation remain pending for this branch. Three independent paper-faithful pilots (Cramped Room, Asymmetric Advantages, Coordination Ring; seed 0) are in progress according to the user. Do not infer runtime equivalence or paper-level reproduction from unit tests alone.
