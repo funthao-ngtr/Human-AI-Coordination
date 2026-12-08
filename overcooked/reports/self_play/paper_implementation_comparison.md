@@ -75,3 +75,8 @@ Trong rllib.py, reward agent i = sparse team reward + factor × dense reward c�
 ## 6. Kết luận
 
 Tái hiện nguyên lý PPO Self-play và nhiều thông số công bố, nhưng kiến trúc/encoder, quy mô huấn luyện, shaping horizon, runtime framework và thống kê có khác biệt. Đây là bản tái hiện điều chỉnh theo tài nguyên, không phải exact replication. Đã có bằng chứng thực thi 9/15 runs, nhưng chất lượng học khác nhau giữa layouts (xem reproduction_report.md). Chưa kết luận mức tương đồng performance trên 5 layouts hoặc với human partners. Phần BC/PPO-BC do người phụ trách tương ứng bổ sung.
+
+
+## Paper-faithful resource-adjusted profile
+
+See [paper_faithful_report.md](paper_faithful_report.md) for the new candidate profile, source references, deviations, commands and pending verification. The historical formal and recovery results are not relabeled or discarded. This profile is not yet validated by a GPU run.

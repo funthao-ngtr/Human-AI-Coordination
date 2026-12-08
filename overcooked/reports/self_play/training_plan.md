@@ -22,3 +22,8 @@ python overcooked/scripts/self_play/train_selfplay_session.py --repo-root /kaggl
 python overcooked/scripts/self_play/train_selfplay_session.py --repo-root /kaggle/working/overcooked_ai --output-root /kaggle/working/selfplay_session_results --profile resume_smoke --layout cramped_room --seed 0 --resume
 ```
 Existing Task 3 launcher is unchanged. New runner uses a separate Sacred orchestration path. No production execution or notebook update in this commit. See the resource report for the observed checks.
+
+
+## Paper-faithful resource-adjusted profile
+
+See [paper_faithful_report.md](paper_faithful_report.md) for the new candidate profile, source references, deviations, commands and pending verification. The historical formal and recovery results are not relabeled or discarded. This profile is not yet validated by a GPU run.

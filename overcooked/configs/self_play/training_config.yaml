@@ -57,6 +57,14 @@ profiles:
     minibatch_size: 800
     checkpoint_every: 5
     recipe: paper_adapted
+  paper_faithful:
+    # Resource-adjusted reproduction pilot; full paper horizon retained.
+    iterations: 417
+    workers: 2
+    batch_size: 4800
+    minibatch_size: 800
+    checkpoint_every: 5
+    recipe: paper_adapted
   shaping_recovery:
     # Separate supplementary experiment; never overwrite formal runs.
     iterations: 834

@@ -17,7 +17,7 @@ def resolve(profile, layout, seed, config_dir=ROOT):
         raise ValueError("Unknown layout")
     c = load(config_dir / "training_config.yaml")
     seeds = load(config_dir / "seed_config.yaml")
-    if profile in ("formal", "shaping_recovery"):
+    if profile in ("formal", "shaping_recovery", "paper_faithful"):
         if c["formal_approved"] is not True:
             raise ValueError("Formal profile locked until pilot and resume verification pass")
         if seed not in seeds["formal_seeds"]:
@@ -45,9 +45,16 @@ def resolve(profile, layout, seed, config_dir=ROOT):
     model = load(config_dir / "model_config.yaml")
     if model["upstream_commit"] != c["upstream_commit"] or model["shared_policy"] is not True:
         raise ValueError("Model/upstream mismatch")
+    model_params = dict(model["model_params"])
+    common = dict(c["common"])
+    if profile == "paper_faithful":
+        model_params.update(model["profile_model_overrides"][profile])
+        common["kl_coeff"] = 0.0
+        r.update(shaping_horizon=l["paper"]["shaping_horizon"],
+                 lr_schedule=None, team_shaping=True)
     return dict(method="self_play", profile=profile, layout=layout, seed=seed,
-                upstream_commit=c["upstream_commit"], model_params=model["model_params"],
-                **p, **c["common"], **r)
+                upstream_commit=c["upstream_commit"], model_params=model_params,
+                **p, **common, **r)
 
 def fingerprint(config):
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()

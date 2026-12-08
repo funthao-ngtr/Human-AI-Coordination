@@ -15,3 +15,8 @@ model_params:
   D2RL: false
   use_lstm: false
 shared_policy: true
+
+# Profile-specific width; keep the historical default intact for old checkpoints.
+profile_model_overrides:
+  paper_faithful:
+    SIZE_HIDDEN_LAYERS: 32

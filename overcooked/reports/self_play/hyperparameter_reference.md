@@ -22,3 +22,8 @@ Scope: Self-play only. Sources: Carroll et al. (2019), Appendix B, Table 2 and F
 | Training horizon | not independently specified in Table 2 | 400 | 400 |
 
 Figure 8 approximate plotted endpoints: CR 6M, AA 7M, Ring 10M, FC roughly 7.5M, CC 8M. These are visual approximations, not exact stop settings. Upstream 420 x 12000 nominally gives 5.04M. Approved Self-play budget after pilot A: 417 x 4800 = 2,001,600 nominal steps/run; fallback 209 x 4800 = 1,003,200. Self-play owner approved the 2M budget on 2026-12-05; PPO-BC may use it as reference. Verify actual remaining GPU quota before launching. Reduced shaping horizon is a deliberate deviation, not a value taken from paper. Pilot A exercised event shaping and old dynamics on cramped_room: sparse reward mean 6.4 at 96k timesteps. Other layouts are not yet verified with this recipe. Do not claim exact reproduction. Original Task 3 smoke used upstream recipe; the paper-adapted recipe passed a 20-iteration cramped_room resource pilot; this is not evidence of convergence or exact reproduction.
+
+
+## Paper-faithful resource-adjusted profile
+
+See [paper_faithful_report.md](paper_faithful_report.md) for the new candidate profile, source references, deviations, commands and pending verification. The historical formal and recovery results are not relabeled or discarded. This profile is not yet validated by a GPU run.

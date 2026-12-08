@@ -18,7 +18,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--repo-root", required=True, type=Path)
     p.add_argument("--output-root", required=True, type=Path)
-    p.add_argument("--profile", required=True, choices=["resume_smoke","pilot_a","pilot_b","pilot_c","pilot_d","formal","shaping_recovery"])
+    p.add_argument("--profile", required=True, choices=["resume_smoke","pilot_a","pilot_b","pilot_c","pilot_d","formal","shaping_recovery","paper_faithful"])
     p.add_argument("--layout", required=True, choices=LAYOUTS)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-hours", type=float, default=7)
@@ -26,6 +26,8 @@ def main():
     p.add_argument("--segment-iterations", type=int, default=None,
                    help="Optional cap on additional iterations, for interruption tests")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--isolated-team-shaping", action="store_true",
+                   help="Explicitly authorize patching a dedicated upstream clone for paper_faithful only")
     a = p.parse_args()
     if not (0 < a.max_hours <= 7 and 0 <= a.reserve_minutes < a.max_hours*60):
         p.error("Use a budget <=7 hours with a valid reserve")
@@ -38,6 +40,13 @@ def main():
     sha = subprocess.check_output(["git","rev-parse","HEAD"],cwd=repo,text=True).strip()
     if sha != c["upstream_commit"]:
         raise RuntimeError("Upstream commit mismatch: "+sha)
+    if c.get("team_shaping"):
+        if not a.isolated_team_shaping:
+            p.error("paper_faithful requires a dedicated upstream clone and --isolated-team-shaping")
+        from overcooked.training.self_play.team_shaping import prepare_team_shaping
+        prepare_team_shaping(repo, c["upstream_commit"])
+    elif a.isolated_team_shaping:
+        p.error("--isolated-team-shaping is only for paper_faithful")
     # Preserve the known upstream and record local modifications for exact resume.
     diff = subprocess.check_output(["git","diff","HEAD","--binary"],cwd=repo)
     import hashlib
@@ -102,6 +111,24 @@ def main():
             trainer = gen_trainer_from_params(params)
             if set(trainer.config["multiagent"]["policies"]) != {"ppo"}:
                 raise RuntimeError("Not a shared Self-play policy")
+            if c.get("team_shaping"):
+                actual = trainer.config
+                assert math.isclose(actual["lr"], c["lr"])
+                assert actual.get("lr_schedule") is None
+                assert actual["kl_coeff"] == 0.0
+                assert set(actual["multiagent"]["policies_to_train"]) == {"ppo"}
+                model = trainer.get_policy("ppo").config["model"]["custom_model_config"]
+                assert model["SIZE_HIDDEN_LAYERS"] == 32
+                ma = params["environment_params"]["multi_agent_params"]
+                assert all(float(v) == 0 for _, v in ma["bc_schedule"])
+                assert ma["reward_shaping_horizon"] == c["shaping_horizon"] and not ma["use_phi"]
+                keys = ("lr", "lr_schedule", "kl_coeff", "gamma", "lambda", "clip_param", "grad_clip",
+                        "vf_loss_coeff", "train_batch_size", "sgd_minibatch_size", "num_sgd_iter",
+                        "num_workers", "framework", "entropy_coeff_schedule")
+                snapshot = {k: actual.get(k) for k in keys}
+                snapshot.update(model_params=model, policy_ids=["ppo"], team_shaping=True,
+                                shaping_horizon=ma["reward_shaping_horizon"], bc_partner_enabled=False)
+                write_json(run/"actual_rllib_config.json", snapshot)
             if state["checkpoint"]:
                 checkpoint = (run/state["checkpoint"]).resolve()
                 if not checkpoint.is_relative_to(run) or not (checkpoint/"algorithm_state.pkl").is_file():
@@ -124,11 +151,23 @@ def main():
                 if steps <= state["timesteps"]:
                     raise RuntimeError("Timesteps failed to advance")
                 last_result=result
+                diagnostics = {}
+                if c.get("team_shaping"):
+                    learner = result.get("info", {}).get("learner", {}).get("ppo", {})
+                    stats = learner.get("learner_stats", learner)
+                    for key in ("cur_lr", "kl", "cur_kl_coeff", "entropy", "policy_loss", "vf_loss", "vf_explained_var"):
+                        try:
+                            value = float(stats[key])
+                            diagnostics[key] = value if math.isfinite(value) else None
+                        except (KeyError, TypeError, ValueError):
+                            diagnostics[key] = None
+                    diagnostics.update(shaping_factor_next=max(1-steps/c["shaping_horizon"], 0),
+                                       shaped_reward_mean=result.get("custom_metrics", {}).get("shaped_reward_mean"))
                 with metrics_path.open("a",encoding="utf-8") as f:
                     f.write(json.dumps(dict(iteration=iteration,timesteps=steps,
                         episode_reward_mean=result.get("episode_reward_mean"),
                         sparse_reward_mean=result.get("custom_metrics",{}).get("sparse_reward_mean"),
-                        elapsed_seconds=result.get("time_total_s")),default=str)+"\n")
+                        elapsed_seconds=result.get("time_total_s"), **diagnostics),default=str)+"\n")
                 if iteration % c["checkpoint_every"] == 0 or iteration == cap or time.monotonic() >= deadline:
                     target=run/"checkpoints"/f"segment_{segment.name}_iter_{iteration:06d}"
                     target.mkdir(parents=True,exist_ok=False)
@@ -188,6 +227,9 @@ def main():
           "env_params":{"horizon":c["horizon"]},
           "multi_agent_params":{"use_phi":c["use_phi"],"reward_shaping_horizon":c["shaping_horizon"]}}
     }
+    if c.get("team_shaping"):
+        overrides["training_params"]["lr_schedule"] = None
+        overrides["evaluation_params"] = {"num_games": 5}
     experiment=upstream.ex.run(config_updates=overrides)
     if experiment.status!="COMPLETED":
         raise RuntimeError("Sacred run did not complete")

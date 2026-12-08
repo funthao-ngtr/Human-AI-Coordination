@@ -1,0 +1,17 @@
+# Pinned upstream defaults, not a claim of exact 2019 paper hyperparameters.
+# Carroll et al. (2019), Appendix B, pp. 13-14: https://arxiv.org/abs/1910.05789
+# Paper: 20 observation masks, 3 dense layers of width 32.
+# Pinned upstream: 26 channels observed in cramped_room, 3 dense layers of width 64.
+# Both: 3 convolutions, kernels 5x5/3x3/3x3, 25 filters per layer.
+# Preserve upstream defaults for compatibility with existing checkpoints.
+# Training hyperparameters are outside this architecture configuration.
+upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
+model_params:
+  NUM_HIDDEN_LAYERS: 3
+  SIZE_HIDDEN_LAYERS: 64
+  NUM_FILTERS: 25
+  NUM_CONV_LAYERS: 3
+  CELL_SIZE: 256
+  D2RL: false
+  use_lstm: false
+shared_policy: true
