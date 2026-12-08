@@ -207,8 +207,10 @@ def main() -> int:
     mdp_params = params["environment_params"]["mdp_params"]
     if mdp_params["layout_name"] != args.layout or mdp_params.get("old_dynamics", False) != old_dynamics:
         raise ValueError("Checkpoint layout/dynamics mismatch")
-    if args.training_seed not in params.get("seeds", []):
-        raise ValueError("Training seed does not match serialized trainer config")
+    # Upstream removes the seeds list before invoking each training run.
+    actual_seed = params["training_params"].get("seed")
+    if actual_seed != args.training_seed:
+        raise ValueError(f"Training seed mismatch: {actual_seed!r} != {args.training_seed}")
     partner_model = ""
     partner_sha256 = ""
     if partner == "hproxy":
