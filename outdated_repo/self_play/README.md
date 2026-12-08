@@ -1,5 +1,3 @@
-# Archived Self-play baseline snapshot
+# Historical Self-play archive
 
-Source commit: 3bc5f6b64c53d8aba8b778600c01a3ad1e0813f6.
-
-Snapshots of superseded configuration, runner, config tests, reports and original executed notebooks. These records document the prior resource-adjusted implementation; they are not paper_faithful results. Existing paths are retained to avoid breaking old checkpoint provenance and links. Original training results remain at their existing paths and in Git history. No PPO-BC or Fireboy & Watergirl files are archived here.
+Original baseline snapshots remain here. pre_cleanup contains the active historical notebooks, reports, scripts and results as of 8963b021b028bb3c035dcab89a30b296a98489be, copied with their original Git blob SHAs. Superseded runs (including all five 2M baseline layouts and older smoke checkpoints) are not current paper_faithful evidence. Historical files may reference original paths; inspect their original commit for reproducibility. The modern runtime and tested resolver retain legacy profiles solely for compatibility. PPO-BC and Fireboy & Watergirl are untouched.

@@ -1,0 +1,20 @@
+{
+  "project_commit": "8963b021b028bb3c035dcab89a30b296a98489be",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "layout": "asymmetric_advantages",
+  "seed": 0,
+  "planned_iterations": 10,
+  "planned_environment_steps": 48000,
+  "checks": {
+    "fresh_rollout_checkpoint": "PASS",
+    "resume_progress_checkpoint": "PASS",
+    "policy_update": "PASS",
+    "real_environment_team_shaping": "PASS",
+    "metric_progress": "PASS",
+    "sparse_reward_mean_logged": "PASS",
+    "episode_reward_mean_logged": "PASS"
+  },
+  "errors": [],
+  "overall": "PASS",
+  "note": "Smoke test only: no claim about convergence, paper-level performance, or held-out evaluation."
+}

@@ -1,7 +1,3 @@
 # Overcooked scripts
 
-- `self_play/`: PPO Self-play training and verification scripts.
-- `ppo_bc/`: PPO-BC scripts.
-- `evaluate.py`: shared evaluation entry point.
-
-Use `overcooked/scripts/self_play/` for Self-play commands. Former root-level Self-play entry points have been removed; update paths in existing notebooks before rerunning against the latest main.
+For new Self-play runs use self_play/train_selfplay_session.py with --profile paper_faithful and a dedicated upstream clone. See ../reports/self_play/paper_faithful_report.md. The two historical launcher names delegate to this runner. PPO-BC and shared evaluate.py remain unchanged.

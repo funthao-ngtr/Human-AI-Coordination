@@ -1,0 +1,39 @@
+{
+  "policy_update": {
+    "status": "PASS",
+    "tensors_changed": 16,
+    "max_absolute_delta": 0.26993703842163086
+  },
+  "real_environment_team_shaping": {
+    "status": "PASS",
+    "checks": [
+      {
+        "environment_timestep": 0,
+        "alpha": 1,
+        "steps": 1200,
+        "dense_events": 2,
+        "asymmetric_events": 2,
+        "max_error": 0,
+        "sparse_sum": 0
+      },
+      {
+        "environment_timestep": 1250000,
+        "alpha": 0.5,
+        "steps": 1200,
+        "dense_events": 2,
+        "asymmetric_events": 2,
+        "max_error": 0,
+        "sparse_sum": 0
+      },
+      {
+        "environment_timestep": 2500000,
+        "alpha": 0,
+        "steps": 1200,
+        "dense_events": 2,
+        "asymmetric_events": 2,
+        "max_error": 0,
+        "sparse_sum": 0
+      }
+    ]
+  }
+}

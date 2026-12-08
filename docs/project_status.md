@@ -1,4 +1,4 @@
-# Tiến độ project — 02/12/2026
+# Tiến độ project — cập nhật Self-play 08/12/2026
 
 Nguồn: kế hoạch người thực hiện, báo cáo và artifact trong repository. Trạng thái hiện tại do người thực hiện xác nhận: **Giai đoạn 2, Task 3–4**. Các việc đã chạy trước không làm thay đổi thứ tự lộ trình.
 
@@ -34,6 +34,10 @@ Observation bounds vô cực; progress reward chưa có route graph; V3 không c
 ## Bằng chứng
 
 - [Overcooked environment verification](../overcooked/reports/Overcooked_Environment_Verification_Report.md)
-- [Overcooked smoke test](../overcooked/reports/SelfPlay_Smoke_Test_Report.md)
+- [Overcooked smoke test](../overcooked/reports/self_play/algorithm_smoke_test.md)
 - [Fireboy & Watergirl Task 3 report](../fireboy_watergirl/docs/task3/environment_test_report.md)
 - [Native summary](../fireboy_watergirl/results/task3/native_summary.json)
+
+## Cập nhật Giai đoạn 3 — PPO Self-play
+
+Task 1–4: cấu hình Paper-faithful, CPU 8/8 PASS, GPU smoke AA seed 0 10 iterations/48000 steps PASS, resume và shared team reward verified. Formal training và evaluation chưa hoàn thành. Ba pilot đang chạy theo thông tin người thực hiện. Xem [báo cáo hiện hành](../overcooked/reports/self_play/paper_faithful_report.md). Các dòng trạng thái trước là snapshot giai đoạn chuẩn bị; không thay đổi trạng thái PPO-BC và Fireboy & Watergirl.

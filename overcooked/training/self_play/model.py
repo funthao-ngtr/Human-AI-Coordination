@@ -1,4 +1,4 @@
-"""Use the upstream TensorFlow RLlib model without changing checkpoint architecture."""
+"""Use the upstream TensorFlow RLlib model with the current profile's architecture."""
 from pathlib import Path
 import yaml
 
@@ -8,11 +8,12 @@ def load_config():
     with CONFIG.open(encoding="utf-8") as handle:
         return yaml.safe_load(handle)
 
-def ppo_params():
+def ppo_params(profile="paper_faithful"):
     config = load_config()
     if config["shared_policy"] is not True:
         raise ValueError("Self-play requires a shared policy")
-    params = config["model_params"]
+    params = dict(config["model_params"])
+    params.update(config.get("profile_model_overrides", {}).get(profile, {}))
     if params["use_lstm"] or params["D2RL"]:
         raise ValueError("This implementation uses the original nonrecurrent CNN")
     return dict(params)

@@ -1,9 +1,3 @@
 # Overcooked tests
 
-Method-specific tests live in `self_play/` and `ppo_bc/`. From the project root run:
-
-```bash
-python -m unittest discover -s overcooked/tests/self_play -p test_pipeline_selfplay.py -v
-```
-
-Update former root-level test paths in existing notebooks.
+Self-play: python -m unittest discover -s overcooked/tests/self_play -p 'test_*.py'. CPU config and team shaping tests passed; see ../reports/self_play/pipeline_smoke_test_selfplay.md. Model test requires the compatible upstream environment. PPO-BC tests are unchanged.
