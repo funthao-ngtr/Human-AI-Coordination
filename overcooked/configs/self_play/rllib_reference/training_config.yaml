@@ -1,6 +1,6 @@
 # Reference snapshot of the notebook-local RLlib Reference profile.
 # Not loaded by the legacy session_config.py; use the pinned notebooks to execute.
-# Verified Ring seed 0 actual trainer config is stored separately.
+# Verified Ring 2M and Cramped Room 5M actual trainer configs are stored separately.
 method: self_play
 profile: rllib_reference
 project_commit: fa535c1eea1df7299c7390e6d8681047c96f7f42
@@ -57,7 +57,7 @@ layouts:
     vf_loss_coeff: 0.00933
     shaping_horizon: 5000000
   cramped_room:
-    evidence_status: 2m_in_progress_reported_5m_pending
+    evidence_status: verified_5m_three_seeds_formal_evaluation_pending
     lr: 0.000163
     gamma: 0.964
     lambda: 0.6

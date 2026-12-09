@@ -45,3 +45,7 @@ Task 1–4: cấu hình Paper-faithful, CPU 8/8 PASS, GPU smoke AA seed 0 10 ite
 ## Cập nhật Self-play 09/12/2026 — RLlib Reference
 
 Coordination Ring đã hoàn thành 3 seed ở 2.004M steps; mean training sparse reward 130.47 ± 66.32 (sample SD). Layout chia thành 3 notebook: seed 0 (2M), seeds 1–2 (2M), seeds 0–2 resume lên 5.004M (mới chuẩn bị). Cramped Room đang chạy 3 seed ở 2M theo người thực hiện; AA/FC/CC chưa bắt đầu bản RLlib Reference 5M. Mục tiêu mới là 5.004M steps mỗi seed, chưa xác nhận hoàn thành. Formal evaluation 100 episodes còn pending. Xem [báo cáo Ring](../overcooked/reports/self_play/rllib_reference_coordination_ring_report.md). Không thay đổi PPO-BC hay Fireboy & Watergirl.
+
+## Cập nhật Self-play — Cramped Room hoàn thành 5M
+
+Cramped Room: 3/3 seeds, 417 iterations, 5.004M environment steps/seed; mean training sparse reward 230.07 ± 6.92, diagnostic 233.33 ± 8.33 (5 games/seed), shaping factor bằng 0. Hai notebook, ba phiên chạy (2M fresh, 5M resume partial, 5M resume complete). [Báo cáo](../overcooked/reports/self_play/rllib_reference_cramped_room_report.md). Tiến độ mục tiêu 5M: 1/5 layouts, 3/15 runs hoàn thành; Ring 2M verified, AA/FC đang chạy theo người thực hiện, CC chưa có kết quả xác minh. Formal evaluation 100 episodes còn pending; không thay đổi phần PPO-BC và Fireboy & Watergirl.

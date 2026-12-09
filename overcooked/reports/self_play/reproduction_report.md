@@ -13,3 +13,7 @@ Current result: technical functionality verified for one layout; paper-level per
 ## Update — RLlib Reference, 2026-12-09
 
 The earlier paper-faithful reward conventions and smoke results above apply only to that historical profile. The current Coordination Ring experiment uses author RLlib reproduction hyperparameters and native per-agent dense shaping (team sparse reward counted once). All three seeds completed 2.004M steps; mean final training sparse reward 130.47 ± 66.32 sample SD, five-game diagnostic 125.33 ± 77.60. The layout is split across three notebooks: seed 0 at 2M, seeds 1–2 at 2M, and seeds 0–2 resumed to 5M (prepared, not yet verified). See [Coordination Ring report](rllib_reference_coordination_ring_report.md) for notebook links, evidence and limitations. The 5M target and formal evaluation are pending.
+
+## Cramped Room — 5M training complete (2026-12-09)
+
+All three seeds reached 417 iterations / 5,004,000 environment steps each through two notebooks and three execution sessions. Mean final sparse training reward 230.07 ± 6.92 sample SD, five-game diagnostic 233.33 ± 8.33, shaping factor zero. Training curves are stable in the final 42 logged iterations; no exact convergence or formal human-proxy evaluation claim. [Layout report](rllib_reference_cramped_room_report.md), [result extracts](../../results/self_play/rllib_reference/cramped_room/README.md). Overall 5M training progress: 1/5 layouts (3/15 seeds); Ring 2M verified, other 5M results pending.

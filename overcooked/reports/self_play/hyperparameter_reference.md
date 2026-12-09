@@ -24,7 +24,7 @@ Paper uses larger batches (12000/2000), approximately 30 parallel environments, 
 
 ## Current RLlib Reference (2026-12-09)
 
-The paper_faithful configuration above is retained for historical comparison. The current experiment adopts the authors' layout-specific RLlib reproduction settings, native per-agent shaping, width 64, batch 12000, minibatch 2000, 2 workers, 8 SGD epochs, fixed layout LR, entropy 0.2 to 0.1 over 300000 schedule units, and target 417 iterations (5,004,000 environment steps). Ring 2M completed for three seeds; remaining layouts and 5M not yet verified. See [configuration handoff and PPO-BC notes](../../configs/self_play/rllib_reference/README.md).
+The paper_faithful configuration above is retained for historical comparison. The current experiment adopts the authors' layout-specific RLlib reproduction settings, native per-agent shaping, width 64, batch 12000, minibatch 2000, 2 workers, 8 SGD epochs, fixed layout LR, entropy 0.2 to 0.1 over 300000 schedule units, and target 417 iterations (5,004,000 environment steps). Ring 2M completed for three seeds; Cramped Room 5M completed for all three seeds with verified actual runtime config. Other layouts' 5M results are pending. See [configuration handoff and PPO-BC notes](../../configs/self_play/rllib_reference/README.md).
 
 | Layout | LR | Gamma | GAE lambda | PPO clip | Grad clip | Initial KL | VF coefficient | Shaping horizon |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

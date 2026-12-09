@@ -5,3 +5,5 @@ Use the five layout notebooks here. They pin runtime-smoke-tested revision 8963b
 ## Current RLlib Reference workflow (2026-12-09)
 
 Coordination Ring now uses the [three seed-labelled notebooks](rllib_reference/coordination_ring/README.md): seed 0 at 2M, seeds 1–2 at 2M, and all three seeds resumed to 5M. The paper-faithful notebooks above are earlier experimental configurations, not the current Ring workflow. Do not mix checkpoints. See the [current Ring report](../../reports/self_play/rllib_reference_coordination_ring_report.md).
+
+Cramped Room completed 5.004M steps for seeds 0, 1, 2 using [two seed-labelled notebooks across three Kaggle execution sessions](rllib_reference/cramped_room/README.md). See [Cramped Room report](../../reports/self_play/rllib_reference_cramped_room_report.md). Both the 2M and final continuation notebooks preserve the submitted outputs.

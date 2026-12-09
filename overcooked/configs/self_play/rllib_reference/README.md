@@ -2,14 +2,14 @@
 
 ## Status and how to use
 
-This directory records the configuration of the **successful RLlib Reference Coordination Ring 2M run** and the layout-specific settings prepared for the 5M experiment. It is a reference snapshot, not a replacement for the notebook-local resolver and not a new executable profile in the historical training scripts. For exact execution/resume use the existing pinned notebooks; do not change their patch or fingerprint.
+This directory records the configuration of the **successful RLlib Reference Coordination Ring 2M and Cramped Room 5M runs** and the layout-specific settings prepared for the 5M experiment. It is a reference snapshot, not a replacement for the notebook-local resolver and not a new executable profile in the historical training scripts. For exact execution/resume use the existing pinned notebooks; do not change their patch or fingerprint.
 
 - [Training configuration](training_config.yaml): common settings, five layouts, 2M/5M budgets and validation status.
 - [Actual trainer configuration (Ring seed 0)](actual_rllib_config_coordination_ring_seed_0_2m.json): JSON extracted directly from the executed notebook's `RLLIB REFERENCE PPO CONFIG` output (the recorded subset, not every RLlib default).
 - [Dependency pins](requirements_reference.txt): actual notebook setup list.
 - [Ring run report](../../../reports/self_play/rllib_reference_coordination_ring_report.md) and [seed-labelled notebooks](../../../notebooks/self_play/rllib_reference/coordination_ring/README.md).
 
-Ring: three completed seeds, final training team sparse reward 130.47 ± 66.32 (sample SD); five-game diagnostic mean 125.33 ± 77.60. 5M continuation not yet verified. Cramped Room 2M running per team member; AA/FC/CC settings copied from prepared notebooks, not yet validated by results.
+Ring: three completed seeds, final training team sparse reward 130.47 ± 66.32 (sample SD); five-game diagnostic mean 125.33 ± 77.60. 5M continuation not yet verified. Cramped Room completed all three seeds at 5.004M steps: training sparse 230.07 ± 6.92 and five-game diagnostic 233.33 ± 8.33; shaping factor zero. See [actual Cramped Room config](actual_rllib_config_cramped_room_5m.json) and [report](../../../reports/self_play/rllib_reference_cramped_room_report.md). AA/FC/CC settings are not yet validated by results.
 
 ## Why the configuration changed
 
