@@ -31,3 +31,7 @@ Primary training metric is team sparse reward counted once. RLlib total reward s
 ## Next steps
 
 Complete all three 5M continuations, aggregate by seed at matched environment steps, then conduct the common formal evaluation (100 episodes/checkpoint, matched partners and conditions). Preserve all seeds, including the lower-performing seed 1. The other four layouts and PPO-BC results are outside this report.
+
+## Configuration handoff
+
+See [the RLlib Reference configuration folder](../../configs/self_play/rllib_reference/README.md) for the reference YAML, actual Ring seed 0 runtime configuration extracted from the executed notebook, dependency pins and PPO-BC comparison guidance. The original notebook-local patches and resume fingerprints are unchanged.

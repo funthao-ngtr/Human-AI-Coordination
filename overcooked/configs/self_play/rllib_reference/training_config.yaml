@@ -1,0 +1,98 @@
+# Reference snapshot of the notebook-local RLlib Reference profile.
+# Not loaded by the legacy session_config.py; use the pinned notebooks to execute.
+# Verified Ring seed 0 actual trainer config is stored separately.
+method: self_play
+profile: rllib_reference
+project_commit: fa535c1eea1df7299c7390e6d8681047c96f7f42
+upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
+common:
+  seeds: [0, 1, 2]
+  horizon: 400
+  rollout_fragment_length: 400
+  workers: 2
+  num_gpus: 1
+  batch_size: 12000
+  minibatch_size: 2000
+  num_sgd_iter: 8
+  lr_schedule: null
+  entropy_start: 0.2
+  entropy_end: 0.1
+  entropy_horizon: 300000
+  checkpoint_every: 5
+  evaluation_interval: 25
+  diagnostic_evaluation_games: 5
+  formal_evaluation_games_planned: 100
+  old_dynamics: true
+  use_phi: false
+  team_shaping: false  # native per-agent dense reward, shared sparse team reward
+  shared_policy: true
+  bc_partner_enabled: false
+  framework: tf
+  model_params:
+    NUM_HIDDEN_LAYERS: 3
+    SIZE_HIDDEN_LAYERS: 64
+    NUM_FILTERS: 25
+    NUM_CONV_LAYERS: 3
+    CELL_SIZE: 256
+    D2RL: false
+    use_lstm: false
+budgets:
+  completed_2m_stage:
+    iterations: 167
+    environment_steps_per_seed: 2004000
+  planned_5m_stage:
+    iterations: 417
+    environment_steps_per_seed: 5004000
+    resume_additional_iterations: 250
+    resume_additional_environment_steps: 3000000
+layouts:
+  coordination_ring:
+    evidence_status: verified_2m_three_seeds_5m_pending
+    lr: 0.00016
+    gamma: 0.975
+    lambda: 0.5
+    clip_param: 0.069
+    grad_clip: 0.359
+    kl_coeff: 0.156
+    vf_loss_coeff: 0.00933
+    shaping_horizon: 5000000
+  cramped_room:
+    evidence_status: 2m_in_progress_reported_5m_pending
+    lr: 0.000163
+    gamma: 0.964
+    lambda: 0.6
+    clip_param: 0.132
+    grad_clip: 0.247
+    kl_coeff: 0.197
+    vf_loss_coeff: 0.00995
+    shaping_horizon: 4500000
+  asymmetric_advantages:
+    evidence_status: planned_not_gpu_verified
+    lr: 0.00021
+    gamma: 0.964
+    lambda: 0.5
+    clip_param: 0.229
+    grad_clip: 0.256
+    kl_coeff: 0.185
+    vf_loss_coeff: 0.022
+    shaping_horizon: 5000000
+  forced_coordination:
+    evidence_status: planned_not_gpu_verified
+    lr: 0.000277
+    gamma: 0.972
+    lambda: 0.6
+    clip_param: 0.258
+    grad_clip: 0.295
+    kl_coeff: 0.31
+    vf_loss_coeff: 0.016
+    shaping_horizon: 4000000
+  counter_circuit_o_1order:
+    evidence_status: planned_not_gpu_verified
+    lr: 0.000229
+    gamma: 0.978
+    lambda: 0.6
+    clip_param: 0.146
+    grad_clip: 0.229
+    kl_coeff: 0.299
+    vf_loss_coeff: 0.00992
+    shaping_horizon: 5000000
