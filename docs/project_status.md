@@ -41,3 +41,7 @@ Observation bounds vô cực; progress reward chưa có route graph; V3 không c
 ## Cập nhật Giai đoạn 3 — PPO Self-play
 
 Task 1–4: cấu hình Paper-faithful, CPU 8/8 PASS, GPU smoke AA seed 0 10 iterations/48000 steps PASS, resume và shared team reward verified. Formal training và evaluation chưa hoàn thành. Ba pilot đang chạy theo thông tin người thực hiện. Xem [báo cáo hiện hành](../overcooked/reports/self_play/paper_faithful_report.md). Các dòng trạng thái trước là snapshot giai đoạn chuẩn bị; không thay đổi trạng thái PPO-BC và Fireboy & Watergirl.
+
+## Cập nhật Self-play 09/12/2026 — RLlib Reference
+
+Coordination Ring đã hoàn thành 3 seed ở 2.004M steps; mean training sparse reward 130.47 ± 66.32 (sample SD). Layout chia thành 3 notebook: seed 0 (2M), seeds 1–2 (2M), seeds 0–2 resume lên 5.004M (mới chuẩn bị). Cramped Room đang chạy 3 seed ở 2M theo người thực hiện; AA/FC/CC chưa bắt đầu bản RLlib Reference 5M. Mục tiêu mới là 5.004M steps mỗi seed, chưa xác nhận hoàn thành. Formal evaluation 100 episodes còn pending. Xem [báo cáo Ring](../overcooked/reports/self_play/rllib_reference_coordination_ring_report.md). Không thay đổi PPO-BC hay Fireboy & Watergirl.
