@@ -10,6 +10,7 @@ import subprocess
 import sys
 import yaml
 from evaluation_inventory import discover_run
+from evaluation_human_models import model_available
 
 
 def write_csv(path, rows):
@@ -46,10 +47,10 @@ def plan(cfg, root, method):
                     checkpoint = inv["ppo_bc_checkpoints"].get(layout, {}).get(str(seed), "")
                     status = "ppo_bc_provenance_pending"
                 proxy = inv["hproxy_models"].get(layout, "") if partner == "hproxy" else ""
-                if partner == "hproxy" and not (proxy and (Path(proxy)/"model.keras").is_file() and (Path(proxy)/"metadata.pickle").is_file()):
+                if partner == "hproxy" and not model_available(proxy):
                     status += "+missing_hproxy"
                 bc = inv["bc_models"].get(layout, "") if m == "bc_baseline" else ""
-                if m == "bc_baseline" and not (bc and (Path(bc)/"model.keras").is_file() and (Path(bc)/"metadata.pickle").is_file()):
+                if m == "bc_baseline" and not model_available(bc):
                     status += "+missing_bc_model"
                 rows.append(dict(method=m, layout=layout, training_seed=seed, partner=partner,
                                  player_order=order, checkpoint=checkpoint, hproxy_model=proxy, bc_model=bc, status=status))

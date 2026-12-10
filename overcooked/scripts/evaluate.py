@@ -26,7 +26,8 @@ from typing import Any
 
 import numpy as np
 import yaml
-from evaluation_inventory import validate_run, canonical_layout
+from evaluation_inventory import validate_run
+from evaluation_human_models import model_hash, load_human_policy, verify_featurizer
 
 
 LAYOUTS = {
@@ -128,15 +129,6 @@ def summarize(rows: list[dict]) -> dict:
     return summary
 
 
-def model_hash(path):
-    h = hashlib.sha256()
-    for name in ("model.keras", "metadata.pickle"):
-        with (path/name).open("rb") as f:
-            for chunk in iter(lambda: f.read(1048576), b""):
-                h.update(chunk)
-    return h.hexdigest()
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("overcooked/configs/evaluation_config.yaml"))
@@ -236,12 +228,7 @@ def main() -> int:
             raise ValueError("HProxy requires a separately verified held-out model directory")
         proxy = args.hproxy_model.resolve()
         partner_model = str(proxy)
-        h = hashlib.sha256()
-        for name in ("model.keras", "metadata.pickle"):
-            with (proxy/name).open("rb") as f:
-                for chunk in iter(lambda: f.read(1048576), b""):
-                    h.update(chunk)
-        partner_sha256 = h.hexdigest()
+        partner_sha256 = model_hash(proxy)
     elif args.hproxy_model is not None:
         raise ValueError("HProxy path supplied for non-HProxy pairing")
     bc_model = str(args.bc_model.resolve()) if baseline else ""
@@ -278,19 +265,17 @@ def main() -> int:
     trainer = None
     try:
         if baseline:
-            from human_aware_rl.imitation.behavior_cloning_tf2 import BehaviorCloningPolicy, _get_base_ae, load_bc_model
-            model, bc_params = load_bc_model(bc_model)
-            proxy_net, proxy_params = load_bc_model(str(proxy))
-            for params_ in (bc_params, proxy_params):
-                if canonical_layout(params_["mdp_params"]["layout_name"]) != args.layout:
-                    raise ValueError("BC/HProxy layout mismatch")
-            # Same featurization convention as upstream evaluate_hp_bc.
+            from human_aware_rl.imitation.behavior_cloning_tf2 import _get_base_ae
+            bc_policy, bc_params = load_human_policy(bc_model, args.layout, "TRAIN")
+            hp_policy, proxy_params = load_human_policy(proxy, args.layout, "TEST")
             base_env = _get_base_ae(bc_params).env
+            verify_featurizer(base_env, bc_params)
+            verify_featurizer(base_env, proxy_params)
+            if bc_params["env_params"] != proxy_params["env_params"]:
+                raise ValueError("BC and HProxy environment settings differ")
             bc_index = 0 if order == "bc_first" else 1
-            bc_agent = RlLibAgent(BehaviorCloningPolicy.from_model(model, bc_params, stochastic=True),
-                                  bc_index, base_env.featurize_state_mdp)
-            hp_agent = RlLibAgent(BehaviorCloningPolicy.from_model(proxy_net, proxy_params, stochastic=True),
-                                  1-bc_index, base_env.featurize_state_mdp)
+            bc_agent = RlLibAgent(bc_policy, bc_index, base_env.featurize_state_mdp)
+            hp_agent = RlLibAgent(hp_policy, 1-bc_index, base_env.featurize_state_mdp)
             agent_pair = AgentPair(bc_agent, hp_agent) if bc_index == 0 else AgentPair(hp_agent, bc_agent)
         else:
             trainer = load_trainer(str(restore_dir))
@@ -301,12 +286,10 @@ def main() -> int:
             if ppo_agent.policy is None:
                 raise ValueError("Missing PPO policy")
             if partner == "hproxy":
-                from human_aware_rl.imitation.behavior_cloning_tf2 import BehaviorCloningPolicy, _get_base_ae, load_bc_model
-                model, proxy_params = load_bc_model(str(proxy))
-                if canonical_layout(proxy_params["mdp_params"]["layout_name"]) != args.layout:
-                    raise ValueError("HProxy layout mismatch")
+                from human_aware_rl.imitation.behavior_cloning_tf2 import _get_base_ae
+                proxy_policy, proxy_params = load_human_policy(proxy, args.layout, "TEST")
                 proxy_env = _get_base_ae(proxy_params).env
-                proxy_policy = BehaviorCloningPolicy.from_model(model, proxy_params, stochastic=True)
+                verify_featurizer(proxy_env, proxy_params)
                 other = RlLibAgent(proxy_policy, 1-ppo_index, proxy_env.featurize_state_mdp)
             else:
                 other = get_agent_from_trainer(trainer, partner, 1-ppo_index)
