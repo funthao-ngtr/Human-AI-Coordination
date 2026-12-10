@@ -8,8 +8,8 @@ This layout uses **two notebooks over three Kaggle execution sessions**. The res
 
 | Notebook / session | Seeds | Committed progress | Status |
 |---|---|---|---|
-| [cramped_room_seeds_0_1_2_2m.ipynb](../../notebooks/self_play/rllib_reference/cramped_room/cramped_room_seeds_0_1_2_2m.ipynb) | 0, 1, 2 | 167 iterations each (2,004,000 steps) | Complete |
-| [cramped_room_seeds_0_1_2_resume_5m.ipynb](../../notebooks/self_play/rllib_reference/cramped_room/cramped_room_seeds_0_1_2_resume_5m.ipynb), session 1 | 0, 1, 2 | 417, 417, 298 iterations | Planned time-budget pause |
+| [cramped_room_2m.ipynb](../../notebooks/self_play/rllib_reference/cramped_room/cramped_room_2m.ipynb) | 0, 1, 2 | 167 iterations each (2,004,000 steps) | Complete |
+| [cramped_room_5m.ipynb](../../notebooks/self_play/rllib_reference/cramped_room/cramped_room_5m.ipynb), session 1 | 0, 1, 2 | 417, 417, 298 iterations | Planned time-budget pause |
 | Same continuation notebook, session 2 | 2 continued; 0, 1 skipped | 417 iterations for every seed | Complete |
 
 Both supplied notebooks retain their execution outputs. The continuation notebook records the final session; the earlier continuation session is evidenced by its partial output archive. The 2M notebook and 5M notebook use project revision `fa535c1eea1df7299c7390e6d8681047c96f7f42` and pinned upstream `739950a079cdaed5a44fcc662efc40244c205d06`. The upstream patch is empty; local project patch SHA-256 changed from `8604f5dd7dbcf4d5a9c82b36b95f44888df6fab4f8cb35e20cbe5113b6a86226` at 2M to `cea29aff1dc0a828d1cd65b281c74b6b0a229a88a72e9db29bd987c9c3bfc865` at 5M. The recorded extension changes the iteration target from 167 to 417.

@@ -1,6 +1,6 @@
 # PPO Self-play — Asymmetric Advantages — RLlib Reference
 
-Training complete for seeds 0, 1, 2 at 417 iterations / 5.004M environment steps each. Formal evaluation pending. Project `fa535c1eea1df7299c7390e6d8681047c96f7f42`; upstream `739950a079cdaed5a44fcc662efc40244c205d06`; patch SHA-256 `544f7715e9392aa8fa6f0c502a962b8faaf4adc5131411a577aa4e2cd4f3ccca`. Source archive and provenance in [result extracts](../../results/self_play/rllib_reference/asymmetric_advantages/README.md). [Executed notebook](../../notebooks/self_play/rllib_reference/asymmetric_advantages/asymmetric_advantages_seeds_0_1_2_resume_5m.ipynb) and [recorded trainer config](../../configs/self_play/rllib_reference/actual_rllib_config_asymmetric_advantages_5m.json).
+Training complete for seeds 0, 1, 2 at 417 iterations / 5.004M environment steps each. Formal evaluation pending. Project `fa535c1eea1df7299c7390e6d8681047c96f7f42`; upstream `739950a079cdaed5a44fcc662efc40244c205d06`; patch SHA-256 `544f7715e9392aa8fa6f0c502a962b8faaf4adc5131411a577aa4e2cd4f3ccca`. Source archive and provenance in [result extracts](../../results/self_play/rllib_reference/asymmetric_advantages/README.md). [Executed notebook](../../notebooks/self_play/rllib_reference/asymmetric_advantages/asymmetric_advantages_5m.ipynb) and [recorded trainer config](../../configs/self_play/rllib_reference/actual_rllib_config_asymmetric_advantages_5m.json).
 
 | Seed | Sparse 2M | Sparse 5M | Peak | Last 50 mean | Last 50 SD | Final entropy | 5-game diagnostic |
 |---|---:|---:|---:|---:|---:|---:|---:|

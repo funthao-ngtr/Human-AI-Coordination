@@ -8,7 +8,7 @@ Updated 2026-12-10. **Training COMPLETE: 3/3 seeds at 5.004M; formal evaluation 
 |---|---|---|---|
 | [coordination_ring_seed_0_2m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seed_0_2m.ipynb) | 0 | Fresh, 167 iterations / 2,004,000 steps | Completed; executed notebook outputs retained |
 | [coordination_ring_seeds_1_2_2m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seeds_1_2_2m.ipynb) | 1, 2 | Fresh, 167 iterations / 2,004,000 steps each | Completed per exported ZIP; submitted notebook has no embedded outputs |
-| [coordination_ring_seeds_0_1_2_resume_5m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seeds_0_1_2_resume_5m.ipynb) | 0, 1, 2 | Resume to 417 iterations / 5,004,000 steps each | Completed; executed 5M notebook outputs retained |
+| [coordination_ring_5m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_5m.ipynb) | 0, 1, 2 | Resume to 417 iterations / 5,004,000 steps each | Completed; executed 5M notebook outputs retained |
 
 The continuation requires both trusted 2M result ZIPs, `selfplay_rllib_reference_coordination_ring.zip` and `selfplay_rllib_reference_coordination_ring_seeds_1_2.zip`, as Kaggle inputs. Preserve the existing checkpoints and metrics. Each seed resumes only its own checkpoint at iteration 167; the planned extension adds 250 iterations (3,000,000 steps) per seed. Do not rerun from scratch or mix with paper_faithful checkpoints.
 
