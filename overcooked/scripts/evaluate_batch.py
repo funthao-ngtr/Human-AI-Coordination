@@ -9,6 +9,7 @@ import statistics
 import subprocess
 import sys
 import yaml
+from evaluation_inventory import discover_run
 
 
 def write_csv(path, rows):
@@ -33,20 +34,12 @@ def plan(cfg, root, method):
                 checkpoint = ""
                 status = "missing_checkpoint"
                 if m == "ppo_self_play":
-                    run = root / inv["self_play_run_template"].format(layout=layout, seed=seed)
-                    state_file = run / "session_state.json"
-                    if state_file.is_file():
-                        state = json.loads(state_file.read_text())
-                        if state.get("checkpoint"):
-                            p = (run / state["checkpoint"]).resolve()
-                            checkpoint = str(p)
-                            if (p.is_relative_to(run.resolve()) and state.get("status") == "completed"
-                                and state.get("iteration") == 417 and state.get("timesteps") == 2001600
-                                and (p/"algorithm_state.pkl").is_file() and (p/"rllib_checkpoint.json").is_file()
-                                and (p.parent/"config.pkl").is_file()):
-                                status = "candidate"
-                            else:
-                                status = "incomplete_or_invalid_checkpoint"
+                    try:
+                        p, state, resolved = discover_run(root, cfg, layout, seed)
+                        checkpoint = str(p)
+                        status = "candidate"
+                    except (ValueError, OSError, KeyError, TypeError) as exc:
+                        status = "invalid_checkpoint: " + str(exc)
                 else:
                     checkpoint = inv["ppo_bc_checkpoints"].get(layout, {}).get(str(seed), "")
                     status = "ppo_bc_provenance_pending"

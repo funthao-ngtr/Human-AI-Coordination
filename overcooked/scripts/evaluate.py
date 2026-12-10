@@ -26,6 +26,7 @@ from typing import Any
 
 import numpy as np
 import yaml
+from evaluation_inventory import validate_run, canonical_layout
 
 
 LAYOUTS = {
@@ -181,17 +182,11 @@ def main() -> int:
     if (args.method, partner) not in {("ppo_self_play","ppo"), ("ppo_self_play","hproxy"), ("ppo_bc","bc"), ("ppo_bc","hproxy")}:
         raise ValueError("Unsupported method/partner")
     order = "symmetric" if partner == "ppo" else ("ppo_first" if args.player_order == "ppo_first" else "partner_first")
-    if args.mode == "formal" and args.method == "ppo_self_play":
+    if args.method == "ppo_self_play":
         run = next((p for p in checkpoint.parents if (p/"session_state.json").is_file()), None)
         if run is None:
-            raise ValueError("Missing current session_state.json")
-        state = json.loads((run/"session_state.json").read_text())
-        resolved = json.loads((run/"resolved_config.json").read_text())
-        if (state["status"] != "completed" or state["iteration"] != 417
-            or state["timesteps"] != 2001600 or (run/state["checkpoint"]).resolve() != checkpoint
-            or resolved["layout"] != args.layout or resolved["seed"] != args.training_seed
-            or resolved.get("team_shaping") is not True or "paper_faithful" not in run.parts):
-            raise ValueError("Not the completed paper_faithful checkpoint for this cell")
+            raise ValueError("Use the original rllib_reference 5M run tree, not an isolated checkpoint export")
+        validate_run(run, cfg, args.layout, args.training_seed, checkpoint)
     if args.mode == "formal" and args.method == "ppo_bc":
         raise ValueError("PPO-BC formal provenance gate pending teammate's checkpoint schema")
     repo_root = args.repo_root.resolve()
@@ -211,6 +206,11 @@ def main() -> int:
     actual_seed = params["training_params"].get("seed")
     if actual_seed != args.training_seed:
         raise ValueError(f"Training seed mismatch: {actual_seed!r} != {args.training_seed}")
+    if args.method == "ppo_self_play":
+        if params["model_params"]["SIZE_HIDDEN_LAYERS"] != 64 or params["training_params"]["train_batch_size"] != 12000:
+            raise ValueError("Serialized PPO config does not match RLlib Reference 5M")
+        if any(float(v) != 0 for _, v in params["environment_params"]["multi_agent_params"]["bc_schedule"]):
+            raise ValueError("Self-play config contains BC schedule")
     partner_model = ""
     partner_sha256 = ""
     if partner == "hproxy":
@@ -255,12 +255,14 @@ def main() -> int:
         trainer = load_trainer(str(restore_dir))
         ppo_index = 1 if order == "partner_first" else 0
         ppo_agent = get_agent_from_trainer(trainer, "ppo", ppo_index)
+        if args.method == "ppo_self_play" and set(trainer.config["multiagent"]["policies"]) != {"ppo"}:
+            raise ValueError("Restored trainer is not shared-policy PPO Self-play")
         if ppo_agent.policy is None:
             raise ValueError("Missing PPO policy")
         if partner == "hproxy":
             from human_aware_rl.imitation.behavior_cloning_tf2 import BehaviorCloningPolicy, _get_base_ae, load_bc_model
             model, proxy_params = load_bc_model(str(proxy))
-            if proxy_params["mdp_params"]["layout_name"] != args.layout:
+            if canonical_layout(proxy_params["mdp_params"]["layout_name"]) != args.layout:
                 raise ValueError("HProxy layout mismatch")
             proxy_env = _get_base_ae(proxy_params).env
             proxy_policy = BehaviorCloningPolicy.from_model(model, proxy_params, stochastic=True)

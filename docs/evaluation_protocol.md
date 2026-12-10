@@ -1,4 +1,4 @@
-# Evaluation protocol — Overcooked (v2)
+# Evaluation protocol — Overcooked (v3)
 Status: implementation prepared; new checkpoint smoke, timing pilot, HProxy provenance and PPO-BC integration not yet verified. Historical smoke CSV is legacy evidence only.
 
 ## 1. Scope
@@ -22,9 +22,9 @@ Each layout and training seed 0, 1, 2 has these planned cells:
 | PPO-BC | HProxy | PPO first | main |
 | PPO-BC | HProxy | partner first | main |
 
-PPO-BC + training BC is optional diagnostics, not the held-out comparison. BC and HProxy are fitted on separate human trajectory subsets; HProxy must never be used in training the evaluated PPO agents. Fix one HProxy per layout across both methods and seeds, record data split/model identity and hash. Do not silently substitute BC or random agents. PBT and gold-standard PPO-HProxy are out of scope.
+PPO-BC + training BC is optional diagnostics, not the held-out comparison. BC and HProxy are fitted on separate human trajectory subsets; HProxy must never be used in training the evaluated PPO agents. Fix one HProxy per layout across both methods and seeds, record data split/model identity and hash. Do not silently substitute BC or random agents. PBT and gold-standard PPO-HProxy are out of scope. BC + HProxy in both positions is a recommended additional Figure 4(a) baseline requiring separate BC model provenance; not yet implemented in this PPO checkpoint evaluator.
 
-Self-play checkpoint resolution: under the training output root, self_play/paper_faithful/<layout>/seed_<seed>/session_state.json gives the selected checkpoint path relative to run directory; resolved_config.json gives provenance. Formal evaluation requires completed 417 iterations / 2,001,600 environment steps and the exact selected checkpoint. Paused/smoke runs are pilot evidence only. Checkpoint must contain algorithm_state.pkl, rllib_checkpoint.json, PPO policy and sibling trainer config.pkl. Legacy archived runs are not eligible. PPO-BC owner supplies equivalent checkpoint provenance; formal PPO-BC currently deliberately blocked in evaluator until schema agreed. No claim that actual checkpoint paths or held-out model artifacts already exist.
+Self-play checkpoint resolution: under the training output root, self_play/rllib_reference/<layout>/seed_<seed>/session_state.json gives the selected checkpoint path relative to run directory; resolved_config.json gives provenance. Formal evaluation requires completed 417 iterations / 5,004,000 environment steps and the exact selected checkpoint. For the current 5M cohort, all modes require the original completed run tree; an isolated exported checkpoint is insufficient. The inventory verifies the resolved config fingerprint, actual trainer config, native shaping and the exact state-selected checkpoint. Checkpoint must contain algorithm_state.pkl, rllib_checkpoint.json, PPO policy and sibling trainer config.pkl. Legacy archived runs are not eligible. PPO-BC owner supplies equivalent checkpoint provenance; formal PPO-BC currently deliberately blocked in evaluator until schema agreed. No claim that actual checkpoint paths or held-out model artifacts already exist.
 
 ## 2. Settings
 | Setting | Paper | Planned project |
@@ -35,7 +35,7 @@ Self-play checkpoint resolution: under the training output root, self_play/paper
 | Initial RNG | independent | 20261202 + episode index (0-based), shared across conditions |
 | Primary reward | team sparse | team sparse, counted once |
 | Dynamics | original | old_dynamics=True |
-| Policy action selection | human models deterministic with unsticking rule | pinned port stochastic RlLibAgent, explicit deviation; validate or implement original behavior before exact reproduction claim |
+| Policy action selection | original BC includes an unsticking rule; deterministic models explicitly described for planning | pinned port stochastic RlLibAgent, explicit deviation; validate or implement original behavior before exact reproduction claim |
 
 Smoke 3 episodes, timing pilot 10 episodes on a completed checkpoint for both partner types. Record seconds per rollout and restore overhead. Planned SP 45 cells, PPO-BC 30 cells, total 75 cells = 7500 episodes / 3,000,000 environment steps. Three seeds reflect training resource limit; if rollouts must be reduced, approve and document before formal batch, identically for comparable conditions. Formal gate remains false pending timing and verified inventory. Do not confuse training internal evaluation (5 games) with final evaluation.
 
@@ -51,9 +51,9 @@ Use Python 3.10 / TensorFlow 2.12 / Ray 2.2 validated environment and trusted ch
 
 Example (replace paths and seed/layout with verified values):
 ```sh
-python overcooked/scripts/evaluate.py --repo-root /kaggle/working/overcooked_ai --method ppo_self_play --partner ppo --layout asymmetric_advantages --training-seed 0 --checkpoint /path/to/checkpoint_000010 --mode smoke --episodes 3 --output /kaggle/working/evaluation_smoke_test.csv --error-output /kaggle/working/evaluation_smoke_errors.csv --summary-output /kaggle/working/evaluation_smoke_summary.csv
+python overcooked/scripts/evaluate.py --repo-root /kaggle/working/overcooked_ai --method ppo_self_play --partner ppo --layout asymmetric_advantages --training-seed 0 --checkpoint /path/to/checkpoint_000417 --mode smoke --episodes 3 --output /kaggle/working/evaluation_smoke_test.csv --error-output /kaggle/working/evaluation_smoke_errors.csv --summary-output /kaggle/working/evaluation_smoke_summary.csv
 ```
-For HProxy pass --partner hproxy --hproxy-model /path/to/held_out_model --player-order ppo_first or partner_first. Do not use historical 2-iteration checkpoint as research evidence.
+For HProxy pass --partner hproxy --hproxy-model /path/to/held_out_model --player-order ppo_first or partner_first. Do not use historical 2M/paper_faithful checkpoints for this cohort. The 5M smoke notebook accepts the original archives or extracted run trees.
 
 ## 5. Acceptance
 1.1 planned matrix defined, physical artifact inventory pending.

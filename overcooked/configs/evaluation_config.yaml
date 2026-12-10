@@ -1,5 +1,5 @@
 # Shared evaluation protocol v2. Formal evaluation remains gated pending timing/provenance.
-protocol_version: "2.0"
+protocol_version: "3.0"
 environment:
   upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
   horizon: 400
@@ -33,14 +33,20 @@ partner_matrix:
   - {method: ppo_bc, partner: hproxy, player_order: partner_first}
   # PPO-BC + training BC is a separate optional diagnostic, not primary comparison.
 checkpoint_inventory:
-  self_play_run_template: "self_play/paper_faithful/{layout}/seed_{seed}"
+  self_play_run_template: "self_play/rllib_reference/{layout}/seed_{seed}"
   self_play_checkpoint_source: session_state.json
+  self_play:
+    profile: rllib_reference
+    iterations: 417
+    batch_size: 12000
+    environment_steps: 5004000
+    project_commit: fa535c1eea1df7299c7390e6d8681047c96f7f42
   ppo_bc_checkpoints: {}  # teammate supplies completed checkpoint paths + provenance
   hproxy_models: {}  # layout -> held-out model directory; same model for both methods
 resource_policy:
   timing_pilot_required: true
   formal_batch_approved: false
-  rationale: "Three training seeds match current resource-adjusted training plan. Retain 100 evaluation rollouts pending measured runtime."
+  rationale: "Three completed RLlib Reference 5M seeds per layout. Retain 100 evaluation rollouts pending measured runtime."
 outputs:
   episode_csv: evaluation_results.csv
   error_csv: evaluation_errors.csv
