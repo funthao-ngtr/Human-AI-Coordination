@@ -317,7 +317,6 @@ def main() -> int:
         )
     except BaseException:
         if trainer is not None:
-            if trainer is not None:
             trainer.stop()
         if ray.is_initialized():
             ray.shutdown()
@@ -394,7 +393,8 @@ def main() -> int:
                 print(f"Episode {episode_idx + 1} FAILED: {exc!r}", flush=True)
     finally:
         # Release the restored trainer and temporary checkpoint adapter.
-        trainer.stop()
+        if trainer is not None:
+            trainer.stop()
         if ray.is_initialized():
             ray.shutdown()
         if adapter_root is not None:
