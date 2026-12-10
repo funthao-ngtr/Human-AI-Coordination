@@ -49,3 +49,7 @@ Coordination Ring đã hoàn thành 3 seed ở 2.004M steps; mean training spars
 ## Cập nhật Self-play — Cramped Room hoàn thành 5M
 
 Cramped Room: 3/3 seeds, 417 iterations, 5.004M environment steps/seed; mean training sparse reward 230.07 ± 6.92, diagnostic 233.33 ± 8.33 (5 games/seed), shaping factor bằng 0. Hai notebook, ba phiên chạy (2M fresh, 5M resume partial, 5M resume complete). [Báo cáo](../overcooked/reports/self_play/rllib_reference_cramped_room_report.md). Tiến độ mục tiêu 5M: 1/5 layouts, 3/15 runs hoàn thành; Ring 2M verified, AA/FC đang chạy theo người thực hiện, CC chưa có kết quả xác minh. Formal evaluation 100 episodes còn pending; không thay đổi phần PPO-BC và Fireboy & Watergirl.
+
+## Cập nhật Self-play 10/12/2026
+
+Đã hoàn thành 5M (5.004M steps/seed) cho Cramped Room, [Coordination Ring](../overcooked/reports/self_play/rllib_reference_coordination_ring_report.md) và [Forced Coordination](../overcooked/reports/self_play/rllib_reference_forced_coordination_report.md). Ring resume đúng 3 seed từ 2M; Forced Coordination chạy bằng script ở ACLAB, notebook tổng hợp lại output từ artifact. Asymmetric Advantages và Counter Circuit còn seed 2 theo ZIP partial đã báo cáo. 3/5 layout hoàn thành, 13/15 seed theo kết quả đã báo cáo (9 seed thuộc layout hoàn thành đã lưu bằng chứng vào Git). Formal evaluation 100 episodes chưa thực hiện. Không thay đổi PPO-BC hay Fireboy & Watergirl.

@@ -1,6 +1,6 @@
 # PPO Self-play — Coordination Ring — RLlib Reference
 
-Updated 2026-12-09. This layout is deliberately split into **three notebooks**, not three independent configurations. Two notebooks completed the 2,004,000-step stage; the third is the continuation of all three original seeds to 5,004,000 environment steps per seed. Do not treat the continuation as additional independent seeds.
+Updated 2026-12-10. **Training COMPLETE: 3/3 seeds at 5.004M; formal evaluation pending.** This layout is deliberately split into **three notebooks**, not three independent configurations. Two notebooks completed the 2,004,000-step stage; the third is the continuation of all three original seeds to 5,004,000 environment steps per seed. Do not treat the continuation as additional independent seeds.
 
 ## Notebook organization and execution status
 
@@ -8,7 +8,7 @@ Updated 2026-12-09. This layout is deliberately split into **three notebooks**, 
 |---|---|---|---|
 | [coordination_ring_seed_0_2m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seed_0_2m.ipynb) | 0 | Fresh, 167 iterations / 2,004,000 steps | Completed; executed notebook outputs retained |
 | [coordination_ring_seeds_1_2_2m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seeds_1_2_2m.ipynb) | 1, 2 | Fresh, 167 iterations / 2,004,000 steps each | Completed per exported ZIP; submitted notebook has no embedded outputs |
-| [coordination_ring_seeds_0_1_2_resume_5m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seeds_0_1_2_resume_5m.ipynb) | 0, 1, 2 | Resume to 417 iterations / 5,004,000 steps each | Prepared; GPU restore and 5M results not yet verified |
+| [coordination_ring_seeds_0_1_2_resume_5m.ipynb](../../notebooks/self_play/rllib_reference/coordination_ring/coordination_ring_seeds_0_1_2_resume_5m.ipynb) | 0, 1, 2 | Resume to 417 iterations / 5,004,000 steps each | Completed; executed 5M notebook outputs retained |
 
 The continuation requires both trusted 2M result ZIPs, `selfplay_rllib_reference_coordination_ring.zip` and `selfplay_rllib_reference_coordination_ring_seeds_1_2.zip`, as Kaggle inputs. Preserve the existing checkpoints and metrics. Each seed resumes only its own checkpoint at iteration 167; the planned extension adds 250 iterations (3,000,000 steps) per seed. Do not rerun from scratch or mix with paper_faithful checkpoints.
 
@@ -30,8 +30,20 @@ Primary training metric is team sparse reward counted once. RLlib total reward s
 
 ## Next steps
 
-Complete all three 5M continuations, aggregate by seed at matched environment steps, then conduct the common formal evaluation (100 episodes/checkpoint, matched partners and conditions). Preserve all seeds, including the lower-performing seed 1. The other four layouts and PPO-BC results are outside this report.
+All three 5M continuations are complete. Conduct the common formal evaluation (100 episodes/checkpoint, matched partners and conditions). Preserve all seeds, including the lower-performing seed 1. The other four layouts and PPO-BC results are outside this report.
 
 ## Configuration handoff
 
 See [the RLlib Reference configuration folder](../../configs/self_play/rllib_reference/README.md) for the reference YAML, actual Ring seed 0 runtime configuration extracted from the executed notebook, dependency pins and PPO-BC comparison guidance. The original notebook-local patches and resume fingerprints are unchanged.
+
+## Verified 5M results — 2026-12-10
+
+| Seed | Sparse at 2.004M | Sparse at 5.004M | Peak | Last 50 mean | Last 50 sample SD | Final entropy | Diagnostic 5 games |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 162.6 | 171.2 | 182.6 | 178.28 | 2.40 | 1.179814 | 172 |
+| 1 | 54.2 | 189.4 | 193.0 | 189.27 | 1.95 | 1.086703 | 192 |
+| 2 | 174.6 | 193.0 | 200.6 | 196.41 | 1.72 | 1.082794 | 196 |
+
+Training sparse mean ± sample SD: **184.53 ± 11.69**; diagnostic mean ± sample SD: **186.67 ± 12.86**. Relative to 2M, seed 1 improves from 54.2 to 189.4 and inter-seed training variation decreases. All 501 previous 2M rows match the final archive on iteration, timesteps, sparse and total reward. Final 50 logged values show relatively stable high scores; seed 0 dips modestly at the endpoint. This is empirical stability, not proof of convergence. The shaping horizon equals 5M and there is no extended zero-shaping phase. Total reward can still include shaped rollout history even when next shaping factor is zero.
+
+Archive SHA-256: `930240723d482468c1a7e6aa2ef4ea05414834db3a3d766ffad8bfdffc21fb99`; local patch SHA-256: `5a2e4c73071dc1569a83f12885925739e545927c98569d88e226e8a301b8635b`. CRC passed; 417 sequential rows per seed, 12,000 environment steps per iteration, finite numeric metrics, all final checkpoint paths present and fingerprint hashes match recorded configs. Notebook restore messages confirm iteration 167 for all seeds. Actual runtime configuration identical across seeds; see [5M config](../../configs/self_play/rllib_reference/actual_rllib_config_coordination_ring_5m.json). [Result extracts](../../results/self_play/rllib_reference/coordination_ring/README.md). No new GPU restore or formal evaluation was performed during this repository update.

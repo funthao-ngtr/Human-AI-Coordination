@@ -1,0 +1,3 @@
+# Forced Coordination — lab execution
+
+[forced_coordination_seeds_0_1_2_5m_lab.ipynb](forced_coordination_seeds_0_1_2_5m_lab.ipynb) preserves the user-submitted notebook (24 cells). One fresh 5M workflow, three independent seeds, all complete. Its opening note explicitly states that the original notebook was executed as an extracted script with adjusted paths on ACLAB, and the displayed results were reconstructed from actual artifacts rather than recorded by the notebook kernel. The separate launcher is not supplied. Do not present the reconstructed output as a Kaggle kernel run. [Layout report](../../../../reports/self_play/rllib_reference_forced_coordination_report.md).

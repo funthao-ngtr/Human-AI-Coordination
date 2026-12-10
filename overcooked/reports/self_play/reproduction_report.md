@@ -17,3 +17,15 @@ The earlier paper-faithful reward conventions and smoke results above apply only
 ## Cramped Room — 5M training complete (2026-12-09)
 
 All three seeds reached 417 iterations / 5,004,000 environment steps each through two notebooks and three execution sessions. Mean final sparse training reward 230.07 ± 6.92 sample SD, five-game diagnostic 233.33 ± 8.33, shaping factor zero. Training curves are stable in the final 42 logged iterations; no exact convergence or formal human-proxy evaluation claim. [Layout report](rllib_reference_cramped_room_report.md), [result extracts](../../results/self_play/rllib_reference/cramped_room/README.md). Overall 5M training progress: 1/5 layouts (3/15 seeds); Ring 2M verified, other 5M results pending.
+
+## Current 5M status — 2026-12-10
+
+| Layout | Completed seeds | Final training sparse mean ± sample SD | Five-game diagnostic mean ± sample SD |
+|---|---:|---:|---:|
+| Cramped Room | 3/3 | 230.07 ± 6.92 | 233.33 ± 8.33 |
+| Coordination Ring | 3/3 | 184.53 ± 11.69 | 186.67 ± 12.86 |
+| Forced Coordination | 3/3 | 177.87 ± 0.99 | 180.00 ± 0.00 |
+| Asymmetric Advantages | 2/3 (reported partial) | Pending complete runs | Pending |
+| Counter Circuit | 2/3 (reported partial) | Pending complete runs | Pending |
+
+Three of five layouts complete; 13/15 seeds completed including the two reported partial-layout archives, whose full layout results are not yet committed. [Ring report](rllib_reference_coordination_ring_report.md), [Forced Coordination report](rllib_reference_forced_coordination_report.md). Forced Coordination uses a lab-executed script with reconstructed notebook outputs; launcher unavailable. All results are training/diagnostic, formal evaluation pending. No PPO-BC changes.
