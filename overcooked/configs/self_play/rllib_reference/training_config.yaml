@@ -67,7 +67,7 @@ layouts:
     vf_loss_coeff: 0.00995
     shaping_horizon: 4500000
   asymmetric_advantages:
-    evidence_status: planned_not_gpu_verified
+    evidence_status: verified_5m_three_seeds_formal_evaluation_pending
     lr: 0.00021
     gamma: 0.964
     lambda: 0.5
@@ -87,7 +87,7 @@ layouts:
     vf_loss_coeff: 0.016
     shaping_horizon: 4000000
   counter_circuit_o_1order:
-    evidence_status: planned_not_gpu_verified
+    evidence_status: verified_5m_three_seeds_formal_evaluation_pending
     lr: 0.000229
     gamma: 0.978
     lambda: 0.6

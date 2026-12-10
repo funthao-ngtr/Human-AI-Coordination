@@ -1,0 +1,3 @@
+# Asymmetric Advantages result extracts
+
+Source: selfplay_rllib_reference_5m_asymmetric_advantages (1)(1).zip; SHA-256: `d178170120928007a983b02efff355c828fa3a0725c7b88aef9b6a45b89d7c07`. Prior artifact audit found 1,251 finite sequential metric rows, final checkpoint files present, matching config fingerprints, matching patch hashes, and 1035 preserved partial rows. No fresh GPU load test. This directory contains derived summaries and selected milestones; full metrics, logs and binary checkpoints remain in original ZIP. [Report](../../../../reports/self_play/rllib_reference_asymmetric_advantages_report.md).

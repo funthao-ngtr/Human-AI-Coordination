@@ -33,3 +33,5 @@ The paper_faithful configuration above is retained for historical comparison. Th
 | asymmetric_advantages | 0.00021 | 0.964 | 0.5 | 0.229 | 0.256 | 0.185 | 0.022 | 5000000 |
 | forced_coordination | 0.000277 | 0.972 | 0.6 | 0.258 | 0.295 | 0.31 | 0.016 | 4000000 |
 | counter_circuit_o_1order | 0.000229 | 0.978 | 0.6 | 0.146 | 0.229 | 0.299 | 0.00992 | 5000000 |
+
+Update 2026-12-10: all five layouts completed 5.004M steps for seeds 0, 1, 2. Counter Circuit seed 2 learning failure retained; formal evaluation pending. See [final report](reproduction_report.md).

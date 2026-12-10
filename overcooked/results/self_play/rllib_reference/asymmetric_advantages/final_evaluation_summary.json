@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 0,
+    "status": "available",
+    "evaluation": {
+      "average_sparse_reward": 436
+    }
+  },
+  {
+    "seed": 1,
+    "status": "available",
+    "evaluation": {
+      "average_sparse_reward": 432
+    }
+  },
+  {
+    "seed": 2,
+    "status": "available",
+    "evaluation": {
+      "average_sparse_reward": 444
+    }
+  }
+]

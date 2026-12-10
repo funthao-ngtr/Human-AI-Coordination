@@ -1,0 +1,3 @@
+# Counter Circuit result extracts
+
+Source: selfplay_rllib_reference_5m_counter_circuit_o_1order (1).zip; SHA-256: `e436d60fe381523d93f2a0619ec49da7f318223b9af3353dffc5c077af0d55ac`. Prior artifact audit found 1,251 finite sequential metric rows, final checkpoint files present, matching config fingerprints, matching patch hashes, and 944 preserved partial rows. No fresh GPU load test. This directory contains derived summaries and selected milestones; full metrics, logs and binary checkpoints remain in original ZIP. [Report](../../../../reports/self_play/rllib_reference_counter_circuit_o_1order_report.md).

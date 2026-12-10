@@ -53,3 +53,7 @@ Cramped Room: 3/3 seeds, 417 iterations, 5.004M environment steps/seed; mean tra
 ## Cập nhật Self-play 10/12/2026
 
 Đã hoàn thành 5M (5.004M steps/seed) cho Cramped Room, [Coordination Ring](../overcooked/reports/self_play/rllib_reference_coordination_ring_report.md) và [Forced Coordination](../overcooked/reports/self_play/rllib_reference_forced_coordination_report.md). Ring resume đúng 3 seed từ 2M; Forced Coordination chạy bằng script ở ACLAB, notebook tổng hợp lại output từ artifact. Asymmetric Advantages và Counter Circuit còn seed 2 theo ZIP partial đã báo cáo. 3/5 layout hoàn thành, 13/15 seed theo kết quả đã báo cáo (9 seed thuộc layout hoàn thành đã lưu bằng chứng vào Git). Formal evaluation 100 episodes chưa thực hiện. Không thay đổi PPO-BC hay Fireboy & Watergirl.
+
+## Chốt training PPO Self-play — 10/12/2026
+
+5/5 layouts, 15/15 runs hoàn thành 417 iterations, 5.004M steps/seed, tổng 75.06M steps. 14/15 runs có task reward cao; Counter Circuit seed 2 fail học nhiệm vụ nhưng giữ nguyên trong kết quả chính. [Báo cáo tổng hợp](../overcooked/reports/self_play/reproduction_report.md), [CSV tổng hợp](../overcooked/results/self_play/rllib_reference/summary/README.md). Tái lập phương pháp Self-play có điều chỉnh tài nguyên; chưa kết luận tái lập toàn bộ paper. Formal evaluation còn pending. Seed 3 Counter Circuit là đề xuất bổ sung, chưa chạy, không thay seed chính thức. Không thay đổi PPO-BC hoặc Fireboy & Watergirl.

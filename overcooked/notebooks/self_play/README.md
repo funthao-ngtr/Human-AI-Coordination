@@ -9,3 +9,7 @@ Coordination Ring now uses the [three seed-labelled notebooks](rllib_reference/c
 Cramped Room completed 5.004M steps for seeds 0, 1, 2 using [two seed-labelled notebooks across three Kaggle execution sessions](rllib_reference/cramped_room/README.md). See [Cramped Room report](../../reports/self_play/rllib_reference_cramped_room_report.md). Both the 2M and final continuation notebooks preserve the submitted outputs.
 
 Coordination Ring 5M continuation is now complete, with the executed final notebook replacing the prepared version. Forced Coordination is complete with [lab-result notebook and provenance note](rllib_reference/forced_coordination/README.md). Both layouts retain all three seeds.
+
+## Final RLlib Reference training status — 2026-12-10
+
+All five layouts complete. [Asymmetric Advantages](rllib_reference/asymmetric_advantages/README.md), [Counter Circuit](rllib_reference/counter_circuit_o_1order/README.md) final executed continuation notebooks added. [Consolidated report](../../reports/self_play/reproduction_report.md). Optional seed 3 is supplementary only and not trained.

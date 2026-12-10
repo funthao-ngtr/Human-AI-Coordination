@@ -1,0 +1,4 @@
+seed,sparse_at_iteration_167,sparse_at_iteration_417,peak_sparse,mean_last_50,sd_last_50,final_entropy,diagnostic_5m,total_reward_5m
+0,122,157,170.2,158.732,1.643098,1.137353897,152,314.62032
+1,138.6,159.4,166,158.408,1.205403,1.052678466,160,319.408656
+2,0,0,3.2,0.588,0.559022,1.420202136,0,0.031992
