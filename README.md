@@ -8,7 +8,7 @@
 - [Tiến độ, giới hạn và bước tiếp theo](docs/project_status.md)
 - [Evaluation protocol](docs/evaluation_protocol.md)
 
-Hiện tại: **Giai đoạn 3 — Self-play Paper-faithful: smoke test PASS, pilot training đang thực hiện**. Một số công việc xây dựng Fireboy & Watergirl thuộc Giai đoạn 5 đã được thực hiện trước. Không coi smoke test là kết quả tái hiện chính thức.
+Hiện tại: **Giai đoạn 3 — PPO Self-play RLlib Reference hoàn thành training 5/5 layouts, 15/15 runs và phần Self-play Task 6.** Formal evaluation chưa thực hiện; BC/HProxy và PPO-BC do bạn phụ trách, chưa nghiệm thu đối chiếu chung. Seed 3 Counter Circuit chỉ là bổ sung. Một số công việc Fireboy & Watergirl đã thực hiện trước.
 
 ## Cấu trúc
 
@@ -29,10 +29,10 @@ Trong mỗi môi trường, `configs/`, `training/`, `evaluation/`, `scripts/`, 
 
 ## Quản lý artifact
 
-Giữ nguyên smoke-test run Overcooked hiện có, gồm checkpoint nhỏ và metrics. File `.gitignore` có ngoại lệ cho run này. Không tải pickle từ nguồn không tin cậy. Các checkpoint huấn luyện lớn về sau lưu riêng (Kaggle/Git LFS hoặc kho phù hợp), kèm đường dẫn, phiên bản, cấu hình và checksum trong báo cáo. Không commit demonstration người chơi thô mặc định. CSV metrics, báo cáo và cấu hình vẫn được Git theo dõi.
+Smoke-test và kết quả profile cũ được lưu trong `outdated_repo/self_play/`; không dùng làm checkpoint của RLlib Reference. Các kết quả 5M hiện hành được lưu ở `overcooked/results/self_play/rllib_reference/`, checkpoint đầy đủ nằm trong ZIP gốc. Không tải pickle từ nguồn không tin cậy. Các checkpoint huấn luyện lớn về sau lưu riêng (Kaggle/Git LFS hoặc kho phù hợp), kèm đường dẫn, phiên bản, cấu hình và checksum trong báo cáo. Không commit demonstration người chơi thô mặc định. CSV metrics, báo cáo và cấu hình vẫn được Git theo dõi.
 
 Khi kết thúc mỗi task, cập nhật `docs/project_status.md` và lưu log thực tế; phân biệt rõ đã chạy, chưa chạy và hạn chế. Không thay đổi gameplay, reward hay phương pháp chỉ để đạt test.
 
 ## Self-play hiện hành
 
-Dùng [Paper-faithful](overcooked/reports/self_play/paper_faithful_report.md) và [training plan](overcooked/reports/self_play/training_plan.md). Kết quả cấu hình cũ được lưu tại [outdated_repo](outdated_repo/self_play/README.md); không dùng để đánh giá cấu hình mới. Repository tác giả năm 2019 dùng để đối chiếu, runtime vẫn là RLlib port đã pin. PPO-BC và Fireboy & Watergirl không thay đổi.
+Dùng [notebooks RLlib Reference](overcooked/notebooks/self_play/README.md), [cấu hình 5M](overcooked/configs/self_play/rllib_reference/README.md), [đối chiếu implementation Task 6](overcooked/reports/self_play/paper_implementation_comparison.md), [bảng hyperparameter](overcooked/reports/self_play/hyperparameter_comparison.csv), [reproduction report](overcooked/reports/self_play/reproduction_report.md) và [kết quả 15 seed](overcooked/results/self_play/rllib_reference/summary/README.md). Profile `paper_faithful` và các checkpoint cũ là lịch sử, không trộn với `rllib_reference`. Seed 2 Counter Circuit vẫn thuộc kết quả chính; seed 3 chưa có kết quả, chỉ bổ sung. Không khẳng định tái lập toàn bộ paper trước formal evaluation.

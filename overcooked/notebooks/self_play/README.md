@@ -1,6 +1,6 @@
-# Paper-faithful training notebooks
+# Self-play notebooks — RLlib Reference 5M current
 
-Use the five layout notebooks here. They pin runtime-smoke-tested revision 8963b02 and call the paper_faithful profile. Default seed 0, independent run. Existing running notebooks must finish without changes; do not resume their checkpoints with a different project fingerprint. Historical notebooks are in outdated_repo.
+**Current:** use `rllib_reference/` notebooks below, not the historical top-level `paper_faithful` notebooks. The latter pin runtime-smoke-tested revision 8963b02 and default to seed 0; their outputs are not the current 5M runs. Do not mix fingerprints. Older artifacts are in `outdated_repo`.
 
 ## Current RLlib Reference workflow (2026-12-09)
 

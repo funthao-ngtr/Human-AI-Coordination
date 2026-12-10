@@ -1,3 +1,3 @@
-# Current Self-play results
+# Self-play results — current and historical
 
-Only paper_faithful artifacts belong here. The smoke evidence is under paper_faithful/smoke_test. Full pilot runs and formal evaluations are pending. Historical checkpoints and metrics are in ../../../outdated_repo/self_play/pre_cleanup/overcooked/results/. Do not mix legacy and current configurations.
+Current primary results: [RLlib Reference 5M summary](rllib_reference/summary/README.md), 5 layouts × seeds 0,1,2, including Counter Circuit seed 2 learning failure. Full raw metrics and checkpoint binaries remain in the original external ZIPs; current Git files are derived summaries, selected milestones and manifests. Five-game diagnostics are not formal evaluation. Seed 3 supplementary has no verified result yet. Historical smoke evidence under `paper_faithful/smoke_test` and prior run artifacts under [outdated_repo](../../../outdated_repo/self_play/README.md) must not be mixed with current checkpoints. [Task 6 reproduction report](../../reports/self_play/reproduction_report.md).

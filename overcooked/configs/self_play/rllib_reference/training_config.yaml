@@ -1,6 +1,7 @@
 # Reference snapshot of the notebook-local RLlib Reference profile.
 # Not loaded by the legacy session_config.py; use the pinned notebooks to execute.
-# Verified Ring, Cramped Room and Forced Coordination actual 5M trainer configs are stored separately.
+# All five layouts' recorded actual 5M trainer configs are stored separately.
+# Primary runs completed; supplementary seed 3 is not part of these settings.
 method: self_play
 profile: rllib_reference
 project_commit: fa535c1eea1df7299c7390e6d8681047c96f7f42
