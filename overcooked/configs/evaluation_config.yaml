@@ -1,5 +1,5 @@
-# Shared evaluation protocol v2. Formal evaluation remains gated pending timing/provenance.
-protocol_version: "3.0"
+# Shared evaluation protocol v4. Formal evaluation remains gated pending timing/provenance.
+protocol_version: "4.0"
 environment:
   upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
   horizon: 400
@@ -15,6 +15,8 @@ methods:
     display_name: PPO Self-play
   ppo_bc:
     display_name: PPO-BC
+  bc_baseline:
+    display_name: BC
 evaluation:
   paper_rollouts: 100
   paper_training_seed_count: 5
@@ -31,7 +33,8 @@ partner_matrix:
   - {method: ppo_self_play, partner: hproxy, player_order: partner_first}
   - {method: ppo_bc, partner: hproxy, player_order: ppo_first}
   - {method: ppo_bc, partner: hproxy, player_order: partner_first}
-  # PPO-BC + training BC is a separate optional diagnostic, not primary comparison.
+  - {method: bc_baseline, partner: hproxy, player_order: bc_first}
+  - {method: bc_baseline, partner: hproxy, player_order: partner_first}
 checkpoint_inventory:
   self_play_run_template: "self_play/rllib_reference/{layout}/seed_{seed}"
   self_play_checkpoint_source: session_state.json
@@ -42,6 +45,7 @@ checkpoint_inventory:
     environment_steps: 5004000
     project_commit: fa535c1eea1df7299c7390e6d8681047c96f7f42
   ppo_bc_checkpoints: {}  # teammate supplies completed checkpoint paths + provenance
+  bc_models: {}  # layout -> selected human-training BC model directory
   hproxy_models: {}  # layout -> held-out model directory; same model for both methods
 resource_policy:
   timing_pilot_required: true

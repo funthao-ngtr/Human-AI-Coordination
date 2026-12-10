@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate Overcooked PPO Self-play or PPO-BC checkpoints.
+"""Evaluate Overcooked PPO checkpoints or an independent BC/HProxy baseline.
 
 Run from the Overcooked repository root using the repository's compatible
 Python/Ray environment, e.g. the project's .venv/bin/python.
@@ -37,13 +37,13 @@ LAYOUTS = {
     "counter_circuit_o_1order",
 }
 CSV_FIELDS = [
-    "method", "partner", "player_order", "partner_model", "partner_sha256", "mode", "layout", "training_seed", "evaluation_seed",
+    "method", "partner", "player_order", "partner_model", "partner_sha256", "bc_model", "bc_sha256", "mode", "layout", "training_seed", "evaluation_seed",
     "episode", "checkpoint", "horizon", "episode_length", "reached_horizon",
     "episode_return", "sparse_reward", "shaped_reward", "soups_delivered",
     "soup_event_key", "episode_info_available", "runtime_seconds",
 ]
 ERROR_FIELDS = [
-    "method", "partner", "player_order", "partner_model", "partner_sha256", "mode", "layout", "training_seed", "evaluation_seed",
+    "method", "partner", "player_order", "partner_model", "partner_sha256", "bc_model", "bc_sha256", "mode", "layout", "training_seed", "evaluation_seed",
     "episode", "checkpoint", "exception",
 ]
 
@@ -128,20 +128,30 @@ def summarize(rows: list[dict]) -> dict:
     return summary
 
 
+def model_hash(path):
+    h = hashlib.sha256()
+    for name in ("model.keras", "metadata.pickle"):
+        with (path/name).open("rb") as f:
+            for chunk in iter(lambda: f.read(1048576), b""):
+                h.update(chunk)
+    return h.hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("overcooked/configs/evaluation_config.yaml"))
-    parser.add_argument("--method", choices=("ppo_self_play", "ppo_bc"), required=True)
-    parser.add_argument("--checkpoint", type=Path, required=True,
+    parser.add_argument("--method", choices=("ppo_self_play", "ppo_bc", "bc_baseline"), required=True)
+    parser.add_argument("--checkpoint", type=Path,
                         help="Path to checkpoint_XXXXXX, not the run directory.")
     parser.add_argument("--layout", choices=sorted(LAYOUTS), required=True)
-    parser.add_argument("--training-seed", type=int, required=True,
+    parser.add_argument("--training-seed", type=int,
                         help="Verified training seed from the training config/manifest.")
     parser.add_argument("--episodes", type=int, default=None)
     parser.add_argument("--evaluation-seed", type=int, default=None)
     parser.add_argument("--player-order", choices=("ppo_first", "partner_first", "bc_first"), default="ppo_first")
-    parser.add_argument("--partner", choices=("ppo", "bc", "hproxy"), required=True)
+    parser.add_argument("--partner", choices=("ppo", "hproxy"), required=True)
     parser.add_argument("--hproxy-model", type=Path)
+    parser.add_argument("--bc-model", type=Path, help="Independent human-training BC model for bc_baseline")
     parser.add_argument("--repo-root", type=Path, required=True)
     parser.add_argument("--mode", choices=("smoke", "pilot", "formal"), default="smoke")
     parser.add_argument("--output", type=Path, default=None)
@@ -153,9 +163,15 @@ def main() -> int:
     if not config_path.is_file():
         raise FileNotFoundError(f"Config not found: {config_path}")
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    baseline = args.method == "bc_baseline"
+    if baseline:
+        if args.checkpoint is not None or args.training_seed is not None or args.bc_model is None or args.partner != "hproxy" or args.player_order not in ("bc_first", "partner_first"):
+            parser.error("BC baseline requires --bc-model, --hproxy-model, --partner hproxy and bc_first/partner_first; no PPO checkpoint or seed")
+    elif args.checkpoint is None or args.training_seed is None or args.bc_model is not None or args.player_order == "bc_first":
+        parser.error("PPO evaluation requires checkpoint and training seed, not --bc-model or bc_first")
     horizon = int(cfg["environment"]["horizon"])
     episodes = int(args.episodes if args.episodes is not None else (cfg["evaluation"]["rollouts_per_checkpoint"] if args.mode == "formal" else cfg["evaluation"][args.mode + "_episodes"]))
-    if args.mode == "formal" and (episodes != cfg["evaluation"]["rollouts_per_checkpoint"] or args.training_seed not in cfg["evaluation"]["training_seeds"] or not cfg["resource_policy"]["formal_batch_approved"]):
+    if args.mode == "formal" and (episodes != cfg["evaluation"]["rollouts_per_checkpoint"] or (not baseline and args.training_seed not in cfg["evaluation"]["training_seeds"]) or not cfg["resource_policy"]["formal_batch_approved"]):
         raise ValueError("Formal run requires approved settings, configured seed and rollout count")
     base_eval_seed = int(
         args.evaluation_seed if args.evaluation_seed is not None
@@ -168,20 +184,21 @@ def main() -> int:
 
     if episodes < 1 or horizon < 1:
         raise ValueError("episodes and horizon must be positive")
-    checkpoint = args.checkpoint.resolve()
-    if not checkpoint.is_dir() or not (checkpoint / "rllib_checkpoint.json").is_file() or not (checkpoint / "algorithm_state.pkl").is_file():
-        raise FileNotFoundError(f"Invalid RLlib checkpoint directory: {checkpoint}")
-    source_config = checkpoint.parent / "config.pkl"
-    if not source_config.is_file():
-        raise FileNotFoundError(
-            f"Expected repository trainer config beside checkpoint: {source_config}"
-        )
+    checkpoint = args.checkpoint.resolve() if not baseline else ""
+    if not baseline:
+        if not checkpoint.is_dir() or not (checkpoint / "rllib_checkpoint.json").is_file() or not (checkpoint / "algorithm_state.pkl").is_file():
+            raise FileNotFoundError(f"Invalid RLlib checkpoint directory: {checkpoint}")
+        source_config = checkpoint.parent / "config.pkl"
+        if not source_config.is_file():
+            raise FileNotFoundError(
+                f"Expected repository trainer config beside checkpoint: {source_config}"
+            )
 
     method_name = cfg["methods"][args.method]["display_name"]
     partner = args.partner
-    if (args.method, partner) not in {("ppo_self_play","ppo"), ("ppo_self_play","hproxy"), ("ppo_bc","bc"), ("ppo_bc","hproxy")}:
+    if (args.method, partner) not in {("ppo_self_play","ppo"), ("ppo_self_play","hproxy"), ("ppo_bc","hproxy"), ("bc_baseline","hproxy")}:
         raise ValueError("Unsupported method/partner")
-    order = "symmetric" if partner == "ppo" else ("ppo_first" if args.player_order == "ppo_first" else "partner_first")
+    order = "symmetric" if partner == "ppo" else args.player_order
     if args.method == "ppo_self_play":
         run = next((p for p in checkpoint.parents if (p/"session_state.json").is_file()), None)
         if run is None:
@@ -197,20 +214,21 @@ def main() -> int:
     from overcooked_ai_py.agents.benchmarking import AgentEvaluator
     import dill
     import ray
-    with source_config.open("rb") as f:
-        params = dill.load(f)
-    mdp_params = params["environment_params"]["mdp_params"]
-    if mdp_params["layout_name"] != args.layout or mdp_params.get("old_dynamics", False) != old_dynamics:
-        raise ValueError("Checkpoint layout/dynamics mismatch")
-    # Upstream removes the seeds list before invoking each training run.
-    actual_seed = params["training_params"].get("seed")
-    if actual_seed != args.training_seed:
-        raise ValueError(f"Training seed mismatch: {actual_seed!r} != {args.training_seed}")
-    if args.method == "ppo_self_play":
-        if params["model_params"]["SIZE_HIDDEN_LAYERS"] != 64 or params["training_params"]["train_batch_size"] != 12000:
-            raise ValueError("Serialized PPO config does not match RLlib Reference 5M")
-        if any(float(v) != 0 for _, v in params["environment_params"]["multi_agent_params"]["bc_schedule"]):
-            raise ValueError("Self-play config contains BC schedule")
+    if not baseline:
+        with source_config.open("rb") as f:
+            params = dill.load(f)
+        mdp_params = params["environment_params"]["mdp_params"]
+        if mdp_params["layout_name"] != args.layout or mdp_params.get("old_dynamics", False) != old_dynamics:
+            raise ValueError("Checkpoint layout/dynamics mismatch")
+        # Upstream removes the seeds list before invoking each training run.
+        actual_seed = params["training_params"].get("seed")
+        if actual_seed != args.training_seed:
+            raise ValueError(f"Training seed mismatch: {actual_seed!r} != {args.training_seed}")
+        if args.method == "ppo_self_play":
+            if params["model_params"]["SIZE_HIDDEN_LAYERS"] != 64 or params["training_params"]["train_batch_size"] != 12000:
+                raise ValueError("Serialized PPO config does not match RLlib Reference 5M")
+            if any(float(v) != 0 for _, v in params["environment_params"]["multi_agent_params"]["bc_schedule"]):
+                raise ValueError("Self-play config contains BC schedule")
     partner_model = ""
     partner_sha256 = ""
     if partner == "hproxy":
@@ -226,7 +244,11 @@ def main() -> int:
         partner_sha256 = h.hexdigest()
     elif args.hproxy_model is not None:
         raise ValueError("HProxy path supplied for non-HProxy pairing")
-    identity = dict(method=method_name, partner=partner, player_order=order,
+    bc_model = str(args.bc_model.resolve()) if baseline else ""
+    bc_sha256 = model_hash(Path(bc_model)) if baseline else ""
+    if baseline and (bc_model == partner_model or bc_sha256 == partner_sha256):
+        raise ValueError("BC and HProxy must be distinct models; verify disjoint human data separately")
+    identity = dict(bc_model=bc_model, bc_sha256=bc_sha256, method=method_name, partner=partner, player_order=order,
         partner_model=partner_model, partner_sha256=partner_sha256, mode=args.mode,
         layout=args.layout, training_seed=args.training_seed, checkpoint=str(checkpoint))
     output = args.output or Path(cfg["outputs"]["episode_csv"])
@@ -238,47 +260,69 @@ def main() -> int:
         if p.exists():
             raise FileExistsError(f"Use fresh per-cell output paths: {p}")
     seed_everything(base_eval_seed)
-    ray.init(num_cpus=2, include_dashboard=False, ignore_reinit_error=True)
+    if not baseline:
+        ray.init(num_cpus=2, include_dashboard=False, ignore_reinit_error=True)
 
     # load_trainer() expects config.pkl one directory above save_path and
     # checkpoint_* directories inside save_path. The adapter recreates that
     # expected layout without modifying the original checkpoint.
-    adapter_root = Path(tempfile.mkdtemp(prefix="overcooked_eval_adapter_"))
-    restore_dir = adapter_root / "checkpoints"
-    restore_dir.mkdir(parents=True)
-    shutil.copy2(source_config, adapter_root / "config.pkl")
-    linked_checkpoint = restore_dir / checkpoint.name
-    linked_checkpoint.symlink_to(checkpoint, target_is_directory=True)
+    adapter_root = None
+    if not baseline:
+        adapter_root = Path(tempfile.mkdtemp(prefix="overcooked_eval_adapter_"))
+        restore_dir = adapter_root / "checkpoints"
+        restore_dir.mkdir(parents=True)
+        shutil.copy2(source_config, adapter_root / "config.pkl")
+        linked_checkpoint = restore_dir / checkpoint.name
+        linked_checkpoint.symlink_to(checkpoint, target_is_directory=True)
 
     trainer = None
     try:
-        trainer = load_trainer(str(restore_dir))
-        ppo_index = 1 if order == "partner_first" else 0
-        ppo_agent = get_agent_from_trainer(trainer, "ppo", ppo_index)
-        if args.method == "ppo_self_play" and set(trainer.config["multiagent"]["policies"]) != {"ppo"}:
-            raise ValueError("Restored trainer is not shared-policy PPO Self-play")
-        if ppo_agent.policy is None:
-            raise ValueError("Missing PPO policy")
-        if partner == "hproxy":
+        if baseline:
             from human_aware_rl.imitation.behavior_cloning_tf2 import BehaviorCloningPolicy, _get_base_ae, load_bc_model
-            model, proxy_params = load_bc_model(str(proxy))
-            if canonical_layout(proxy_params["mdp_params"]["layout_name"]) != args.layout:
-                raise ValueError("HProxy layout mismatch")
-            proxy_env = _get_base_ae(proxy_params).env
-            proxy_policy = BehaviorCloningPolicy.from_model(model, proxy_params, stochastic=True)
-            other = RlLibAgent(proxy_policy, 1-ppo_index, proxy_env.featurize_state_mdp)
+            model, bc_params = load_bc_model(bc_model)
+            proxy_net, proxy_params = load_bc_model(str(proxy))
+            for params_ in (bc_params, proxy_params):
+                if canonical_layout(params_["mdp_params"]["layout_name"]) != args.layout:
+                    raise ValueError("BC/HProxy layout mismatch")
+            # Same featurization convention as upstream evaluate_hp_bc.
+            base_env = _get_base_ae(bc_params).env
+            bc_index = 0 if order == "bc_first" else 1
+            bc_agent = RlLibAgent(BehaviorCloningPolicy.from_model(model, bc_params, stochastic=True),
+                                  bc_index, base_env.featurize_state_mdp)
+            hp_agent = RlLibAgent(BehaviorCloningPolicy.from_model(proxy_net, proxy_params, stochastic=True),
+                                  1-bc_index, base_env.featurize_state_mdp)
+            agent_pair = AgentPair(bc_agent, hp_agent) if bc_index == 0 else AgentPair(hp_agent, bc_agent)
         else:
-            other = get_agent_from_trainer(trainer, partner, 1-ppo_index)
-        agent_pair = AgentPair(ppo_agent, other) if ppo_index == 0 else AgentPair(other, ppo_agent)
+            trainer = load_trainer(str(restore_dir))
+            ppo_index = 1 if order == "partner_first" else 0
+            ppo_agent = get_agent_from_trainer(trainer, "ppo", ppo_index)
+            if args.method == "ppo_self_play" and set(trainer.config["multiagent"]["policies"]) != {"ppo"}:
+                raise ValueError("Restored trainer is not shared-policy PPO Self-play")
+            if ppo_agent.policy is None:
+                raise ValueError("Missing PPO policy")
+            if partner == "hproxy":
+                from human_aware_rl.imitation.behavior_cloning_tf2 import BehaviorCloningPolicy, _get_base_ae, load_bc_model
+                model, proxy_params = load_bc_model(str(proxy))
+                if canonical_layout(proxy_params["mdp_params"]["layout_name"]) != args.layout:
+                    raise ValueError("HProxy layout mismatch")
+                proxy_env = _get_base_ae(proxy_params).env
+                proxy_policy = BehaviorCloningPolicy.from_model(model, proxy_params, stochastic=True)
+                other = RlLibAgent(proxy_policy, 1-ppo_index, proxy_env.featurize_state_mdp)
+            else:
+                other = get_agent_from_trainer(trainer, partner, 1-ppo_index)
+            agent_pair = AgentPair(ppo_agent, other) if ppo_index == 0 else AgentPair(other, ppo_agent)
         evaluator = AgentEvaluator.from_layout_name(
             mdp_params={"layout_name": args.layout, "old_dynamics": old_dynamics},
             env_params={"horizon": horizon},
         )
     except BaseException:
         if trainer is not None:
+            if trainer is not None:
             trainer.stop()
-        ray.shutdown()
-        shutil.rmtree(adapter_root, ignore_errors=True)
+        if ray.is_initialized():
+            ray.shutdown()
+        if adapter_root is not None:
+            shutil.rmtree(adapter_root, ignore_errors=True)
         raise
 
     good_rows: list[dict] = []
@@ -351,8 +395,10 @@ def main() -> int:
     finally:
         # Release the restored trainer and temporary checkpoint adapter.
         trainer.stop()
-        ray.shutdown()
-        shutil.rmtree(adapter_root, ignore_errors=True)
+        if ray.is_initialized():
+            ray.shutdown()
+        if adapter_root is not None:
+            shutil.rmtree(adapter_root, ignore_errors=True)
 
     append_rows(output, CSV_FIELDS, good_rows)
     append_rows(error_output, ERROR_FIELDS, error_rows)
