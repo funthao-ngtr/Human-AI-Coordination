@@ -93,3 +93,7 @@ All three seeds reached 417 iterations / 5,004,000 environment steps each throug
 | Counter Circuit | 2/3 (reported partial) | Pending complete runs | Pending |
 
 Three of five layouts complete; 13/15 seeds completed including the two reported partial-layout archives, whose full layout results are not yet committed. [Ring report](rllib_reference_coordination_ring_report.md), [Forced Coordination report](rllib_reference_forced_coordination_report.md). Forced Coordination uses a lab-executed script with reconstructed notebook outputs; launcher unavailable. All results are training/diagnostic, formal evaluation pending. No PPO-BC changes.
+
+## Supplementary notebook prepared — 2026-12-10
+
+[Counter Circuit seed 3](../../notebooks/self_play/rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) is ready for an independent 5.004M-step run. Static notebook validation passed; no GPU training or additional evaluation result yet. Primary results remain 15 runs (seeds 0–2), including Counter Circuit seed 2.
