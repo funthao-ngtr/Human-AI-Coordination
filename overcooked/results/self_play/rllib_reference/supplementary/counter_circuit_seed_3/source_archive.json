@@ -1,0 +1,26 @@
+{
+  "archive": "selfplay_rllib_reference_5m_counter_circuit_o_1order_seed_3.zip",
+  "sha256": "adc4c4f40ae2cf45ea76ddbbfd52edef5a7436b1ca07fccff08d0af1188854f0",
+  "project_commit": "fa535c1eea1df7299c7390e6d8681047c96f7f42",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "project_diff_sha256": "f1abc837ca3ca76658a56149f9166bc7cf4fde7653fcad897874eed1e004bc52",
+  "fingerprint": "034be616c522a4bc66ae5ef673871ecbda622f24baab0ca1cd2cec58053d5ad2",
+  "metrics_rows": 417,
+  "checkpoint": "checkpoints/segment_20261210T081556_iter_000417/checkpoint_000417",
+  "checks": {
+    "zip_crc": "pass",
+    "finite_numeric_metrics": true,
+    "sequential_iterations": true,
+    "steps_match": true,
+    "fingerprint_recomputed": true,
+    "actual_trainer_config_matches_primary_seed_0": true,
+    "resolved_config_differences": [
+      "seed",
+      "project_diff_sha256"
+    ],
+    "upstream_diff_bytes": 0,
+    "final_checkpoint_files_present": true,
+    "notebook_error_outputs": 0,
+    "gpu_reload": "not tested"
+  }
+}

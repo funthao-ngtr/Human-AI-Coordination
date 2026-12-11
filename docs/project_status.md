@@ -62,3 +62,7 @@ Cramped Room: 3/3 seeds, 417 iterations, 5.004M environment steps/seed; mean tra
 ## Chốt training PPO Self-play — 10/12/2026
 
 5/5 layouts, 15/15 runs hoàn thành 417 iterations, 5.004M steps/seed, tổng 75.06M steps. 14/15 runs có task reward cao; Counter Circuit seed 2 fail học nhiệm vụ nhưng giữ nguyên trong kết quả chính. [Báo cáo tổng hợp](../overcooked/reports/self_play/reproduction_report.md), [CSV tổng hợp](../overcooked/results/self_play/rllib_reference/summary/README.md). Tái lập phương pháp Self-play có điều chỉnh tài nguyên; chưa kết luận tái lập toàn bộ paper. Formal evaluation còn pending. Seed 3 Counter Circuit là đề xuất bổ sung, chưa chạy, không thay seed chính thức. Không thay đổi PPO-BC hoặc Fireboy & Watergirl.
+
+## Cập nhật seed bổ sung — 10/12/2026
+
+Counter Circuit seed 3 hoàn thành 5.004M steps, sparse reward cuối 161.6, diagnostic 156. [Kết quả riêng](../overcooked/results/self_play/rllib_reference/supplementary/counter_circuit_seed_3/README.md). Tổng training chính 15 runs, bổ sung 1 run; tổng tài nguyên 80.064M steps. Seed 2 vẫn giữ nguyên; formal evaluation chưa thực hiện. Trạng thái 'chưa có kết quả seed 3' trước đây đã được cập nhật, Task 6 Self-play vẫn hoàn thành. Chưa thay đổi PPO-BC.

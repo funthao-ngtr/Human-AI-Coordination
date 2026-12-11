@@ -1,0 +1,2 @@
+method,layout,seed,fingerprint,status,iteration,timesteps,checkpoint
+self_play,counter_circuit_o_1order,3,034be616c522a4bc66ae5ef673871ecbda622f24baab0ca1cd2cec58053d5ad2,completed,417,5004000,checkpoints/segment_20261210T081556_iter_000417/checkpoint_000417

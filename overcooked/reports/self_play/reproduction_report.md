@@ -50,7 +50,7 @@ Prior artifact audits recorded that five final archives were checked for CRC, fi
 
 Use every original seed (0,1,2) at 5.004M, including Counter Circuit seed 2. No selective replacement, budget extension or tuning. Evaluate using the same partner conditions, episode protocol and player orders as PPO-BC, with the planned 100-episode evaluation and independent HProxy. Report each seed and mean/SE; compare self-play competence and cross-partner coordination separately. An exploratory sensitivity analysis on competent Counter Circuit seeds may be presented separately, with explicit selection rule and limitations, not replacing the primary result.
 
-Optional supplementary experiment (not yet run): Counter Circuit seed 3, fresh training, unchanged 417 iterations, same settings and evaluation protocol. Keep every result regardless of outcome; report seed 3 separately and the all-four-seed summary as exploratory. Main comparison remains the original three seeds. A single extra seed cannot establish failure frequency. No change to PPO-BC or Fireboy & Watergirl.
+Supplementary experiment (completed; see results below): Counter Circuit seed 3, fresh training, unchanged 417 iterations, same settings and evaluation protocol. Keep every result regardless of outcome; report seed 3 separately and the all-four-seed summary as exploratory. Main comparison remains the original three seeds. A single extra seed cannot establish failure frequency. No change to PPO-BC or Fireboy & Watergirl.
 
 ## Layout reports
 
@@ -64,4 +64,8 @@ Earlier experimental profiles and reports are historical evidence, not interchan
 
 ## Historical evidence and supplementary notebook
 
-Earlier reports are retained in [the previous report revision](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/793b9903020a812db640d9ef36af40002b2702b2/overcooked/reports/self_play/reproduction_report.md) and [historical profile report](paper_faithful_report.md); do not interpret their pending statuses as current. [Counter Circuit seed 3 notebook](../../notebooks/self_play/rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) prepared, not yet verified by GPU training. Main results remain seeds 0–2.
+Earlier reports are retained in [the previous report revision](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/793b9903020a812db640d9ef36af40002b2702b2/overcooked/reports/self_play/reproduction_report.md) and [historical profile report](paper_faithful_report.md); do not interpret their pending statuses as current. [Counter Circuit seed 3 notebook](../../notebooks/self_play/rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) executed to completion; see supplementary results below. Main results remain seeds 0–2.
+
+## Supplementary experiment completed — 2026-12-10
+
+Counter Circuit seed 3 completed an additional 5,004,000 environment steps using identical actual trainer settings. Final sparse reward 161.6; five-game diagnostic 156; exploratory all-four training mean 119.50 ± 79.69 sample SD (SE 39.84). Primary experiment remains 15 runs and 75.06M steps; including the separate supplement, 16 runs and 80.064M steps. Earlier 'not yet run' status is superseded by this result. Seed 2 retained; no claim of formal evaluation or replacement. [Supplementary evidence](../../results/self_play/rllib_reference/supplementary/counter_circuit_seed_3/README.md). Final evaluation treatment can be confirmed with the advisor; until then preserve the locked primary dataset.
