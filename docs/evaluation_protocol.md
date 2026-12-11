@@ -78,3 +78,6 @@ The 2019 upstream TRAIN/TEST files were verified against all ten provisional see
 
 ### Self-play formal entry point
 The pinned `overcooked/notebooks/evaluation/formal_evaluation_selfplay.ipynb` clones the committed checkpoint exports and selected HProxy artifacts directly. No Kaggle input is required. It verifies the 15 primary runs and excludes supplementary Counter Circuit seed 3. Scoped formal approval is generated only after preflight; the global PPO-BC gate is unchanged. Original archive byte equivalence is documented by the checkpoint export manifest, and runtime restore remains to be verified.
+
+### Supplementary Counter Circuit seed 3
+Run `overcooked/notebooks/evaluation/supplementary_counter_circuit_seed_3.ipynb` for the independent 5.004M-step seed 3 only. The runner uses the same 100 rollouts per pairing, 400-step horizon, evaluation seeds, pinned runtime and exact selected HProxy as the primary cohort. All three pairings yield 300 supplementary episodes. The scoped configuration does not change the primary seed list [0,1,2] or the global formal gate. Report results separately; within-seed episode SD/SE is not across-training-seed uncertainty. Any four-seed sensitivity analysis must retain seed 2 and be explicitly labelled supplementary.
