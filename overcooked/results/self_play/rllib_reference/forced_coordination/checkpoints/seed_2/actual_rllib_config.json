@@ -1,0 +1,40 @@
+{
+  "lr": 0.000277,
+  "lr_schedule": null,
+  "kl_coeff": 0.31,
+  "gamma": 0.972,
+  "lambda": 0.6,
+  "clip_param": 0.258,
+  "grad_clip": 0.295,
+  "vf_loss_coeff": 0.016,
+  "train_batch_size": 12000,
+  "sgd_minibatch_size": 2000,
+  "num_sgd_iter": 8,
+  "num_workers": 2,
+  "framework": "tf",
+  "entropy_coeff_schedule": [
+    [
+      0,
+      0.2
+    ],
+    [
+      300000,
+      0.1
+    ]
+  ],
+  "model_params": {
+    "use_lstm": false,
+    "NUM_HIDDEN_LAYERS": 3,
+    "SIZE_HIDDEN_LAYERS": 64,
+    "NUM_FILTERS": 25,
+    "NUM_CONV_LAYERS": 3,
+    "CELL_SIZE": 256,
+    "D2RL": false
+  },
+  "policy_ids": [
+    "ppo"
+  ],
+  "shaping_horizon": 4000000,
+  "team_shaping": false,
+  "bc_partner_enabled": false
+}
