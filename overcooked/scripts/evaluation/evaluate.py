@@ -131,7 +131,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path("overcooked/evaluation/configs/evaluation_config.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("overcooked/configs/evaluation/evaluation_config.yaml"))
     parser.add_argument("--method", choices=("ppo_self_play", "ppo_bc", "bc_baseline"), required=True)
     parser.add_argument("--checkpoint", type=Path,
                         help="Path to checkpoint_XXXXXX, not the run directory.")

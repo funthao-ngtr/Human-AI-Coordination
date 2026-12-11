@@ -119,7 +119,7 @@ def aggregate(cfg, rows, root):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--config", type=Path, default=Path("overcooked/evaluation/configs/evaluation_config.yaml"))
+    p.add_argument("--config", type=Path, default=Path("overcooked/configs/evaluation/evaluation_config.yaml"))
     p.add_argument("--training-root", type=Path, required=True)
     p.add_argument("--repo-root", type=Path)
     p.add_argument("--output-root", type=Path, required=True)

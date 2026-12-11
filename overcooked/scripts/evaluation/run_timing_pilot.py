@@ -57,7 +57,7 @@ def main():
         out=root/name;out.mkdir()
         ep,err,summ=[out/f for f in ("episodes.csv","errors.csv","summary.csv")]
         script=scripts/("ppo_bc_eval_restore.py" if ringjob else "evaluate.py")
-        cfg=scripts.parent/"configs/evaluation_config.yaml"
+        cfg=scripts.parents[1]/"configs/evaluation/evaluation_config.yaml"
         cmd=[sys.executable,script,"--config",cfg,"--repo-root",patched if ringjob else a.upstream,"--method",method,"--partner",partner,"--player-order",order,"--layout",layout,"--mode","pilot","--episodes","10","--output",ep,"--error-output",err,"--summary-output",summ]
         if partner=="hproxy":cmd+=["--hproxy-model",a.human_root/layout/"human_proxy"]
         if method=="bc_baseline":cmd+=["--bc-model",a.human_root/layout/"bc_train"]

@@ -2,7 +2,7 @@
 
 ## Evaluation Overcooked — 11/12/2026
 
-Smoke test PASS 7/7 điều kiện, 21/21 episodes, không có lỗi rollout. PPO-SP/BC trên Asymmetric Advantages, PPO-BC trên Coordination Ring seed 0; không so sánh giữa layout. Xem [evaluation](../overcooked/evaluation/README.md). Timing pilot, Human Data Audit, chọn HProxy, rollout verification và đủ PPO-BC checkpoint chưa hoàn thành; formal gate vẫn khóa.
+Smoke test PASS 7/7 điều kiện, 21/21 episodes, không có lỗi rollout. PPO-SP/BC trên Asymmetric Advantages, PPO-BC trên Coordination Ring seed 0; không so sánh giữa layout. Xem [evaluation](evaluation_protocol.md). Timing pilot, Human Data Audit, chọn HProxy, rollout verification và đủ PPO-BC checkpoint chưa hoàn thành; formal gate vẫn khóa.
 
 
 ## Trạng thái hiện hành — 10/12/2026

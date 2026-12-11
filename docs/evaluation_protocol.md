@@ -53,7 +53,7 @@ Use Python 3.10 / TensorFlow 2.12 / Ray 2.2 validated environment and trusted ch
 
 Example (replace paths and seed/layout with verified values):
 ```sh
-python overcooked/evaluation/scripts/evaluate.py --repo-root /kaggle/working/overcooked_ai --method ppo_self_play --partner ppo --layout asymmetric_advantages --training-seed 0 --checkpoint /path/to/checkpoint_000417 --mode smoke --episodes 3 --output /kaggle/working/evaluation_smoke_test.csv --error-output /kaggle/working/evaluation_smoke_errors.csv --summary-output /kaggle/working/evaluation_smoke_summary.csv
+python overcooked/scripts/evaluation/evaluate.py --repo-root /kaggle/working/overcooked_ai --method ppo_self_play --partner ppo --layout asymmetric_advantages --training-seed 0 --checkpoint /path/to/checkpoint_000417 --mode smoke --episodes 3 --output /kaggle/working/evaluation_smoke_test.csv --error-output /kaggle/working/evaluation_smoke_errors.csv --summary-output /kaggle/working/evaluation_smoke_summary.csv
 ```
 For HProxy pass --partner hproxy --hproxy-model /path/to/held_out_model --player-order ppo_first or partner_first. Do not use historical 2M/paper_faithful checkpoints for this cohort. The 5M smoke notebook accepts the original archives or extracted run trees.
 
@@ -63,4 +63,11 @@ BC baseline command: use --method bc_baseline --partner hproxy --bc-model /path/
 1.1 planned matrix defined, physical artifact inventory pending.
 1.2 proposed settings recorded, timing pilot and formal approval pending.
 1.3 metric definitions and per-cell computation implemented; across-seed aggregation requires complete cells.
-1.4 Smoke PASS on all seven conditions: SP/BC on Asymmetric Advantages seed 0 and PPO-BC on Coordination Ring seed 0. See results/evaluation_smoke_20261211/summary.csv. PPO-BC isolated adapter remains scoped to Ring seed 0. Preserve historical overcooked/evaluation/results/legacy/evaluation_smoke_test.csv unchanged and do not call it current evidence. Current smoke CSV must be produced by the actual evaluator.
+1.4 Smoke PASS on all seven conditions: SP/BC on Asymmetric Advantages seed 0 and PPO-BC on Coordination Ring seed 0. See [smoke evidence](../overcooked/results/evaluation/evaluation_smoke_20261211/summary.csv). PPO-BC isolated adapter remains scoped to Ring seed 0. Preserve historical overcooked/results/evaluation/legacy/evaluation_smoke_test.csv unchanged and do not call it current evidence. Current smoke CSV must be produced by the actual evaluator.
+
+## 6. Repository locations
+
+- [Evaluation config](../overcooked/configs/evaluation/evaluation_config.yaml)
+- [Evaluation notebooks](../overcooked/notebooks/evaluation/)
+- [Evaluation scripts](../overcooked/scripts/evaluation/)
+- [Evaluation results](../overcooked/results/evaluation/)
