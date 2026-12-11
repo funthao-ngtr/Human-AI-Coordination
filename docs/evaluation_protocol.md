@@ -81,3 +81,6 @@ The pinned `overcooked/notebooks/evaluation/formal_evaluation_selfplay.ipynb` cl
 
 ### Supplementary Counter Circuit seed 3
 Run `overcooked/notebooks/evaluation/supplementary_counter_circuit_seed_3.ipynb` for the independent 5.004M-step seed 3 only. The runner uses the same 100 rollouts per pairing, 400-step horizon, evaluation seeds, pinned runtime and exact selected HProxy as the primary cohort. All three pairings yield 300 supplementary episodes. The scoped configuration does not change the primary seed list [0,1,2] or the global formal gate. Report results separately; within-seed episode SD/SE is not across-training-seed uncertainty. Any four-seed sensitivity analysis must retain seed 2 and be explicitly labelled supplementary.
+
+### Primary Self-play result (2026-12-11)
+Completed 45/45 formal cells (4500/4500 valid episodes). See [formal Self-play evidence](../overcooked/results/evaluation/formal_selfplay_20261211/README.md). All 15 primary exports and five selected HProxy models passed runtime verification. The primary seed list is unchanged. PPO-BC and BC baseline remain pending; global formal approval is not changed.
