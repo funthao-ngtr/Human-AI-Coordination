@@ -4,3 +4,5 @@
 
 
 [formal_selfplay/](formal_selfplay/): primary formal PPO Self-play PASS, 45/45 cells and 4500/4500 episodes. Episode reward projection, per-seed and across-seed tables, and provenance. Supplementary seed 3, PPO-BC and BC baseline are separate.
+
+[supplementary_counter_circuit_seed_3/](supplementary_counter_circuit_seed_3/): notebook-reported PASS for 300 episodes; independent supplementary ZIP audit pending. Four-seed sensitivity analysis is separate from primary results.

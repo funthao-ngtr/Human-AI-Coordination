@@ -1,0 +1,18 @@
+{
+  "status": "RUNNER_REPORTED_PASS",
+  "independent_episode_verification": "pending_source_zip",
+  "scope": "supplementary_counter_circuit_seed_3",
+  "include_in_primary": false,
+  "reported_cells": 3,
+  "reported_episodes": 300,
+  "runner_exit": 0,
+  "notebook_error_outputs": 0,
+  "source_notebook": "supplementary-counter-circuit-seed-3.ipynb",
+  "source_notebook_sha256": "c58a9b9d6c1350ea6297d6f02671d194c224269097885040e0d75b4e5f87b667",
+  "source_archive_expected": "supplementary_counter_circuit_seed_3_1797006778808490491.zip",
+  "evaluation_commit": "982d21375d26700879a2bc0c694e727d2ca6a061",
+  "primary_evaluation_commit": "f407761a2471c1ad78f85f34a30e3374266e90fd",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "selected_hproxy_seed": 5,
+  "reported_wall_seconds": 424.1641243169999
+}

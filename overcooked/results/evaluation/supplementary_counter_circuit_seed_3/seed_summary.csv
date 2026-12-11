@@ -1,0 +1,4 @@
+layout,training_seed,partner,player_order,reported_status,n_episodes,mean_sparse_reward,wall_seconds
+counter_circuit_o_1order,3,ppo,symmetric,PASS,100,158.0,155.560845002
+counter_circuit_o_1order,3,hproxy,ppo_first,PASS,100,22.4,131.04672289799998
+counter_circuit_o_1order,3,hproxy,partner_first,PASS,100,16.8,137.5565564169999
