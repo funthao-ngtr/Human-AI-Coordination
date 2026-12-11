@@ -106,7 +106,7 @@ def verify_models(project,upstream,cfg,out):
         diagnostics=[]
         # Separate diagnostic seeds, no reward-based rejection or reselection.
         for i in range(3):
-            seed=20261290+i;seed_everything(seed)
+            seed=20270000+i;seed_everything(seed)
             result=ae.evaluate_agent_pair(pair,1,400,info=False);r=float(result["ep_returns"][0]);length=int(result["ep_lengths"][0])
             inf=first_episode_info(result);soups=count_soup_deliveries(inf,"soup_delivery")
             assert length==400 and math.isfinite(r) and soups is not None and r==float(inf["ep_sparse_r"])==20*soups
