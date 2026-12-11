@@ -73,7 +73,7 @@ def collect(cfg,input_root,stage,project):
 def verify_models(project,upstream,cfg,out):
     selection=read(project/"overcooked/results/evaluation/hproxy_selection/selection_manifest.json")
     manifest=read(project/"overcooked/data/human_models/sha256_manifest.json")
-    audit=rows(project/"overcooked/results/evaluation/timing_pilot_20261211/human_data_audit.csv")
+    audit=rows(project/"overcooked/results/evaluation/timing_pilot/human_data_audit.csv")
     assert selection["upstream_commit"]==cfg["environment"]["upstream_commit"]
     assert selection["episodes_per_candidate"]==100 and selection["horizon"]==400
     layouts={l for l,s in layout_seeds(cfg)}
