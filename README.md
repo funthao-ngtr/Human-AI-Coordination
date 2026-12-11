@@ -6,9 +6,9 @@
 
 - [Giai đoạn 2–6 và sản phẩm từng task](docs/project_roadmap.md)
 - [Tiến độ, giới hạn và bước tiếp theo](docs/project_status.md)
-- [Evaluation protocol](docs/evaluation_protocol.md)
+- [Overcooked evaluation — protocol, code, notebooks, results](overcooked/evaluation/README.md)
 
-Hiện tại: **Giai đoạn 3 — PPO Self-play RLlib Reference hoàn thành training 5/5 layouts, 15/15 runs và phần Self-play Task 6.** Formal evaluation chưa thực hiện; BC/HProxy và PPO-BC do bạn phụ trách, chưa nghiệm thu đối chiếu chung. Seed 3 Counter Circuit chỉ là bổ sung. Một số công việc Fireboy & Watergirl đã thực hiện trước.
+Hiện tại: **Giai đoạn 3 — PPO Self-play RLlib Reference hoàn thành training 5/5 layouts, 15/15 runs và phần Self-play Task 6.** Smoke evaluation đã PASS 7/7 điều kiện (21/21 episodes); timing pilot, final HProxy selection, Human Data Audit và toàn bộ PPO-BC checkpoints vẫn pending. Formal evaluation chưa thực hiện. Seed 3 Counter Circuit chỉ là bổ sung. Một số công việc Fireboy & Watergirl đã thực hiện trước.
 
 ## Cấu trúc
 

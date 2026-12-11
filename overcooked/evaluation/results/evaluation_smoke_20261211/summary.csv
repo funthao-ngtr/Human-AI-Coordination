@@ -1,0 +1,8 @@
+pair,layout,status,valid_episodes,failed_episodes,mean_sparse_reward,sd_sparse_reward,wall_seconds
+sp_sp,asymmetric_advantages,PASS,3,0,440.0,0.0,18.952
+sp_hproxy,asymmetric_advantages,PASS,3,0,40.0,69.2820323027551,17.413
+hproxy_sp,asymmetric_advantages,PASS,3,0,66.66666666666667,11.547005383792515,16.728
+bc_hproxy,asymmetric_advantages,PASS,3,0,66.66666666666667,30.550504633038933,7.097
+hproxy_bc,asymmetric_advantages,PASS,3,0,106.66666666666667,23.09401076758503,6.643
+ppo_bc_hproxy,coordination_ring,PASS,3,0,106.66666666666667,11.547005383792515,21.686
+hproxy_ppo_bc,coordination_ring,PASS,3,0,93.33333333333333,23.09401076758503,18.655
