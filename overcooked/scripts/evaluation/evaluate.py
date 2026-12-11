@@ -26,7 +26,7 @@ from typing import Any
 
 import numpy as np
 import yaml
-from evaluation_inventory import validate_run
+from evaluation_inventory import validate_run, validate_export
 from evaluation_human_models import model_hash, load_human_policy, verify_featurizer
 
 
@@ -194,8 +194,9 @@ def main() -> int:
     if args.method == "ppo_self_play":
         run = next((p for p in checkpoint.parents if (p/"session_state.json").is_file()), None)
         if run is None:
-            raise ValueError("Use the original rllib_reference 5M run tree, not an isolated checkpoint export")
-        validate_run(run, cfg, args.layout, args.training_seed, checkpoint)
+            validate_export(Path(__file__).resolve().parents[3], cfg, args.layout, args.training_seed, checkpoint)
+        else:
+            validate_run(run, cfg, args.layout, args.training_seed, checkpoint)
     if args.mode == "formal" and args.method == "ppo_bc":
         raise ValueError("PPO-BC formal provenance gate pending teammate's checkpoint schema")
     repo_root = args.repo_root.resolve()

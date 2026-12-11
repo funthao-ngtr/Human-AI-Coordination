@@ -1,4 +1,5 @@
 """Read the original RLlib Reference 5M run tree; no model deserialization here."""
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -13,10 +14,10 @@ def sha256_file(path):
 def canonical_layout(layout):
     return {"random0": "forced_coordination", "random3": "counter_circuit_o_1order"}.get(layout, layout)
 
-def validate_run(run, cfg, layout, seed, checkpoint=None):
+def validate_run(run, cfg, layout, seed, checkpoint=None, *, _manifest_state=None):
     run = Path(run).resolve()
     policy = cfg["checkpoint_inventory"]["self_play"]
-    state = json.loads((run/"session_state.json").read_text())
+    state = json.loads((run/"session_state.json").read_text()) if _manifest_state is None else _manifest_state
     resolved = json.loads((run/"resolved_config.json").read_text())
     actual = json.loads((run/"actual_rllib_config.json").read_text())
     expected = dict(profile=policy["profile"], method="self_play", layout=layout, seed=seed,
@@ -62,3 +63,62 @@ def discover_run(root, cfg, layout, seed):
     if len(paths) != 1:
         raise ValueError(f"Expected exactly one original run for {layout} seed {seed}; found {len(paths)}")
     return validate_run(paths[0], cfg, layout, seed)
+
+
+def validate_export(project, cfg, layout, seed, checkpoint=None):
+    """Validate the committed final-checkpoint export, without inventing session_state.json.
+
+    The archived experiment manifest preserves the original completion record;
+    the export manifest binds it to the relocated final checkpoint and original
+    archive digest. Every exported file must match the committed SHA-256 table.
+    """
+    project = Path(project).resolve()
+    base = project / "overcooked/results/self_play/rllib_reference"
+    def read_rows(p):
+        with p.open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    if seed not in cfg["evaluation"]["training_seeds"] or layout not in {x["id"] for x in cfg["environment"]["layouts"]}:
+        raise ValueError("Not a primary formal training seed/layout")
+    matches = [r for r in read_rows(base/"checkpoint_manifest.csv")
+               if r["layout"] == layout and int(r["seed"]) == seed and r["scope"] == "primary"]
+    if len(matches) != 1:
+        raise ValueError("Missing or duplicate primary checkpoint export")
+    rec = matches[0]
+    cp = (project/rec["checkpoint_path"]).resolve()
+    expected = base/layout/"checkpoints"/f"seed_{seed}"/"checkpoint_000417"
+    if cp != expected or (checkpoint is not None and Path(checkpoint).resolve() != cp):
+        raise ValueError("Export checkpoint path mismatch")
+    run = cp.parent
+    source = [r for r in read_rows(base/"summary/source_archives.csv") if r["layout"] == layout]
+    if len(source) != 1 or source[0]["sha256"] != rec["archive_sha256"]:
+        raise ValueError("Export source archive digest mismatch")
+    originals = [r for r in read_rows(base/layout/"experiment_manifest.csv")
+                 if r["layout"] == layout and int(r["seed"]) == seed and r["method"] == "self_play"]
+    if len(originals) != 1:
+        raise ValueError("Missing or duplicate original completion record")
+    original = originals[0]
+    if original["status"] != "completed" or original["fingerprint"] != rec["fingerprint"] or int(original["iteration"]) != int(rec["iteration"]) or int(original["timesteps"]) != int(rec["environment_steps"]):
+        raise ValueError("Export and original completion record mismatch")
+    if Path(original["checkpoint"]).name != cp.name or (run/"latest_checkpoint.txt").read_text().strip() != cp.name:
+        raise ValueError("Final checkpoint name mismatch")
+    # All files in this export, including the two config JSONs and RLlib metadata.
+    prefix = run.relative_to(project).as_posix()+"/"
+    checks = [r for r in read_rows(base/"checkpoint_sha256.csv") if r["path"].startswith(prefix)]
+    actual = {p.relative_to(project).as_posix() for p in run.rglob("*") if p.is_file()}
+    expected_files = {r["path"] for r in checks}
+    if len(checks) != len(expected_files) or not checks or actual != expected_files:
+        raise ValueError("Checkpoint export file inventory mismatch")
+    for r in checks:
+        p = (project/r["path"]).resolve()
+        if not p.is_relative_to(run) or p.stat().st_size != int(r["size_bytes"]) or sha256_file(p) != r["sha256"]:
+            raise ValueError("Export file digest/size mismatch: "+r["path"])
+    # In-memory translation of the archived completion row to the relocated path;
+    # no synthetic training state is written to disk.
+    state = {"status": original["status"], "fingerprint": original["fingerprint"],
+             "iteration": int(original["iteration"]), "timesteps": int(original["timesteps"]),
+             "checkpoint": cp.name}
+    selected, _, resolved = validate_run(run, cfg, layout, seed, cp, _manifest_state=state)
+    evidence = {"source": "committed_checkpoint_export", "source_archive_sha256": rec["archive_sha256"],
+                "original_completion": original, "export_manifest_record": rec,
+                "verified_files": len(checks), "policy_sha256": sha256_file(cp/"policies/ppo/policy_state.pkl")}
+    return selected, evidence, resolved

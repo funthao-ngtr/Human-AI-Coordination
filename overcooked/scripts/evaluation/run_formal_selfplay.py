@@ -2,7 +2,7 @@
 import argparse, csv, hashlib, json, math, os, shutil, stat, subprocess, sys, time, traceback, zipfile
 from pathlib import Path, PurePosixPath
 import yaml
-from evaluation_inventory import validate_run, sha256_file
+from evaluation_inventory import validate_run, validate_export, sha256_file
 from evaluation_human_models import load_frozen, model_hash, FROZEN_FILES
 from evaluate_batch import aggregate, cell_dir, write_csv
 
@@ -127,9 +127,23 @@ def main():
         verify_models(project,upstream,cfg,root/"selected_hproxy_verification.json");return
     root.mkdir(parents=True,exist_ok=False)
     stage=root.parent/(root.name+"_stage");stage.mkdir()
-    checkpoints,inventory,issues=collect(cfg,a.input_root,stage,project)
+    if (project/"overcooked/results/self_play/rllib_reference/checkpoint_manifest.csv").is_file():
+        checkpoints={};inventory=[];issues=[]
+        for l,s in layout_seeds(cfg):
+            try:
+                cp,evidence,_=validate_export(project,cfg,l,s)
+                checkpoints[l,s]=str(cp)
+                inventory.append(dict(layout=l,seed=s,status="PASS",checkpoint=str(cp),**evidence))
+                print(l,s,"PASS: GitHub export",flush=True)
+            except (ValueError,OSError,KeyError,TypeError) as e:
+                inventory.append(dict(layout=l,seed=s,status="FAIL",reason=str(e)))
+                print(l,s,"FAIL:",e,flush=True)
+        if len({x["policy_sha256"] for x in inventory if x["status"]=="PASS"}) != len(checkpoints):
+            raise ValueError("Duplicate policy files in primary checkpoint cohort")
+    else:
+        checkpoints,inventory,issues=collect(cfg,a.input_root,stage,project)
     save(root/"checkpoint_inventory.json",{"runs":inventory,"issues":issues})
-    if len(checkpoints)!=15: raise RuntimeError("Incomplete checkpoint inventory. Inspect checkpoint_inventory.json. Add original Kaggle notebook outputs; no legacy checkpoints.")
+    if len(checkpoints)!=15: raise RuntimeError("Incomplete checkpoint inventory. Inspect checkpoint_inventory.json; never use legacy checkpoints.")
     subprocess.run([sys.executable,__file__,"--models-only","--project",str(project),"--upstream",str(upstream),"--input-root",str(a.input_root),"--output",str(root)],check=True)
     h=read(root/"selected_hproxy_verification.json")
     assert h["status"]=="PASS"
