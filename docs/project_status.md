@@ -1,5 +1,15 @@
 # Tiến độ project — cập nhật 11/12/2026
 
+## Fireboy & Watergirl — chuyển giao phương pháp (11/12/2026)
+
+Theo breakdown Task 5.1–5.3 hiện hành của người thực hiện (không ghi đè cách đánh số lịch sử bên dưới):
+
+- **5.1 Partial:** [bảng chuyển giao và reuse matrix](../fireboy_watergirl/docs/method_transfer/overcooked_to_fwg_comparison.md). PyTorch pilot giữ nguyên lý PPO Self-play, chưa chứng minh parity với RLlib Reference. Actual PPO-BC audit hoãn đến khi bạn phụ trách train xong.
+- **5.2 Partial:** [environment interface và consistency gate](../fireboy_watergirl/docs/environment_integration/environment_interface.md). Native verification đã có trong repo, Self-play smoke đã được báo cáo; BC/HProxy runtime và human-data/GUI parity chưa xác minh.
+- **5.3 In progress:** smoke A–E được báo cáo ở 10,240 environment steps/run; pilot 500k, skill shaping, decay, reward selection và official freeze chưa nghiệm thu. Không coi kết quả smoke là official training. Chưa archive artifact pilot trong lần cập nhật tài liệu này.
+
+Không thay đổi code training, reward, data, checkpoint hay trạng thái nghiệm thu Overcooked.
+
 ## Evaluation Overcooked — 11/12/2026
 
 Smoke test PASS 7/7 điều kiện, 21/21 episodes, không có lỗi rollout. PPO-SP/BC trên Asymmetric Advantages, PPO-BC trên Coordination Ring seed 0; không so sánh giữa layout. Xem [evaluation](evaluation_protocol.md). Timing pilot, Human Data Audit, chọn HProxy, rollout verification và đủ PPO-BC checkpoint chưa hoàn thành; formal gate vẫn khóa.
