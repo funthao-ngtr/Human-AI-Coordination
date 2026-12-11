@@ -1,4 +1,4 @@
-# Shared evaluation protocol v4. Formal evaluation remains gated pending timing/provenance.
+# Shared evaluation protocol v4. Timing pilot passed; formal evaluation remains gated pending final model and checkpoint provenance.
 protocol_version: "4.0"
 environment:
   upstream_commit: 739950a079cdaed5a44fcc662efc40244c205d06
@@ -50,7 +50,7 @@ checkpoint_inventory:
 resource_policy:
   timing_pilot_required: true
   formal_batch_approved: false
-  rationale: "Three completed RLlib Reference 5M seeds per layout. Retain 100 evaluation rollouts pending measured runtime."
+  rationale: "Three completed RLlib Reference 5M seeds per layout. Timing pilot 70/70 PASS; projected serial runtime 2.669789 hours for 8500 episodes excluding setup/retries. Retain 100 rollouts per cell. Final artifact/provenance gate remains closed."
 outputs:
   episode_csv: evaluation_results.csv
   error_csv: evaluation_errors.csv

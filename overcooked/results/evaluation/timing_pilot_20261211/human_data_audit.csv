@@ -1,0 +1,7 @@
+layout,train_trials,test_trials,shared_trial_ids,shared_trajectory_digests,shared_human_players,train_human_samples,test_human_samples
+asymmetric_advantages,14,5,0,0,0,33702,11884
+coordination_ring,13,5,0,0,0,31278,11900
+counter_circuit_o_1order,13,5,0,0,0,31270,11896
+cramped_room,14,5,0,0,0,33576,12026
+forced_coordination,9,3,0,0,0,21662,7088
+overall,63,23,0,0,22,151488,54794

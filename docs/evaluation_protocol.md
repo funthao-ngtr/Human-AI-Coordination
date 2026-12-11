@@ -1,5 +1,5 @@
 # Evaluation protocol — Overcooked (v4)
-Status (2026-12-11): 7/7 smoke conditions passed (21/21 episodes). Timing pilot, final human data audit/selection/rollout, and complete PPO-BC provenance remain pending. Historical smoke CSV is legacy evidence only.
+Status (2026-12-11): 7/7 smoke conditions passed (21/21 episodes). Timing pilot PASS (70/70 episodes), provisional human data audit PASS_TRIAL_SPLIT. Frozen selection manifest exists; final selected model verification and complete PPO-BC provenance remain pending. Historical smoke CSV is legacy evidence only.
 
 ## 1. Scope
 Reference: Carroll et al. (2019), Section 5 and Figure 4, https://arxiv.org/abs/1910.05789.
@@ -32,14 +32,14 @@ Self-play checkpoint resolution: under the training output root, self_play/rllib
 | Setting | Paper | Planned project |
 |---|---|---|
 | Horizon | 400 | 400 |
-| Rollouts per cell | 100 | 100 pending measured pilot |
+| Rollouts per cell | 100 | 100 retained after measured pilot |
 | Training seeds | 5 | 3: 0,1,2 |
 | Initial RNG | independent | 20261202 + episode index (0-based), shared across conditions |
 | Primary reward | team sparse | team sparse, counted once |
 | Dynamics | original | old_dynamics=True |
 | Policy action selection | original BC includes an unsticking rule; deterministic models explicitly described for planning | pinned port stochastic RlLibAgent, explicit deviation; validate or implement original behavior before exact reproduction claim |
 
-Smoke 3 episodes, timing pilot 10 episodes on a completed checkpoint for both partner types. Record seconds per rollout and restore overhead. Planned SP 45 cells, PPO-BC 30 cells, plus 10 fixed BC baseline cells, total 85 cells = 8500 episodes / 3,400,000 environment steps. Three seeds reflect training resource limit; if rollouts must be reduced, approve and document before formal batch, identically for comparable conditions. Formal gate remains false pending timing and verified inventory. Do not confuse training internal evaluation (5 games) with final evaluation.
+Smoke 3 episodes, timing pilot 10 episodes on a completed checkpoint for both partner types. Record seconds per rollout and restore overhead. Planned SP 45 cells, PPO-BC 30 cells, plus 10 fixed BC baseline cells, total 85 cells = 8500 episodes / 3,400,000 environment steps. Three seeds reflect training resource limit; if rollouts must be reduced, approve and document before formal batch, identically for comparable conditions. Timing pilot projects 2.669789 hours serial for 8500 episodes (two layouts, seed 0; setup and retries excluded). Formal gate remains false pending final selected model verification and complete checkpoint inventory. Do not confuse training internal evaluation (5 games) with final evaluation.
 
 ## 3. Metrics and aggregation
 Episode team return R_e = sum over t of sparse environment reward r_t. Validate against terminal ep_sparse_r and sum(ep_rewards). Never add duplicate per-agent team rewards or training shaping. Extract terminal info from last timestep of ep_infos[0], count soup_delivery event lists across players, report episode length and shaped reward separately. For this fixed-horizon task require 400 steps and complete metrics; exceptions, truncated episodes, mismatched returns and missing metrics are invalid, not zeros.
@@ -61,11 +61,15 @@ BC baseline command: use --method bc_baseline --partner hproxy --bc-model /path/
 
 ## 5. Acceptance
 1.1 planned matrix defined, physical artifact inventory pending.
-1.2 proposed settings recorded, timing pilot and formal approval pending.
+1.2 Timing pilot PASS 7/7, retain 100 rollouts/cell and 3 training seeds. See [pilot and audit evidence](../overcooked/results/evaluation/timing_pilot_20261211/README.md). Formal approval pending.
 1.3 metric definitions and per-cell computation implemented; across-seed aggregation requires complete cells.
 1.4 Smoke PASS on all seven conditions: SP/BC on Asymmetric Advantages seed 0 and PPO-BC on Coordination Ring seed 0. See [smoke evidence](../overcooked/results/evaluation/evaluation_smoke_20261211/summary.csv). PPO-BC isolated adapter remains scoped to Ring seed 0. Preserve historical overcooked/results/evaluation/legacy/evaluation_smoke_test.csv unchanged and do not call it current evidence. Current smoke CSV must be produced by the actual evaluator.
 
-## 6. Repository locations
+## 6. Human data audit and selection
+
+The 2019 upstream TRAIN/TEST files were verified against all ten provisional seed-0 models. 63/23 trials, 151488/54794 human action samples; zero shared trial IDs or exact whole-trajectory digests, zero participant overlap within any layout, 22 shared participants globally across layouts. PASS_TRIAL_SPLIT is not a participant-disjoint or universal leakage guarantee. Final selected models must be audited again. The [selection manifest](../overcooked/results/evaluation/hproxy_selection/selection_manifest.json) records fallback selections; no candidate exceeded the corresponding BC on selection rollouts. Record this paper deviation, verify selected artifacts, and do not use PPO evaluation scores for selection.
+
+## 7. Repository locations
 
 - [Evaluation config](../overcooked/configs/evaluation/evaluation_config.yaml)
 - [Evaluation notebooks](../overcooked/notebooks/evaluation/)
