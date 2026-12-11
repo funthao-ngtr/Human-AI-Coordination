@@ -77,22 +77,38 @@ def validate_export(project, cfg, layout, seed, checkpoint=None):
     def read_rows(p):
         with p.open(newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
-    if seed not in cfg["evaluation"]["training_seeds"] or layout not in {x["id"] for x in cfg["environment"]["layouts"]}:
-        raise ValueError("Not a primary formal training seed/layout")
+    scope = cfg["evaluation"].get("cohort", "primary")
+    if scope == "supplementary_counter_circuit_seed_3":
+        if (layout, seed) != ("counter_circuit_o_1order", 3) or cfg["evaluation"]["training_seeds"] != [3]:
+            raise ValueError("Supplementary scope is restricted to Counter Circuit seed 3")
+        export_scope = "supplementary"
+        archive_dir = base/"supplementary/counter_circuit_seed_3"
+    elif scope == "primary":
+        if seed not in (0, 1, 2) or seed not in cfg["evaluation"]["training_seeds"] or layout not in {x["id"] for x in cfg["environment"]["layouts"]}:
+            raise ValueError("Not a primary formal training seed/layout")
+        export_scope = "primary"
+        archive_dir = base/layout
+    else:
+        raise ValueError("Unknown checkpoint cohort")
     matches = [r for r in read_rows(base/"checkpoint_manifest.csv")
-               if r["layout"] == layout and int(r["seed"]) == seed and r["scope"] == "primary"]
+               if r["layout"] == layout and int(r["seed"]) == seed and r["scope"] == export_scope]
     if len(matches) != 1:
         raise ValueError("Missing or duplicate primary checkpoint export")
     rec = matches[0]
     cp = (project/rec["checkpoint_path"]).resolve()
-    expected = base/layout/"checkpoints"/f"seed_{seed}"/"checkpoint_000417"
+    expected = archive_dir/"checkpoints"/f"seed_{seed}"/"checkpoint_000417"
     if cp != expected or (checkpoint is not None and Path(checkpoint).resolve() != cp):
         raise ValueError("Export checkpoint path mismatch")
     run = cp.parent
-    source = [r for r in read_rows(base/"summary/source_archives.csv") if r["layout"] == layout]
-    if len(source) != 1 or source[0]["sha256"] != rec["archive_sha256"]:
-        raise ValueError("Export source archive digest mismatch")
-    originals = [r for r in read_rows(base/layout/"experiment_manifest.csv")
+    if export_scope == "supplementary":
+        source = json.loads((archive_dir/"source_archive.json").read_text())
+        if source["sha256"] != rec["archive_sha256"] or source["fingerprint"] != rec["fingerprint"] or source["upstream_commit"] != cfg["environment"]["upstream_commit"] or source["project_commit"] != cfg["checkpoint_inventory"]["self_play"]["project_commit"] or source["metrics_rows"] != 417:
+            raise ValueError("Supplementary source archive provenance mismatch")
+    else:
+        source = [r for r in read_rows(base/"summary/source_archives.csv") if r["layout"] == layout]
+        if len(source) != 1 or source[0]["sha256"] != rec["archive_sha256"]:
+            raise ValueError("Export source archive digest mismatch")
+    originals = [r for r in read_rows(archive_dir/"experiment_manifest.csv")
                  if r["layout"] == layout and int(r["seed"]) == seed and r["method"] == "self_play"]
     if len(originals) != 1:
         raise ValueError("Missing or duplicate original completion record")
