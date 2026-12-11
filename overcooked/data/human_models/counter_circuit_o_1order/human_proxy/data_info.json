@@ -1,0 +1,17 @@
+{
+  "role": "TEST",
+  "layout": "counter_circuit_o_1order",
+  "source_file": "/kaggle/working/hproxy_upstream/src/human_aware_rl/static/human_data/cleaned/2019_hh_trials_test.pickle",
+  "dataset_sha256": "4ec605a7560bfeb7f59be2d9e34fbd6b4ecb1419a22de1971082018c1239d42b",
+  "samples": 11896,
+  "requested_epochs": 110,
+  "actual_epochs": 110,
+  "seed": 5,
+  "old_dynamics": true,
+  "observation_shape": [
+    96
+  ],
+  "val_accuracy": 0.4599439799785614,
+  "max_abs_logit_error": 3.814697265625e-06,
+  "weights_sha256": "d580068d1cb6d0bdfe9dc6625d15762d1d624b49e46fbdfe993b9d33e2d992db"
+}

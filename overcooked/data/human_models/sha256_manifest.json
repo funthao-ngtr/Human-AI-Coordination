@@ -1,0 +1,22 @@
+{
+  "overcooked/data/human_models/cramped_room/human_proxy/frozen_mlp.npz": "84adc6abd65a99331e95b8652e2c2fe2bfe1deefa58e602854ee61c5ddc22d11",
+  "overcooked/data/human_models/cramped_room/human_proxy/metadata.pickle": "019923593ea3a62377a3c38a81bb8c63131f0f2bd31ffdbdc1101318af248a36",
+  "overcooked/data/human_models/cramped_room/human_proxy/inference_reference.npz": "f05320a7644d829311b78541477cfe490651d11233348afcacac3bf1b839b22f",
+  "overcooked/data/human_models/cramped_room/human_proxy/data_info.json": "416f60d960e87941a47895c085eb80e57147478f8d3f1650bb258d0995527d72",
+  "overcooked/data/human_models/asymmetric_advantages/human_proxy/frozen_mlp.npz": "b91f10fa555e827fd4c21481e4f1ff072a728987035342b3ecbe3a98b94a0292",
+  "overcooked/data/human_models/asymmetric_advantages/human_proxy/metadata.pickle": "6694bec67763c17bb09c3fcb62fbc362d56b633ff6901ac4ad6fde03bdf615e2",
+  "overcooked/data/human_models/asymmetric_advantages/human_proxy/inference_reference.npz": "e68b55f865454eb9abe937b78b9d77104bf94086b174951238dc46480c235839",
+  "overcooked/data/human_models/asymmetric_advantages/human_proxy/data_info.json": "354e3b605db714adbddad5e3b8620b5fa4a8bac24bc5ce0bf3182513849ee873",
+  "overcooked/data/human_models/coordination_ring/human_proxy/frozen_mlp.npz": "fb3ae85e4ef029ad90c62c244d6d39942cfe5a589b5ede50956e85feaeae5e26",
+  "overcooked/data/human_models/coordination_ring/human_proxy/metadata.pickle": "c6fc5a7c8355025caea3853a3c6a8c96777337b61d8721cd09c5ec663fdaf3a7",
+  "overcooked/data/human_models/coordination_ring/human_proxy/inference_reference.npz": "da3381f9f0f3a64849234521fb5fdc8826051e9d86bbebf94794643b0b34b116",
+  "overcooked/data/human_models/coordination_ring/human_proxy/data_info.json": "9cc41921e0b4c1b0a217cb6f45ac4c984cd241f1ca67d6d0b34ccf9c5724d03c",
+  "overcooked/data/human_models/forced_coordination/human_proxy/frozen_mlp.npz": "48d8c78039a28506a87c789fc3d9f75e67f5ece4b21b0e8324b56a8c91a085a2",
+  "overcooked/data/human_models/forced_coordination/human_proxy/metadata.pickle": "b38f32a72dd2683a306afc605eb794fd61c1fdea5b6438aaa6d9fe3fc00caab5",
+  "overcooked/data/human_models/forced_coordination/human_proxy/inference_reference.npz": "6c17ce8a94c6b82c4933819fe3353a236a06f1595de7e79a0df35280b986972f",
+  "overcooked/data/human_models/forced_coordination/human_proxy/data_info.json": "7bfbb03848485e6a5c594e30a328db5ebbc56447c96aeef83bd9e30dc1dc0fea",
+  "overcooked/data/human_models/counter_circuit_o_1order/human_proxy/frozen_mlp.npz": "d580068d1cb6d0bdfe9dc6625d15762d1d624b49e46fbdfe993b9d33e2d992db",
+  "overcooked/data/human_models/counter_circuit_o_1order/human_proxy/metadata.pickle": "9c8b300c54caebf51d39a92ab629a0e0e329d3eb344e7d0e23eab5bb9397fbef",
+  "overcooked/data/human_models/counter_circuit_o_1order/human_proxy/inference_reference.npz": "2899790db604e2de701c3de66d405af66485c946434df1e2ee0afae86a7a1824",
+  "overcooked/data/human_models/counter_circuit_o_1order/human_proxy/data_info.json": "83dacb44f172b626b9fc42016efea917066f7f7ff572cdda546c4047c02546a4"
+}
