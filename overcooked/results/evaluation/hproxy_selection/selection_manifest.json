@@ -1,0 +1,99 @@
+{
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "selection_rule": "Maximum mean sparse self-play reward across seeds 0–7 per layout; BC seed 0 fixed. All five layouts required fallback because none exceeded BC on selection rollouts.",
+  "episodes_per_candidate": 100,
+  "horizon": 400,
+  "checkpoint": "final epoch",
+  "models": {
+    "cramped_room": {
+      "seed": 1,
+      "bc_seed": 0,
+      "weights_sha256": "84adc6abd65a99331e95b8652e2c2fe2bfe1deefa58e602854ee61c5ddc22d11",
+      "path": "overcooked/data/human_models/cramped_room/human_proxy",
+      "selection": {
+        "recommended_seed": 1,
+        "status": "FALLBACK_MAX_REWARD",
+        "details": {
+          "layout": "cramped_room",
+          "seed": 1,
+          "bc_reward": 82.4,
+          "hproxy_reward": 71.2,
+          "delta": -11.200000000000003,
+          "delta_pct": -13.592233009708739
+        }
+      }
+    },
+    "asymmetric_advantages": {
+      "seed": 4,
+      "bc_seed": 0,
+      "weights_sha256": "b91f10fa555e827fd4c21481e4f1ff072a728987035342b3ecbe3a98b94a0292",
+      "path": "overcooked/data/human_models/asymmetric_advantages/human_proxy",
+      "selection": {
+        "recommended_seed": 4,
+        "status": "FALLBACK_MAX_REWARD",
+        "details": {
+          "layout": "asymmetric_advantages",
+          "seed": 4,
+          "bc_reward": 115.4,
+          "hproxy_reward": 68.8,
+          "delta": -46.60000000000001,
+          "delta_pct": -40.38128249566725
+        }
+      }
+    },
+    "coordination_ring": {
+      "seed": 3,
+      "bc_seed": 0,
+      "weights_sha256": "fb3ae85e4ef029ad90c62c244d6d39942cfe5a589b5ede50956e85feaeae5e26",
+      "path": "overcooked/data/human_models/coordination_ring/human_proxy",
+      "selection": {
+        "recommended_seed": 3,
+        "status": "FALLBACK_MAX_REWARD",
+        "details": {
+          "layout": "coordination_ring",
+          "seed": 3,
+          "bc_reward": 60.8,
+          "hproxy_reward": 49.8,
+          "delta": -11,
+          "delta_pct": -18.092105263157897
+        }
+      }
+    },
+    "forced_coordination": {
+      "seed": 0,
+      "bc_seed": 0,
+      "weights_sha256": "48d8c78039a28506a87c789fc3d9f75e67f5ece4b21b0e8324b56a8c91a085a2",
+      "path": "overcooked/data/human_models/forced_coordination/human_proxy",
+      "selection": {
+        "recommended_seed": 0,
+        "status": "FALLBACK_MAX_REWARD",
+        "details": {
+          "layout": "forced_coordination",
+          "seed": 0,
+          "bc_reward": 21,
+          "hproxy_reward": 20.2,
+          "delta": -0.8000000000000007,
+          "delta_pct": -3.809523809523813
+        }
+      }
+    },
+    "counter_circuit_o_1order": {
+      "seed": 5,
+      "bc_seed": 0,
+      "weights_sha256": "d580068d1cb6d0bdfe9dc6625d15762d1d624b49e46fbdfe993b9d33e2d992db",
+      "path": "overcooked/data/human_models/counter_circuit_o_1order/human_proxy",
+      "selection": {
+        "recommended_seed": 5,
+        "status": "FALLBACK_MAX_REWARD",
+        "details": {
+          "layout": "counter_circuit_o_1order",
+          "seed": 5,
+          "bc_reward": 36,
+          "hproxy_reward": 22.2,
+          "delta": -13.8,
+          "delta_pct": -38.333333333333336
+        }
+      }
+    }
+  }
+}
