@@ -14,4 +14,4 @@ Coordination Ring 5M continuation is now complete, with the executed final noteb
 
 All five layouts complete. [Asymmetric Advantages](rllib_reference/asymmetric_advantages/README.md), [Counter Circuit](rllib_reference/counter_circuit_o_1order/README.md) final executed continuation notebooks added. [Consolidated report](../../reports/self_play/reproduction_report.md). Optional seed 3 is supplementary only and not trained.
 
-Supplementary [Counter Circuit seed 3](rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) is prepared, not trained. Full three-seed notebooks use shortened filenames; the two distinct 2M Ring notebooks retain their subset labels. Counter Circuit keeps its seed labels to distinguish the primary and supplementary runs.
+Supplementary [Counter Circuit seed 3](rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) completed training; the submitted executed notebook is retained. Full three-seed notebooks use shortened filenames; the two distinct 2M Ring notebooks retain their subset labels. Counter Circuit keeps its seed labels to distinguish the primary and supplementary runs.

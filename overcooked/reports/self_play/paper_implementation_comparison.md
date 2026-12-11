@@ -74,7 +74,7 @@ BC/HProxy and PPO-BC paper hyperparameters from Tables 1 and 3 are included sepa
 
 The original paper's Figure 8 reports aggregate curves, not seed-level raw traces. A comparable numerical mean alone does not prove equivalence or convergence. The author's individual seed failure rate is unknown. Retain Counter Circuit seed 2 in every primary aggregate. No exact 2019 replication or paper-wide conclusion claimed. The central human-coordination comparison requires matched formal evaluation with independent HProxy; PBT, planning and human-subject studies are not established by these runs.
 
-The optional seed 3 run is separate, not required for Task 6, not a substitute for seed 2, and not included in the primary 15-run statistics. No results claimed before training. See [reproduction report](reproduction_report.md) for results and limitations.
+The optional seed 3 run is separate, not required for Task 6, not a substitute for seed 2, and not included in the primary 15-run statistics. Completed with final sparse reward 161.6 and diagnostic 156; separate supplementary evidence is linked in the reproduction report. See [reproduction report](reproduction_report.md) for results and limitations.
 
 ## Task 6 deliverables
 
