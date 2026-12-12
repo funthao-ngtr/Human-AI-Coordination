@@ -1,5 +1,5 @@
 # Evaluation protocol — Overcooked (v4)
-Status (2026-12-11): 7/7 smoke conditions passed (21/21 episodes). Timing pilot PASS (70/70 episodes), provisional human data audit PASS_TRIAL_SPLIT. Frozen selection manifest exists; final selected model verification and complete PPO-BC provenance remain pending. Historical smoke CSV is legacy evidence only.
+Status (2026-12-12): primary formal SP 45/45 cells (4500 episodes), PPO-BC 30/30 (3000), BC reported 10/10 (1000). SP/PPO-BC raw episode audit passed; BC raw archive not independently accessible. Same selected HProxy across PPO methods. All five HProxy selections are fallback. Historical planning/gate text below describes pre-execution protocol, not current completion status. See [Task 3](../overcooked/results/task3/) and [final assessment](../overcooked/reports/task5/overcooked_replication_conclusion.md).
 
 ## 1. Scope
 Reference: Carroll et al. (2019), Section 5 and Figure 4, https://arxiv.org/abs/1910.05789.
@@ -84,3 +84,7 @@ Run `overcooked/notebooks/evaluation/supplementary_counter_circuit_seed_3.ipynb`
 
 ### Primary Self-play result (2026-12-11)
 Completed 45/45 formal cells (4500/4500 valid episodes). See [formal Self-play evidence](../overcooked/results/evaluation/formal_selfplay/README.md). All 15 primary exports and five selected HProxy models passed runtime verification. The primary seed list is unchanged. PPO-BC and BC baseline remain pending; global formal approval is not changed.
+
+### Final artifact status (12/12/2026)
+
+PPO-BC and BC baseline have subsequently completed according to committed artifacts. See [PPO-BC](../overcooked/results/evaluation/formal_ppo_bc/) and [BC](../overcooked/results/evaluation/formal_bc/). The 85-cell planned matrix is reported complete; BC raw audit and final trajectory-level verification remain limitations. This documentation update does not change any runtime gate or config.

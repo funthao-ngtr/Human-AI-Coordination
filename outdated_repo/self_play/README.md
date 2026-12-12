@@ -1,3 +1,0 @@
-# Historical Self-play archive
-
-Original baseline snapshots remain here. pre_cleanup contains the active historical notebooks, reports, scripts and results as of 8963b021b028bb3c035dcab89a30b296a98489be, copied with their original Git blob SHAs. Superseded runs (including all five 2M baseline layouts and older smoke checkpoints) are not current paper_faithful evidence. Historical files may reference original paths; inspect their original commit for reproducibility. The modern runtime and tested resolver retain legacy profiles solely for compatibility. PPO-BC and Fireboy & Watergirl are untouched.

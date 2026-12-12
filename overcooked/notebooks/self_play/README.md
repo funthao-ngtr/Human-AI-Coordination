@@ -1,6 +1,6 @@
 # Self-play notebooks — RLlib Reference 5M current
 
-**Current:** use `rllib_reference/` notebooks below, not the historical top-level `paper_faithful` notebooks. The latter pin runtime-smoke-tested revision 8963b02 and default to seed 0; their outputs are not the current 5M runs. Do not mix fingerprints. Older artifacts are in `outdated_repo`.
+**Current:** use `rllib_reference/` notebooks below, not the historical top-level `paper_faithful` notebooks. The latter pin runtime-smoke-tested revision 8963b02 and default to seed 0; their outputs are not the current 5M runs. Do not mix fingerprints. Older artifacts are in the [historical archive](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/564c9e59b0f2c7973462f22f9550010a1154630e/outdated_repo).
 
 ## Current RLlib Reference workflow (2026-12-09)
 
@@ -12,6 +12,6 @@ Coordination Ring 5M continuation is now complete, with the executed final noteb
 
 ## Final RLlib Reference training status — 2026-12-10
 
-All five layouts complete. [Asymmetric Advantages](rllib_reference/asymmetric_advantages/README.md), [Counter Circuit](rllib_reference/counter_circuit_o_1order/README.md) final executed continuation notebooks added. [Consolidated report](../../reports/self_play/reproduction_report.md). Optional seed 3 is supplementary only and not trained.
+All five layouts complete. [Asymmetric Advantages](rllib_reference/asymmetric_advantages/README.md), [Counter Circuit](rllib_reference/counter_circuit_o_1order/README.md) final executed continuation notebooks added. [Consolidated report](../../reports/self_play/reproduction_report.md). Optional seed 3 is supplementary only; completed separately as described below.
 
 Supplementary [Counter Circuit seed 3](rllib_reference/counter_circuit_o_1order/counter_circuit_seed_3_5m.ipynb) completed training; the submitted executed notebook is retained. Full three-seed notebooks use shortened filenames; the two distinct 2M Ring notebooks retain their subset labels. Counter Circuit keeps its seed labels to distinguish the primary and supplementary runs.
