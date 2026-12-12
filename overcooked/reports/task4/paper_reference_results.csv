@@ -1,0 +1,75 @@
+layout,method,partner,order,metric,value,unit,source,extraction,approx_reading_error,horizon,rollouts,training_seeds,notes
+cramped_room,self_play,ppo,symmetric,evaluation_mean_reward,200,reward,Fig4a p6,visual_estimate,5,400,100,5,white bar
+cramped_room,self_play,hproxy,ppo_first,evaluation_mean_reward,96,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+cramped_room,self_play,hproxy,partner_first,evaluation_mean_reward,110,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+cramped_room,ppo_bc,hproxy,ppo_first,evaluation_mean_reward,156,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+cramped_room,ppo_bc,hproxy,partner_first,evaluation_mean_reward,164,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+cramped_room,bc,hproxy,bc_first,evaluation_mean_reward,103,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+cramped_room,bc,hproxy,partner_first,evaluation_mean_reward,110,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+cramped_room,self_play,hproxy,combined,evaluation_mean_reward,103,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+cramped_room,ppo_bc,hproxy,combined,evaluation_mean_reward,160,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+cramped_room,bc,hproxy,combined,evaluation_mean_reward,106.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,one_selected_model,equal-weight average of solid and hatched bars
+cramped_room,self_play,training_mixture,,plotted_training_endpoint_steps,6000000,env_steps,Fig8 p14,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+cramped_room,self_play,training_mixture,,plotted_training_endpoint_reward,185,reward,Fig8 p14,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+cramped_room,ppo_bc,training_mixture,,plotted_training_endpoint_steps,8000000,env_steps,Fig9 p15,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+cramped_room,ppo_bc,training_mixture,,plotted_training_endpoint_reward,165,reward,Fig9 p15,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+asymmetric_advantages,self_play,ppo,symmetric,evaluation_mean_reward,167,reward,Fig4a p6,visual_estimate,5,400,100,5,white bar
+asymmetric_advantages,self_play,hproxy,ppo_first,evaluation_mean_reward,37,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,self_play,hproxy,partner_first,evaluation_mean_reward,103,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,ppo_bc,hproxy,ppo_first,evaluation_mean_reward,72,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,ppo_bc,hproxy,partner_first,evaluation_mean_reward,178,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,bc,hproxy,bc_first,evaluation_mean_reward,136,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,bc,hproxy,partner_first,evaluation_mean_reward,137,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+asymmetric_advantages,self_play,hproxy,combined,evaluation_mean_reward,70,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+asymmetric_advantages,ppo_bc,hproxy,combined,evaluation_mean_reward,125,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+asymmetric_advantages,bc,hproxy,combined,evaluation_mean_reward,136.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,one_selected_model,equal-weight average of solid and hatched bars
+asymmetric_advantages,self_play,training_mixture,,plotted_training_endpoint_steps,7000000,env_steps,Fig8 p14,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+asymmetric_advantages,self_play,training_mixture,,plotted_training_endpoint_reward,160,reward,Fig8 p14,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+asymmetric_advantages,ppo_bc,training_mixture,,plotted_training_endpoint_steps,10000000,env_steps,Fig9 p15,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+asymmetric_advantages,ppo_bc,training_mixture,,plotted_training_endpoint_reward,125,reward,Fig9 p15,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+coordination_ring,self_play,ppo,symmetric,evaluation_mean_reward,191,reward,Fig4a p6,visual_estimate,5,400,100,5,white bar
+coordination_ring,self_play,hproxy,ppo_first,evaluation_mean_reward,67,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+coordination_ring,self_play,hproxy,partner_first,evaluation_mean_reward,73,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+coordination_ring,ppo_bc,hproxy,ppo_first,evaluation_mean_reward,126,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+coordination_ring,ppo_bc,hproxy,partner_first,evaluation_mean_reward,130,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+coordination_ring,bc,hproxy,bc_first,evaluation_mean_reward,58,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+coordination_ring,bc,hproxy,partner_first,evaluation_mean_reward,69,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+coordination_ring,self_play,hproxy,combined,evaluation_mean_reward,70,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+coordination_ring,ppo_bc,hproxy,combined,evaluation_mean_reward,128,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+coordination_ring,bc,hproxy,combined,evaluation_mean_reward,63.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,one_selected_model,equal-weight average of solid and hatched bars
+coordination_ring,self_play,training_mixture,,plotted_training_endpoint_steps,10000000,env_steps,Fig8 p14,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+coordination_ring,self_play,training_mixture,,plotted_training_endpoint_reward,160,reward,Fig8 p14,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+coordination_ring,ppo_bc,training_mixture,,plotted_training_endpoint_steps,16000000,env_steps,Fig9 p15,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+coordination_ring,ppo_bc,training_mixture,,plotted_training_endpoint_reward,135,reward,Fig9 p15,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+forced_coordination,self_play,ppo,symmetric,evaluation_mean_reward,152,reward,Fig4a p6,visual_estimate,5,400,100,5,white bar
+forced_coordination,self_play,hproxy,ppo_first,evaluation_mean_reward,23,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+forced_coordination,self_play,hproxy,partner_first,evaluation_mean_reward,38,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+forced_coordination,ppo_bc,hproxy,ppo_first,evaluation_mean_reward,58,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+forced_coordination,ppo_bc,hproxy,partner_first,evaluation_mean_reward,76,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+forced_coordination,bc,hproxy,bc_first,evaluation_mean_reward,20,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+forced_coordination,bc,hproxy,partner_first,evaluation_mean_reward,30,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+forced_coordination,self_play,hproxy,combined,evaluation_mean_reward,30.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+forced_coordination,ppo_bc,hproxy,combined,evaluation_mean_reward,67,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+forced_coordination,bc,hproxy,combined,evaluation_mean_reward,25,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,one_selected_model,equal-weight average of solid and hatched bars
+forced_coordination,self_play,training_mixture,,plotted_training_endpoint_steps,7500000,env_steps,Fig8 p14,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+forced_coordination,self_play,training_mixture,,plotted_training_endpoint_reward,150,reward,Fig8 p14,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+forced_coordination,ppo_bc,training_mixture,,plotted_training_endpoint_steps,9000000,env_steps,Fig9 p15,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+forced_coordination,ppo_bc,training_mixture,,plotted_training_endpoint_reward,65,reward,Fig9 p15,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+counter_circuit_o_1order,self_play,ppo,symmetric,evaluation_mean_reward,,reward,Fig4a p6,obscured_by_legend,,400,100,5,white bar
+counter_circuit_o_1order,self_play,hproxy,ppo_first,evaluation_mean_reward,30,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,self_play,hproxy,partner_first,evaluation_mean_reward,31,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,ppo_bc,hproxy,ppo_first,evaluation_mean_reward,68,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,ppo_bc,hproxy,partner_first,evaluation_mean_reward,57,reward,Fig4a p6,visual_estimate,5,400,100,5,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,bc,hproxy,bc_first,evaluation_mean_reward,37,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,bc,hproxy,partner_first,evaluation_mean_reward,44,reward,Fig4a p6,visual_estimate,5,400,100,one_selected_model,solid or hatched; order mapping assumed from switched indices
+counter_circuit_o_1order,self_play,hproxy,combined,evaluation_mean_reward,30.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+counter_circuit_o_1order,ppo_bc,hproxy,combined,evaluation_mean_reward,62.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,5,equal-weight average of solid and hatched bars
+counter_circuit_o_1order,bc,hproxy,combined,evaluation_mean_reward,40.5,reward,Fig4a p6,derived_average_of_visual_estimates,5,400,100,one_selected_model,equal-weight average of solid and hatched bars
+counter_circuit_o_1order,self_play,training_mixture,,plotted_training_endpoint_steps,8000000,env_steps,Fig8 p14,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+counter_circuit_o_1order,self_play,training_mixture,,plotted_training_endpoint_reward,115,reward,Fig8 p14,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+counter_circuit_o_1order,ppo_bc,training_mixture,,plotted_training_endpoint_steps,12000000,env_steps,Fig9 p15,visual_estimate,500000,400,,5,approx plot endpoint; not an exact budget
+counter_circuit_o_1order,ppo_bc,training_mixture,,plotted_training_endpoint_reward,75,reward,Fig9 p15,visual_estimate,15,400,,5,rough endpoint; training reward semantics not certified identical
+all,ppo,,,evaluation_horizon,400,steps,Section5 p5,direct_text_or_table,,,,,
+all,ppo,,,evaluation_rollouts,100,rollouts,Section5 p5,direct_text_or_table,,,,,
+all,ppo,,,ppo_training_seeds,5,seeds,Section5 p5,direct_text_or_table,,,,,
+all,ppo,,,parallel_environments,30,environments,Tables2-3 pp14-15,direct_text_or_table,,,,,
