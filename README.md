@@ -7,9 +7,9 @@
 | Nội dung | Vị trí chính |
 |---|---|
 | **Overcooked — báo cáo và kết luận** | [Reports index](overcooked/reports/README.md) |
-| Training/evaluation metrics và biểu đồ | [Task 3: SP / PPO-BC / BC / comparison](overcooked/results/task3/) |
-| Paper comparison | [Task 4](overcooked/reports/task4/) |
-| Stability và kết luận tái hiện | [Task 5](overcooked/reports/task5/overcooked_replication_conclusion.md) |
+| Training/evaluation metrics và biểu đồ | [Task 3: SP / PPO-BC / BC / comparison](overcooked/results/performance_analysis/) |
+| Paper comparison | [Task 4](overcooked/reports/paper_comparison/) |
+| Stability và kết luận tái hiện | [Task 5](overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md) |
 | Fireboy & Watergirl | [Project README](fireboy_watergirl/README.md) |
 | Roadmap, status, evaluation protocol | [Roadmap](docs/project_roadmap.md) · [Status](docs/project_status.md) · [Protocol](docs/evaluation_protocol.md) |
 

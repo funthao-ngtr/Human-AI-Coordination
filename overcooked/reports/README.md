@@ -6,9 +6,9 @@
 |---|---|---|
 | Environment | [Verification](Overcooked_Environment_Verification_Report.md) | [Tests](../tests/) |
 | Implementation (training Task 6 / roadmap 3.6) | [Comparison](reproduction/paper_implementation_comparison.md) · [Reproduction report](reproduction/reproduction_report.md) | [Hyperparameters](reproduction/hyperparameter_comparison.csv) |
-| Evaluation Task 3 / roadmap 4.3 | [Performance analysis](../results/task3/comparison/performance_analysis.md) | [SP](../results/task3/self_play/) · [PPO-BC](../results/task3/ppo_bc/) · [BC](../results/task3/bc/) · [Comparison](../results/task3/comparison/) |
-| Evaluation Task 4 / roadmap 4.4 | [Difference analysis](task4/replication_difference_analysis.md) · [Setup](task4/paper_vs_implementation.md) | [Paper reference](task4/paper_reference_results.csv) · [Paper vs replication](task4/paper_vs_replication.csv) |
-| Evaluation Task 5 / roadmap 4.5 | **[Final conclusion](task5/overcooked_replication_conclusion.md)** · [Stability analysis](task5/seed_stability_analysis.md) | [Assessment](task5/reproduction_assessment.csv) · [Seed stats](task5/seed_statistics.csv) · [Episode stats](task5/episode_statistics.csv) · [Seed figure](task5/seed_stability.png) · [Distribution](task5/episode_distribution.png) |
+| Evaluation Task 3 / roadmap 4.3 | [Performance analysis](../results/performance_analysis/comparison/performance_analysis.md) | [SP](../results/performance_analysis/self_play/) · [PPO-BC](../results/performance_analysis/ppo_bc/) · [BC](../results/performance_analysis/bc/) · [Comparison](../results/performance_analysis/comparison/) |
+| Evaluation Task 4 / roadmap 4.4 | [Difference analysis](paper_comparison/replication_difference_analysis.md) · [Setup](paper_comparison/paper_vs_implementation.md) | [Paper reference](paper_comparison/paper_reference_results.csv) · [Paper vs replication](paper_comparison/paper_vs_replication.csv) |
+| Evaluation Task 5 / roadmap 4.5 | **[Final conclusion](stability_and_reproduction/overcooked_replication_conclusion.md)** · [Stability analysis](stability_and_reproduction/seed_stability_analysis.md) | [Assessment](stability_and_reproduction/reproduction_assessment.csv) · [Seed stats](stability_and_reproduction/seed_statistics.csv) · [Episode stats](stability_and_reproduction/episode_statistics.csv) · [Seed figure](stability_and_reproduction/seed_stability.png) · [Distribution](stability_and_reproduction/episode_distribution.png) |
 
 ## Source evidence (not duplicate final reports)
 

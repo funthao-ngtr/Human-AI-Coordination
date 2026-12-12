@@ -11,4 +11,4 @@
 
 [formal_bc/](formal_bc/): separate BC baseline summaries (1000 reported episodes); pooled means/SD/SE verified from order summaries; raw episode audit unavailable.
 
-[Task 3 unified tables](../task3/) · [Task 4 paper comparison](../../reports/task4/) · [Task 5 final stability/conclusion](../../reports/task5/).
+[Task 3 unified tables](../performance_analysis/) · [Task 4 paper comparison](../../reports/paper_comparison/) · [Task 5 final stability/conclusion](../../reports/stability_and_reproduction/).

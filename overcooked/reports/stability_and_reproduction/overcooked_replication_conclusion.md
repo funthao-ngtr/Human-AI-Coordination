@@ -1,7 +1,7 @@
 # Task 5.4–5.5 — Kết luận tái hiện Overcooked
 
 ## Phạm vi và tiêu chí
-Đối chiếu [roadmap](../../../docs/project_roadmap.md) và [Task 1 evaluation acceptance §5](../../../docs/evaluation_protocol.md): matrix, pilot, metric definitions, smoke. Matrix 85 cells planned; SP 45 + PPO-BC 30 + BC 10 reported complete. 7500 PPO raw episodes audited, BC 1000 published summaries checked internally. Timing pilot 70/70, smoke 21/21; 100 rollouts/cell retained. HProxy identity matched across PPO manifests. Separate Task 1 user rubric beyond this protocol not supplied; no invented acceptance threshold. [Implementation Task 6](../reproduction/paper_implementation_comparison.md), [Task 3](../../results/task3/), [Task 4](../task4/), [assessment CSV](reproduction_assessment.csv).
+Đối chiếu [roadmap](../../../docs/project_roadmap.md) và [Task 1 evaluation acceptance §5](../../../docs/evaluation_protocol.md): matrix, pilot, metric definitions, smoke. Matrix 85 cells planned; SP 45 + PPO-BC 30 + BC 10 reported complete. 7500 PPO raw episodes audited, BC 1000 published summaries checked internally. Timing pilot 70/70, smoke 21/21; 100 rollouts/cell retained. HProxy identity matched across PPO manifests. Separate Task 1 user rubric beyond this protocol not supplied; no invented acceptance threshold. [Implementation Task 6](../reproduction/paper_implementation_comparison.md), [Task 3](../../results/performance_analysis/), [Task 4](../paper_comparison/), [assessment CSV](reproduction_assessment.csv).
 
 | Method | Strength | Limitation | Overall |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 # Evaluation protocol — Overcooked (v4)
-Status (2026-12-12): primary formal SP 45/45 cells (4500 episodes), PPO-BC 30/30 (3000), BC reported 10/10 (1000). SP/PPO-BC raw episode audit passed; BC raw archive not independently accessible. Same selected HProxy across PPO methods. All five HProxy selections are fallback. Historical planning/gate text below describes pre-execution protocol, not current completion status. See [Task 3](../overcooked/results/task3/) and [final assessment](../overcooked/reports/task5/overcooked_replication_conclusion.md).
+Status (2026-12-12): primary formal SP 45/45 cells (4500 episodes), PPO-BC 30/30 (3000), BC reported 10/10 (1000). SP/PPO-BC raw episode audit passed; BC raw archive not independently accessible. Same selected HProxy across PPO methods. All five HProxy selections are fallback. Historical planning/gate text below describes pre-execution protocol, not current completion status. See [Task 3](../overcooked/results/performance_analysis/) and [final assessment](../overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md).
 
 ## 1. Scope
 Reference: Carroll et al. (2019), Section 5 and Figure 4, https://arxiv.org/abs/1910.05789.

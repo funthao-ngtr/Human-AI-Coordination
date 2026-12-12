@@ -9,9 +9,9 @@ Current summary replaces dated working notes. [Full previous status and timeline
 | 2 — Environment and pipeline | Implemented; exact 2019 parity unverified | [Environment](../overcooked/reports/Overcooked_Environment_Verification_Report.md) |
 | 3 — Training | SP 15/15 and PPO-BC 15/15 primary runs, BC 5 layouts; 5.004M steps/seed | [Implementation Task 6](../overcooked/reports/reproduction/) |
 | 4.1–4.2 — Protocol and evaluation | SP 45/45 cells (4500), PPO-BC 30/30 (3000), BC reported 10/10 (1000) | [Protocol](evaluation_protocol.md), [source evaluation](../overcooked/results/evaluation/) |
-| 4.3 — Task 3 metrics | Outputs complete from available evidence; SP full logs and BC raw independent audit partial | [Task 3](../overcooked/results/task3/) |
-| 4.4 — Task 4 paper comparison | Complete with visual estimates and documented limits | [Task 4](../overcooked/reports/task4/) |
-| 4.5 — Task 5 stability and assessment | Complete for accessible PPO data; BC raw distribution unavailable | [Final conclusion](../overcooked/reports/task5/overcooked_replication_conclusion.md) |
+| 4.3 — Task 3 metrics | Outputs complete from available evidence; SP full logs and BC raw independent audit partial | [Task 3](../overcooked/results/performance_analysis/) |
+| 4.4 — Task 4 paper comparison | Complete with visual estimates and documented limits | [Task 4](../overcooked/reports/paper_comparison/) |
+| 4.5 — Task 5 stability and assessment | Complete for accessible PPO data; BC raw distribution unavailable | [Final conclusion](../overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md) |
 
 Overall: **partial methodological reproduction**, sufficient basis to proceed with transfer, not exact replication. SP+HProxy lower than SP+SP in 5/5 layouts; PPO-BC+HProxy exceeds SP+HProxy in 4/5 descriptive means, not AA. No statistical significance claim. HProxy fallback in all layouts; CC seed2 retained, seed3 supplementary. No new training/evaluation during report audit.
 
