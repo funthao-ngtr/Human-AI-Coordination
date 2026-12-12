@@ -1,5 +1,9 @@
 # Tiến độ project — cập nhật 12/12/2026
 
+## Task 3 Overcooked — training metrics và performance (12/12/2026)
+
+[Task 3 outputs](../overcooked/results/task3/) tách riêng SP, PPO-BC, BC và comparison. Đã audit 6.255 training rows PPO-BC, 540 BC epochs, 264 SP milestones; tính lại 7.500 PPO formal episodes, đối chiếu mean/SD khớp, xác nhận BC summary nội tại khớp. Đã có PNG learning curves và reward/soups comparison, báo cáo mô tả 5 layouts. **Còn hai giới hạn dữ liệu:** raw SP 5M training CSV và raw BC evaluation archive chưa truy cập được; SP full-resolution curves đã có trong notebook, được tái sử dụng nguyên bản. Không sửa dữ liệu gốc, không chạy lại thí nghiệm, không kết luận ý nghĩa thống kê hay nguyên nhân (Task 4). Task 3 hoàn thành sản phẩm từ dữ liệu truy cập được, còn partial audit cho hai nguồn thiếu.
+
 ## Task 6 Overcooked — chốt đối chiếu implementation (12/12/2026)
 
 **Hoàn thành ba sản phẩm tài liệu Task 6 với giới hạn kiểm chứng được ghi rõ.** Báo cáo chung kế thừa phần Self-play và bổ sung BC/HProxy/PPO-BC từ config, metadata, training history, provenance và checkpoint manifest. SP và PPO-BC đều có 15/15 primary runs tại 5.004M steps/seed. Xem [báo cáo đối chiếu](../overcooked/reports/reproduction/paper_implementation_comparison.md), [CSV hyperparameter](../overcooked/reports/reproduction/hyperparameter_comparison.csv), [reproduction report](../overcooked/reports/reproduction/reproduction_report.md). Các mục chưa kiểm chứng runtime (PPO-BC policy mapping/freeze; BC optimizer/split/stuck logic) không được coi là exact replication. Mục này thay thế trạng thái tài liệu Task 6 partial ở snapshot cũ; không thay đổi trạng thái evaluation hay Fireboy & Watergirl. Formal evaluation thuộc task riêng.
