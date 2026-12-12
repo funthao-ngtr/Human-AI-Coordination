@@ -20,7 +20,7 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 ## Fireboy & Watergirl (last recorded 11/12/2026)
 
 - 5.1 method transfer design audit complete for SP/BC/PPO-BC: [reuse matrix](../fireboy_watergirl/docs/method_transfer/overcooked_to_fwg_comparison.md); runtime parity not claimed.
-- 5.2 integration partial: [interface](../fireboy_watergirl/docs/environment_integration/environment_interface.md); collector shares canonical env, BC transition adapter and native contract tests added (not executed); actual cleaned data and trainer/evaluator smoke pending.
+- 5.2 integration partial: [interface](../fireboy_watergirl/docs/environment_integration/environment_interface.md); Windows environment, collector and BC adapter tests PASS (69 passed, 2 Box-bound warnings, 18.99s; user-reported). Actual cleaned data and trainer/evaluator smoke remain pending.
 - 5.3 smoke A–E reported at 10,240 steps/run; official pilot/reward freeze not certified. Do not treat smoke as formal training.
 - No change to Fireboy & Watergirl code/data or status in this Overcooked cleanup. User-collected dataset/training updates not independently audited in this turn.
 
