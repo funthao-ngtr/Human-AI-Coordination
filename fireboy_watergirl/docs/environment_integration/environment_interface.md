@@ -1,6 +1,6 @@
 # Task 5.2 — Environment interface and integration status
 
-Cập nhật 12/12/2026. **Native environment và collector source contract verified; formal training/evaluation integration partial.**
+Cập nhật 12/12/2026. **Native environment và collector–BC contract tests PASS; formal training/evaluation integration partial.**
 
 ## API contract
 Import from environment.env import FireWaterEnv (not legacy). reset(seed, options) returns observation dictionary and info. step([fire, water]) returns observation, shared scalar reward, terminated, truncated, info. One joint action is one physics tick; two agent transitions for shared-policy rollout. Team return counted once, not sum of duplicated agent rewards.
@@ -37,12 +37,12 @@ Nguồn snapshot 270c258d04cd2351729b9b049b30863b345856ac. Collector chính là 
 | Observation | observations.py: Dict fire/water float32 (1952,), role index 0/1; collection.py OBS_SIZE=1952, checks finite and role | source match |
 | Action | actions.py MultiDiscrete([6,6]); collector key_action + tests/test_human_data_collection.py six IDs and cancellation | source match |
 | Timing | collector one env.step then record each tick; recorder checks state.step=count+1 | source match |
-| BC alignment | header initial observation, transition t contains action and next_observation | contract defined; loader supplied below |
+| BC alignment | header initial observation, transition t contains action and next_observation | PASS in recorder-to-BC integration test |
 | Reward | env returns shared float; recorder accumulates once; info contains component breakdown | source match |
 | Termination | mechanics: success both correct exits/no death; any death terminal; horizon truncated only if not terminal | source match; existing native tests |
 | Reset | env rebuilds level, players, reward and tracker | existing native tests |
 | Simultaneous action | two actions collected before movement, fire/water processed in fixed order then controls/lifts/doors/hazards | joint tick, not mathematical simultaneous integration |
-| Native tests | native_summary.json checker 10/10, replay 10/10, smoke 30/30; historical report 67 tests | existing evidence, not rerun |
+| Native tests | native_summary.json checker 10/10, replay 10/10, smoke 30/30; historical report 67 tests | historical native evidence; separate current 69-test run below |
 | Human data | per-tick firewater-hh-v2, validator checks schema and transition sequence | source match; cleaned real data not audited here |
 | SP / PPO-BC trainer | training folders only .gitkeep in snapshot | runtime not verified |
 | Evaluation | evaluation folder only .gitkeep | runtime not verified |
@@ -61,4 +61,4 @@ python -m pip install -r configs/gymnasium_environment/requirements-environment.
 python -m pytest -q tests/test_environment.py tests/test_human_data_collection.py tests/test_policy_interface.py
 python scripts/environment_validation/native_verify.py
 ```
-New tests are committed but not executed in this audit: execution container cannot resolve GitHub and lacks Gymnasium/Pygame. No fabricated PASS. Need actual cleaned dataset build/replay checks and SP/PPO-BC rollout/update/restore and evaluator smoke with same config before full 5.2 acceptance. The existing environment contract is ready for integration; training and evaluation readiness are not synonymous with executed pipeline parity.
+Windows PowerShell run reported by project owner after the interface update: `python -m pytest -q tests/test_environment.py tests/test_human_data_collection.py tests/test_policy_interface.py` — **69 passed, 2 warnings in 18.99s**. Both warnings concern infinite Box bounds in the Gymnasium checker; no failed tests. This covers the new 10-level joint-policy contract and synthetic recorder-to-BC pre-action alignment test. It is a user-reported local run, not an independent rerun or a cleaned human dataset audit. Need actual cleaned dataset build/replay checks and SP/PPO-BC rollout/update/restore and evaluator smoke with same config before full 5.2 acceptance. The existing environment contract is ready for integration; training and evaluation readiness are not synonymous with executed pipeline parity.
