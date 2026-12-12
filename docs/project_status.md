@@ -1,4 +1,8 @@
-# Tiến độ project — cập nhật 11/12/2026
+# Tiến độ project — cập nhật 12/12/2026
+
+## Task 6 Overcooked — chốt đối chiếu implementation (12/12/2026)
+
+**Hoàn thành ba sản phẩm tài liệu Task 6 với giới hạn kiểm chứng được ghi rõ.** Báo cáo chung kế thừa phần Self-play và bổ sung BC/HProxy/PPO-BC từ config, metadata, training history, provenance và checkpoint manifest. SP và PPO-BC đều có 15/15 primary runs tại 5.004M steps/seed. Xem [báo cáo đối chiếu](../overcooked/reports/reproduction/paper_implementation_comparison.md), [CSV hyperparameter](../overcooked/reports/reproduction/hyperparameter_comparison.csv), [reproduction report](../overcooked/reports/reproduction/reproduction_report.md). Các mục chưa kiểm chứng runtime (PPO-BC policy mapping/freeze; BC optimizer/split/stuck logic) không được coi là exact replication. Mục này thay thế trạng thái tài liệu Task 6 partial ở snapshot cũ; không thay đổi trạng thái evaluation hay Fireboy & Watergirl. Formal evaluation thuộc task riêng.
 
 ## Fireboy & Watergirl — chuyển giao phương pháp (11/12/2026)
 
