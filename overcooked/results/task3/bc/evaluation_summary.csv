@@ -1,0 +1,16 @@
+method,layout,partner,player_order,scope,training_seed,n_training_seeds,n_episodes,mean_cumulative_reward,sd_across_episodes,se_across_episodes,sd_between_seeds,se_between_seeds,mean_soups,mean_episode_length,source
+bc,cramped_room,hproxy,bc_first,single_model,0,1,100,76.2,28.666666666666668,2.8666666666666667,,,3.81,400,published_summary_soups_derived_horizon_protocol
+bc,cramped_room,hproxy,partner_first,single_model,0,1,100,79.2,27.5490380040664,2.75490380040664,,,3.96,400,published_summary_soups_derived_horizon_protocol
+bc,cramped_room,hproxy,combined,single_model,0,1,200,77.7,28.08297110940468,1.9857659307325952,,,3.8850000000000002,400,published_summary_soups_derived_horizon_protocol
+bc,asymmetric_advantages,hproxy,bc_first,single_model,0,1,100,53.8,49.211561423894864,4.921156142389487,,,2.69,400,published_summary_soups_derived_horizon_protocol
+bc,asymmetric_advantages,hproxy,partner_first,single_model,0,1,100,101.4,41.899832453077416,4.189983245307742,,,5.07,400,published_summary_soups_derived_horizon_protocol
+bc,asymmetric_advantages,hproxy,combined,single_model,0,1,200,77.6,51.4536430871,3.638321994364073,,,3.88,400,published_summary_soups_derived_horizon_protocol
+bc,coordination_ring,hproxy,bc_first,single_model,0,1,100,43.8,22.864555075222405,2.2864555075222404,,,2.19,400,published_summary_soups_derived_horizon_protocol
+bc,coordination_ring,hproxy,partner_first,single_model,0,1,100,47.2,24.207854139105386,2.4207854139105387,,,2.3600000000000003,400,published_summary_soups_derived_horizon_protocol
+bc,coordination_ring,hproxy,combined,single_model,0,1,200,45.5,23.548303825654322,1.665116532056129,,,2.275,400,published_summary_soups_derived_horizon_protocol
+bc,forced_coordination,hproxy,bc_first,single_model,0,1,100,15.4,16.04413105824499,1.604413105824499,,,0.77,400,published_summary_soups_derived_horizon_protocol
+bc,forced_coordination,hproxy,partner_first,single_model,0,1,100,9,13.446489534747752,1.3446489534747752,,,0.45,400,published_summary_soups_derived_horizon_protocol
+bc,forced_coordination,hproxy,combined,single_model,0,1,200,12.2,15.109649484276215,1.0684135611683532,,,0.61,400,published_summary_soups_derived_horizon_protocol
+bc,counter_circuit_o_1order,hproxy,bc_first,single_model,0,1,100,25,18.285060413994653,1.8285060413994654,,,1.25,400,published_summary_soups_derived_horizon_protocol
+bc,counter_circuit_o_1order,hproxy,partner_first,single_model,0,1,100,24.4,18.10853919893021,1.810853919893021,,,1.22,400,published_summary_soups_derived_horizon_protocol
+bc,counter_circuit_o_1order,hproxy,combined,single_model,0,1,200,24.7,18.153726585600086,1.283662317248433,,,1.2349999999999999,400,published_summary_soups_derived_horizon_protocol

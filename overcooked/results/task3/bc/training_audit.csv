@@ -1,0 +1,6 @@
+layout,seed,rows,final_epoch,status
+cramped_room,0,100,100,pass_epochs
+asymmetric_advantages,0,120,120,pass_epochs
+coordination_ring,0,120,120,pass_epochs
+forced_coordination,0,90,90,pass_epochs
+counter_circuit_o_1order,0,110,110,pass_epochs
