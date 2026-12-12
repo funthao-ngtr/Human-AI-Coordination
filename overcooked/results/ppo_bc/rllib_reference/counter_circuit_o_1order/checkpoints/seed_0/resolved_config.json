@@ -1,0 +1,84 @@
+{
+  "method": "ppo_bc",
+  "profile": "rllib_reference_5m",
+  "layout": "counter_circuit_o_1order",
+  "seed": 0,
+  "workers": 2,
+  "batch_size": 12000,
+  "minibatch_size": 2000,
+  "iterations": 417,
+  "target_steps": 5004000,
+  "gpus": 1,
+  "bc_schedule": [
+    [
+      0,
+      0
+    ],
+    [
+      936000,
+      0
+    ],
+    [
+      3756000,
+      1
+    ],
+    [
+      5004000,
+      1
+    ]
+  ],
+  "bc_weights_sha256": "c42a97a6585fddf64ac6562a57c16ef1505eb27d16b2afd49250b024c37a1250",
+  "proxy_weights_sha256": "7ad5b94b3efa0f2465220acbf248b29ef2d39e4fe47faeb0b30433af91c9e4ca",
+  "old_dynamics": true,
+  "use_phi": false,
+  "shaping_horizon": 5000000,
+  "lr": 0.000229,
+  "lr_schedule": null,
+  "vf_loss_coeff": 0.00992,
+  "entropy_coeff": 0.2,
+  "gamma": 0.978,
+  "gae_lambda": 0.6,
+  "clip_param": 0.146,
+  "grad_clip": 0.229,
+  "sgd_epochs": 8,
+  "model": {
+    "NUM_HIDDEN_LAYERS": 3,
+    "SIZE_HIDDEN_LAYERS": 64,
+    "NUM_FILTERS": 25,
+    "NUM_CONV_LAYERS": 3,
+    "use_lstm": false,
+    "D2RL": false
+  },
+  "rew_shaping_params": {
+    "PLACEMENT_IN_POT_REW": 3,
+    "DISH_PICKUP_REWARD": 3,
+    "SOUP_PICKUP_REWARD": 5,
+    "DISH_DISP_DISTANCE_REW": 0,
+    "POT_DISTANCE_REW": 0,
+    "SOUP_DISTANCE_REW": 0
+  },
+  "horizon": 400,
+  "group_reference": {
+    "profile": "rllib_reference",
+    "layout": "counter_circuit_o_1order",
+    "source_notebook": "ppo-selfplay-rllib-reference-5m-counter_circuit_o_1order.ipynb",
+    "group_commit": "fa535c1eea1df7299c7390e6d8681047c96f7f42",
+    "note": "Layout-specific explicit Self-play resolver values; shared PPO settings carried from completed Ring 5M baseline. BC schedule adapted by original PPO-BC make_schedule. Compare actual Self-play JSON if available."
+  },
+  "source_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "checkpoint_interval": 10,
+  "kl_coeff": 0.299,
+  "entropy_coeff_schedule": [
+    [
+      0,
+      0.2
+    ],
+    [
+      300000,
+      0.1
+    ]
+  ],
+  "team_shaping": false,
+  "bc_dir": "/kaggle/working/ppo_bc_counter_circuit_o_1order_5m_seeds_0_1_2_code/human_models/counter_circuit_o_1order/bc_train",
+  "proxy_dir": "/kaggle/working/ppo_bc_counter_circuit_o_1order_5m_seeds_0_1_2_code/human_models/counter_circuit_o_1order/human_proxy"
+}

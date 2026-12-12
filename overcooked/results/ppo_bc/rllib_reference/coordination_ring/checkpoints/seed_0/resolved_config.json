@@ -1,0 +1,82 @@
+{
+  "method": "ppo_bc",
+  "profile": "rllib_reference_5m",
+  "layout": "coordination_ring",
+  "seed": 0,
+  "workers": 2,
+  "batch_size": 12000,
+  "minibatch_size": 2000,
+  "iterations": 417,
+  "target_steps": 5004000,
+  "gpus": 1,
+  "bc_schedule": [
+    [
+      0,
+      0
+    ],
+    [
+      1248000,
+      0
+    ],
+    [
+      3756000,
+      1
+    ],
+    [
+      5004000,
+      1
+    ]
+  ],
+  "bc_weights_sha256": "ed4730b4501656d0f8369014ab11cd7a6fea13180b399ccbf738b30cc56a33f4",
+  "proxy_weights_sha256": "447e3c81e7dd2c4b340465ac335cb23252b7aaa6bd164623d5294db120b193e4",
+  "old_dynamics": true,
+  "use_phi": false,
+  "shaping_horizon": 5000000,
+  "lr": 0.00016,
+  "lr_schedule": null,
+  "vf_loss_coeff": 0.00933,
+  "entropy_coeff": 0.2,
+  "gamma": 0.975,
+  "gae_lambda": 0.5,
+  "clip_param": 0.069,
+  "grad_clip": 0.359,
+  "sgd_epochs": 8,
+  "model": {
+    "NUM_HIDDEN_LAYERS": 3,
+    "SIZE_HIDDEN_LAYERS": 64,
+    "NUM_FILTERS": 25,
+    "NUM_CONV_LAYERS": 3,
+    "use_lstm": false,
+    "D2RL": false
+  },
+  "rew_shaping_params": {
+    "PLACEMENT_IN_POT_REW": 3,
+    "DISH_PICKUP_REWARD": 3,
+    "SOUP_PICKUP_REWARD": 5,
+    "DISH_DISP_DISTANCE_REW": 0,
+    "POT_DISTANCE_REW": 0,
+    "SOUP_DISTANCE_REW": 0
+  },
+  "horizon": 400,
+  "group_reference": {
+    "profile": "rllib_reference",
+    "layout": "coordination_ring",
+    "note": "PPO settings from Self-play notebook; SGD epochs retained from original PPO-BC (8), verify against Self-play actual config."
+  },
+  "source_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "checkpoint_interval": 10,
+  "kl_coeff": 0.156,
+  "entropy_coeff_schedule": [
+    [
+      0,
+      0.2
+    ],
+    [
+      300000,
+      0.1
+    ]
+  ],
+  "team_shaping": false,
+  "bc_dir": "/kaggle/working/ppo_bc_ring_5m_code/human_models/coordination_ring/bc_train",
+  "proxy_dir": "/kaggle/working/ppo_bc_ring_5m_code/human_models/coordination_ring/human_proxy"
+}

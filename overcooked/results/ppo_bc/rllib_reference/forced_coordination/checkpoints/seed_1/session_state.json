@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "iteration": 417,
+  "timesteps": 5004000,
+  "checkpoint": "checkpoints/iter_000417_1797008714590759755/checkpoint_000417",
+  "fingerprint": "04013539a2048da872c9e8d8223f311739290fc66ae392c7dbfb5348435cc055"
+}

@@ -1,0 +1,17 @@
+{
+  "role": "TRAIN",
+  "layout": "counter_circuit_o_1order",
+  "source_file": "/kaggle/working/overcooked_ai_ppo_bc/src/human_aware_rl/static/human_data/cleaned/2019_hh_trials_train.pickle",
+  "dataset_sha256": "5c9e67f62284b233dde900ca54f34e97e09925c1d5f5066bf8633cee6e7cd97d",
+  "samples": 31270,
+  "requested_epochs": 110,
+  "actual_epochs": 110,
+  "seed": 0,
+  "old_dynamics": true,
+  "observation_shape": [
+    96
+  ],
+  "val_accuracy": 0.4871029555797577,
+  "max_abs_logit_error": 7.62939453125e-06,
+  "weights_sha256": "c42a97a6585fddf64ac6562a57c16ef1505eb27d16b2afd49250b024c37a1250"
+}

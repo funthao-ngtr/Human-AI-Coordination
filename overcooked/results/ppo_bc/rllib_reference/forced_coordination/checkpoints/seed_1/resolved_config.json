@@ -1,0 +1,76 @@
+{
+  "method": "ppo_bc",
+  "profile": "rllib_reference_5m",
+  "layout": "forced_coordination",
+  "seed": 1,
+  "workers": 2,
+  "batch_size": 12000,
+  "minibatch_size": 2000,
+  "iterations": 417,
+  "target_steps": 5004000,
+  "gpus": 1,
+  "bc_schedule": [
+    [
+      0,
+      1
+    ],
+    [
+      5004000,
+      1
+    ]
+  ],
+  "bc_weights_sha256": "813a3e87b7f6cc06f77da13948901b9772a4544c2fe228007fd5764f177edc8c",
+  "proxy_weights_sha256": "48d8c78039a28506a87c789fc3d9f75e67f5ece4b21b0e8324b56a8c91a085a2",
+  "old_dynamics": true,
+  "use_phi": false,
+  "shaping_horizon": 4000000,
+  "lr": 0.000277,
+  "lr_schedule": null,
+  "vf_loss_coeff": 0.016,
+  "entropy_coeff": 0.2,
+  "gamma": 0.972,
+  "gae_lambda": 0.6,
+  "clip_param": 0.258,
+  "grad_clip": 0.295,
+  "sgd_epochs": 8,
+  "model": {
+    "NUM_HIDDEN_LAYERS": 3,
+    "SIZE_HIDDEN_LAYERS": 64,
+    "NUM_FILTERS": 25,
+    "NUM_CONV_LAYERS": 3,
+    "use_lstm": false,
+    "D2RL": false
+  },
+  "rew_shaping_params": {
+    "PLACEMENT_IN_POT_REW": 3,
+    "DISH_PICKUP_REWARD": 3,
+    "SOUP_PICKUP_REWARD": 5,
+    "DISH_DISP_DISTANCE_REW": 0,
+    "POT_DISTANCE_REW": 0,
+    "SOUP_DISTANCE_REW": 0
+  },
+  "horizon": 400,
+  "group_reference": {
+    "profile": "rllib_reference",
+    "layout": "forced_coordination",
+    "source_notebook": "ppo-selfplay-rllib-reference-5m-forced_coordination.ipynb",
+    "group_commit": "fa535c1eea1df7299c7390e6d8681047c96f7f42",
+    "note": "Layout-specific explicit Self-play resolver values; shared PPO settings carried from completed Ring 5M baseline. BC schedule adapted by original PPO-BC make_schedule. Compare actual Self-play JSON if available."
+  },
+  "source_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "checkpoint_interval": 10,
+  "kl_coeff": 0.31,
+  "entropy_coeff_schedule": [
+    [
+      0,
+      0.2
+    ],
+    [
+      300000,
+      0.1
+    ]
+  ],
+  "team_shaping": false,
+  "bc_dir": "/kaggle/working/ppo_bc_forced_coordination_5m_seeds_0_1_2_code/human_models/forced_coordination/bc_train",
+  "proxy_dir": "/kaggle/working/ppo_bc_forced_coordination_5m_seeds_0_1_2_code/human_models/forced_coordination/human_proxy"
+}

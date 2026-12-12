@@ -1,0 +1,4 @@
+method,layout,seed,fingerprint,status,iteration,timesteps,checkpoint
+ppo_bc,cramped_room,0,5de0b8c4ac370b378c79bbcb3237f8ee3e920a0a4fad038579dff7e965443cf5,completed,417,5004000,checkpoints/seed_0/checkpoint_000417
+ppo_bc,cramped_room,1,7f7e2d04cfaafc0542f5644c1522f7a1203851c8467d910c2b85ac6050282f00,completed,417,5004000,checkpoints/seed_1/checkpoint_000417
+ppo_bc,cramped_room,2,5e7c2176b0272b1dd60bb8dd4ac98f86824327e15e054a0f004b3685d20a594a,completed,417,5004000,checkpoints/seed_2/checkpoint_000417
