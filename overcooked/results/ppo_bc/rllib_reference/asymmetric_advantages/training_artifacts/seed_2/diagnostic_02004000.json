@@ -1,0 +1,102 @@
+[
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 0,
+    "episode": 0,
+    "sparse_reward": 120.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 0,
+    "episode": 1,
+    "sparse_reward": 120.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 0,
+    "episode": 2,
+    "sparse_reward": 280.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 0,
+    "episode": 3,
+    "sparse_reward": 240.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 0,
+    "episode": 4,
+    "sparse_reward": 200.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 1,
+    "episode": 0,
+    "sparse_reward": 80.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 1,
+    "episode": 1,
+    "sparse_reward": 120.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 1,
+    "episode": 2,
+    "sparse_reward": 80.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 1,
+    "episode": 3,
+    "sparse_reward": 120.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "asymmetric_advantages",
+    "seed": 2,
+    "ppo_position": 1,
+    "episode": 4,
+    "sparse_reward": 60.0,
+    "timesteps": 2004000,
+    "partner": "bc_train"
+  }
+]

@@ -1,0 +1,1002 @@
+[
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 0,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 1,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 2,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 3,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 4,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 5,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 6,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 7,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 8,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 9,
+    "sparse_reward": 0.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 10,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 11,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 12,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 13,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 14,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 15,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 16,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 17,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 18,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 19,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 20,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 21,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 22,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 23,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 24,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 25,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 26,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 27,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 28,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 29,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 30,
+    "sparse_reward": 20.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 31,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 32,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 33,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 34,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 35,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 36,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 37,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 38,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 39,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 40,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 41,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 42,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 43,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 44,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 45,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 46,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 47,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 48,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 49,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 0,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 1,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 2,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 3,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 4,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 5,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 6,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 7,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 8,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 9,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 10,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 11,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 12,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 13,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 14,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 15,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 16,
+    "sparse_reward": 20.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 17,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 18,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 19,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 20,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 21,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 22,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 23,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 24,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 25,
+    "sparse_reward": 20.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 26,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 27,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 28,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 29,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 30,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 31,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 32,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 33,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 34,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 35,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 36,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 37,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 38,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 39,
+    "sparse_reward": 60.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 40,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 41,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 42,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 43,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 44,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 45,
+    "sparse_reward": 40.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 46,
+    "sparse_reward": 80.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 47,
+    "sparse_reward": 100.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 48,
+    "sparse_reward": 120.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "coordination_ring",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 49,
+    "sparse_reward": 140.0,
+    "timesteps": 5004000,
+    "partner": "human_proxy"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "bundle_sha256": "bbbe17a829b1d729bcdd307cc71c55add8852d2f55dbba5534b5abfe4e0fb6c0",
+  "patch_sha256": "d460157189ba9eff69619b4080a7b5292e256f8d2ca50d8dc77dcefc2875ec77",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "target_steps": 5004000,
+  "layout": "counter_circuit_o_1order"
+}

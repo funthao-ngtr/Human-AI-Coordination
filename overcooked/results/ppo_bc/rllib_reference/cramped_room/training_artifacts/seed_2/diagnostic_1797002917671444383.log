@@ -1,0 +1,12 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING - PPO RLLib - No observers have been added to this run
+INFO - PPO RLLib - Running command 'main'
+INFO - PPO RLLib - Started
+Computing MotionPlanner to be saved in /kaggle/working/overcooked_ai_ppo_bc_5m/src/overcooked_ai_py/data/planners/cramped_room_mp.pkl
+It took 0.03709149360656738 seconds to create mp
+[PASS] checkpoint restored /kaggle/working/ppo_bc_cramped_room_5m_seeds_0_1_2_results/ppo_bc/rllib_reference_5m/cramped_room/seed_2/checkpoints/iter_000147_1797000700826979019/checkpoint_000147
+[PASS] evaluation diagnostic 10
+INFO - PPO RLLib - Result: {'average_sparse_reward': 156.0, 'average_total_reward': 0.0}
+INFO - PPO RLLib - Completed after 0:00:21

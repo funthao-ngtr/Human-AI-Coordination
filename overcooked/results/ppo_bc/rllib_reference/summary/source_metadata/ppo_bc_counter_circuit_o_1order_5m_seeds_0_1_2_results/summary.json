@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 0,
+    "status": "completed",
+    "iteration": 417,
+    "timesteps": 5004000,
+    "checkpoint": "checkpoints/iter_000417_1797013883448029631/checkpoint_000417",
+    "fingerprint": "91aacb00e89901e7578402649e261ad0685246f653ded96cad811f7959de6b24"
+  },
+  {
+    "seed": 1,
+    "status": "completed",
+    "iteration": 417,
+    "timesteps": 5004000,
+    "checkpoint": "checkpoints/iter_000417_1797024111787693764/checkpoint_000417",
+    "fingerprint": "51c6678934e0af0b051061753225973a906de4abd2df81c779da37e04432dde2"
+  },
+  {
+    "seed": 2,
+    "status": "completed",
+    "iteration": 417,
+    "timesteps": 5004000,
+    "checkpoint": "checkpoints/iter_000417_1797034021947793371/checkpoint_000417",
+    "fingerprint": "e5537c10f27a8975fe0458e2c6c25ad5ddf544f7fa31855a3f858d99173f70b8"
+  }
+]

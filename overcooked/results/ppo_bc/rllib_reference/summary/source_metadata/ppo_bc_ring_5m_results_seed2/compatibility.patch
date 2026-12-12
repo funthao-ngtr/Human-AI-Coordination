@@ -1,0 +1,101 @@
+diff --git a/src/human_aware_rl/imitation/behavior_cloning_tf2.py b/src/human_aware_rl/imitation/behavior_cloning_tf2.py
+index 5778dbc..e01bbef 100644
+--- a/src/human_aware_rl/imitation/behavior_cloning_tf2.py
++++ b/src/human_aware_rl/imitation/behavior_cloning_tf2.py
+@@ -300,7 +300,7 @@ def load_bc_model(model_dir, verbose=False):
+ 
+     # Load model from .keras file
+     model_path = os.path.join(model_dir, "model.keras")
+-    model = keras.models.load_model(model_path, custom_objects={"tf": tf})
++    model = keras.models.load_model(model_path, custom_objects={"tf": tf}, compile=False)
+ 
+     # Load metadata
+     with open(os.path.join(model_dir, "metadata.pickle"), "rb") as f:
+@@ -453,7 +453,16 @@ class BehaviorCloningPolicy(RllibPolicy):
+             assert "model_dir" in config, (
+                 "must specify model directory if model not specified"
+             )
+-            model, bc_params = load_bc_model(config["model_dir"])
++            frozen_path = os.path.join(config["model_dir"], "frozen_mlp.npz")
++            if not os.path.isfile(frozen_path):
++                raise FileNotFoundError(frozen_path)
++            with open(os.path.join(config["model_dir"], "metadata.pickle"), "rb") as f:
++                bc_params = pickle.load(f)
++            if bc_params["use_lstm"]:
++                raise ValueError("Frozen MLP adapter only supports feed-forward BC")
++            with np.load(frozen_path, allow_pickle=False) as data:
++                self._frozen_mlp = tuple(data["w%d" % i].copy() for i in range(6))
++            model = None
+ 
+         self._setup_shapes()
+ 
+@@ -561,12 +570,19 @@ class BehaviorCloningPolicy(RllibPolicy):
+         return []
+ 
+     def get_weights(self):
++        if hasattr(self, "_frozen_mlp"):
++            return {"w%d" % i: w.copy() for i,w in enumerate(self._frozen_mlp)}
+         """
+         No-op to keep rllib from breaking, won't be necessary in future rllib releases
+         """
+         pass
+ 
+     def set_weights(self, weights):
++        if hasattr(self, "_frozen_mlp"):
++            if weights is not None:
++                for i,w in enumerate(self._frozen_mlp):
++                    np.testing.assert_array_equal(w, weights["w%d" % i])
++            return
+         """
+         No-op to keep rllib from breaking
+         """
+@@ -579,6 +595,13 @@ class BehaviorCloningPolicy(RllibPolicy):
+         return {}
+ 
+     def _forward(self, obs_batch, state_batches):
++        if hasattr(self, "_frozen_mlp"):
++            x = np.asarray(obs_batch, dtype=np.float32)
++            for i in range(0, 6, 2):
++                x = x @ self._frozen_mlp[i] + self._frozen_mlp[i+1]
++                if i < 4:
++                    x = np.maximum(x, 0)
++            return x, []
+         if self.use_lstm:
+             obs_batch = np.expand_dims(obs_batch, 1)
+             seq_lens = np.ones(len(obs_batch))
+diff --git a/src/human_aware_rl/rllib/rllib.py b/src/human_aware_rl/rllib/rllib.py
+index f995f25..a41d2b0 100644
+--- a/src/human_aware_rl/rllib/rllib.py
++++ b/src/human_aware_rl/rllib/rllib.py
+@@ -171,8 +171,10 @@ class OvercookedMultiAgent(MultiAgentEnv):
+         self.reward_shaping_factor = reward_shaping_factor
+         self.reward_shaping_horizon = reward_shaping_horizon
+         self.use_phi = use_phi
+-        self.anneal_bc_factor(0)
+-        self._agent_ids = set(self.reset().keys())
++        self.anneal_bc_factor(int(os.environ.get("PPO_BC_RESUME_TIMESTEP", "0")))
++        self.anneal_reward_shaping_factor(int(os.environ.get("PPO_BC_RESUME_TIMESTEP", "0")))
++        self.reset()
++        self._agent_ids = {"ppo_0", "ppo_1", "bc_0", "bc_1"}
+         # fixes deprecation warnings
+         self._spaces_in_preferred_format = True
+ 
+@@ -276,8 +278,8 @@ class OvercookedMultiAgent(MultiAgentEnv):
+ 
+         # logically the action_space and the observation_space should be set along with the generated agents
+         # the agents are also randomized in each iteration if bc agents are allowed, which requires reestablishing the action & observation space
+-        self._setup_action_space(agents)
+-        self._setup_observation_space(agents)
++        self._setup_action_space({"ppo_0", "ppo_1", "bc_0", "bc_1"})
++        self._setup_observation_space({"ppo_0", "ppo_1", "bc_0", "bc_1"})
+         return agents
+ 
+     def _anneal(self, start_v, curr_t, end_t, end_v=0, start_t=0):
+@@ -474,6 +476,7 @@ class TrainingCallbacks(DefaultCallbacks):
+ 
+         # Store metrics where they will be visible to rllib for tensorboard logging
+         episode.custom_metrics["sparse_reward"] = tot_sparse_reward
++        episode.custom_metrics['bc_partner_episode'] = float(any(str(a).startswith('bc_') for a in episode.get_agents()))
+         episode.custom_metrics["shaped_reward"] = tot_shaped_reward
+ 
+         # Store per-agent game stats to rllib info dicts

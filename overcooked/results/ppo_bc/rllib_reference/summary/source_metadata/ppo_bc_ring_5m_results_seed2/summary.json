@@ -1,0 +1,10 @@
+[
+  {
+    "seed": 2,
+    "status": "completed",
+    "iteration": 417,
+    "timesteps": 5004000,
+    "checkpoint": "checkpoints/iter_000417_1796975636435164488/checkpoint_000417",
+    "fingerprint": "888ae3b48917dbfe11754d3ac599644f757c3ba6f8eccbb79adec59b80671967"
+  }
+]

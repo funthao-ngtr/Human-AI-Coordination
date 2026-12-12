@@ -1,0 +1,102 @@
+[
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 0,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 1,
+    "sparse_reward": 160.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 2,
+    "sparse_reward": 160.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 3,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 0,
+    "episode": 4,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 0,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 1,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 2,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 3,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  },
+  {
+    "method": "ppo_bc",
+    "layout": "cramped_room",
+    "seed": 1,
+    "ppo_position": 1,
+    "episode": 4,
+    "sparse_reward": 180.0,
+    "timesteps": 5004000,
+    "partner": "bc_train"
+  }
+]

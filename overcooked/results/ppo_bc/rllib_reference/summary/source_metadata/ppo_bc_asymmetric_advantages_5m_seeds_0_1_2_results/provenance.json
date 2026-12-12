@@ -1,0 +1,7 @@
+{
+  "bundle_sha256": "5696b0e679ca76281ee5e7b25b43010d35b7b1671dacdcc48475abce65dccde8",
+  "patch_sha256": "d460157189ba9eff69619b4080a7b5292e256f8d2ca50d8dc77dcefc2875ec77",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "target_steps": 5004000,
+  "layout": "asymmetric_advantages"
+}

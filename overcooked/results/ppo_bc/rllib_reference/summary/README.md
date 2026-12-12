@@ -1,0 +1,3 @@
+# PPO-BC training summary
+
+15 primary runs, five layouts, seeds 0–2, iteration 417 / 5,004,000 environment steps per run. `all_seed_summary.csv` and `layout_summary.csv` summarize training, not formal HProxy evaluation. `source_archives.csv` records original archive hashes; `source_archive_inventory.csv` records ZIP sizes and member counts. `training_artifact_sha256.csv` maps preserved run-level metrics, plots, diagnostics, logs and source metadata to original ZIP members. Formal evaluation is pending. Original large ZIPs, intermediate checkpoints, and Ray internal trial directories are retained outside Git, consistent with Self-play final-checkpoint export.

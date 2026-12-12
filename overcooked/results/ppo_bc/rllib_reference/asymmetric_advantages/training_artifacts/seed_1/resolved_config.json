@@ -1,0 +1,84 @@
+{
+  "method": "ppo_bc",
+  "profile": "rllib_reference_5m",
+  "layout": "asymmetric_advantages",
+  "seed": 1,
+  "workers": 2,
+  "batch_size": 12000,
+  "minibatch_size": 2000,
+  "iterations": 417,
+  "target_steps": 5004000,
+  "gpus": 1,
+  "bc_schedule": [
+    [
+      0,
+      0
+    ],
+    [
+      540000,
+      0
+    ],
+    [
+      3756000,
+      1
+    ],
+    [
+      5004000,
+      1
+    ]
+  ],
+  "bc_weights_sha256": "fbc97c1fe1fdd9793ff7211aec214b266002040c60eb0deb27e5483aa3293a2a",
+  "proxy_weights_sha256": "37e1be43c70af8e8a0d5681c97bbb8a956d5c753595f940d664c7ce4fc306538",
+  "old_dynamics": true,
+  "use_phi": false,
+  "shaping_horizon": 5000000,
+  "lr": 0.00021,
+  "lr_schedule": null,
+  "vf_loss_coeff": 0.022,
+  "entropy_coeff": 0.2,
+  "gamma": 0.964,
+  "gae_lambda": 0.5,
+  "clip_param": 0.229,
+  "grad_clip": 0.256,
+  "sgd_epochs": 8,
+  "model": {
+    "NUM_HIDDEN_LAYERS": 3,
+    "SIZE_HIDDEN_LAYERS": 64,
+    "NUM_FILTERS": 25,
+    "NUM_CONV_LAYERS": 3,
+    "use_lstm": false,
+    "D2RL": false
+  },
+  "rew_shaping_params": {
+    "PLACEMENT_IN_POT_REW": 3,
+    "DISH_PICKUP_REWARD": 3,
+    "SOUP_PICKUP_REWARD": 5,
+    "DISH_DISP_DISTANCE_REW": 0,
+    "POT_DISTANCE_REW": 0,
+    "SOUP_DISTANCE_REW": 0
+  },
+  "horizon": 400,
+  "group_reference": {
+    "profile": "rllib_reference",
+    "layout": "asymmetric_advantages",
+    "source_notebook": "ppo-selfplay-rllib-reference-5m-asymmetric_advantages.ipynb",
+    "group_commit": "fa535c1eea1df7299c7390e6d8681047c96f7f42",
+    "note": "Layout-specific explicit Self-play resolver values; shared PPO settings carried from completed Ring 5M baseline. BC schedule adapted by original PPO-BC make_schedule. Compare actual Self-play JSON if available."
+  },
+  "source_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "checkpoint_interval": 10,
+  "kl_coeff": 0.185,
+  "entropy_coeff_schedule": [
+    [
+      0,
+      0.2
+    ],
+    [
+      300000,
+      0.1
+    ]
+  ],
+  "team_shaping": false,
+  "bc_dir": "/kaggle/working/ppo_bc_asymmetric_advantages_5m_seeds_0_1_2_code/human_models/asymmetric_advantages/bc_train",
+  "proxy_dir": "/kaggle/working/ppo_bc_asymmetric_advantages_5m_seeds_0_1_2_code/human_models/asymmetric_advantages/human_proxy"
+}

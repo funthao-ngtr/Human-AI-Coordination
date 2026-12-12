@@ -1,0 +1,39 @@
+{
+  "layout": "forced_coordination",
+  "method": "ppo_bc",
+  "environment_steps": 5004000,
+  "formal_evaluation_status": "PENDING",
+  "note": "Training diagnostics use BC Train, not selected HProxy. Any original HProxy results are pilot only and must not be combined with formal results. No formal episodes generated here.",
+  "seeds": [
+    {
+      "training_seed": 0,
+      "final_bc_train_diagnostic": {
+        "episodes": 10,
+        "mean_sparse_reward": 50.0,
+        "sd_sparse_reward": 50.1109879279097,
+        "source": "overcooked/results/ppo_bc/rllib_reference/forced_coordination/training_artifacts/seed_0/diagnostic_05004000.json"
+      },
+      "legacy_hproxy_pilot": null
+    },
+    {
+      "training_seed": 1,
+      "final_bc_train_diagnostic": {
+        "episodes": 10,
+        "mean_sparse_reward": 46.0,
+        "sd_sparse_reward": 49.93328882953068,
+        "source": "overcooked/results/ppo_bc/rllib_reference/forced_coordination/training_artifacts/seed_1/diagnostic_05004000.json"
+      },
+      "legacy_hproxy_pilot": null
+    },
+    {
+      "training_seed": 2,
+      "final_bc_train_diagnostic": {
+        "episodes": 10,
+        "mean_sparse_reward": 36.0,
+        "sd_sparse_reward": 45.01851470969102,
+        "source": "overcooked/results/ppo_bc/rllib_reference/forced_coordination/training_artifacts/seed_2/diagnostic_05004000.json"
+      },
+      "legacy_hproxy_pilot": null
+    }
+  ]
+}

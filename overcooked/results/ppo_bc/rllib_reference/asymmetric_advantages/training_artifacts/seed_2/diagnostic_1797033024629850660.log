@@ -1,0 +1,10 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING - PPO RLLib - No observers have been added to this run
+INFO - PPO RLLib - Running command 'main'
+INFO - PPO RLLib - Started
+[PASS] checkpoint restored /kaggle/working/ppo_bc_asymmetric_advantages_5m_seeds_0_1_2_results/ppo_bc/rllib_reference_5m/asymmetric_advantages/seed_2/checkpoints/iter_000417_1797033021152123844/checkpoint_000417
+[PASS] evaluation diagnostic 10
+INFO - PPO RLLib - Result: {'average_sparse_reward': 180.0, 'average_total_reward': 0.0}
+INFO - PPO RLLib - Completed after 0:00:22
