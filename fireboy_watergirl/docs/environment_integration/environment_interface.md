@@ -1,6 +1,6 @@
 # Task 5.2 — Environment interface and integration status
 
-Cập nhật 11/12/2026. **Native environment PASS WITH LIMITATIONS; Self-play integration demonstrated in exploratory runs; BC/data parity pending.**
+Cập nhật 12/12/2026. **Native environment và collector source contract verified; formal training/evaluation integration partial.**
 
 ## API contract
 Import from environment.env import FireWaterEnv (not legacy). reset(seed, options) returns observation dictionary and info. step([fire, water]) returns observation, shared scalar reward, terminated, truncated, info. One joint action is one physics tick; two agent transitions for shared-policy rollout. Team return counted once, not sum of duplicated agent rewards.
@@ -27,16 +27,38 @@ python -m pip install -r configs/gymnasium_environment/requirements-environment.
 python scripts/environment_validation/native_verify.py
 ```
 
-## Cross-pipeline consistency gate (not yet certified)
-| Check | Status | Acceptance |
-|---|---|---|
-| Native reset/step/termination | PASS WITH LIMITATIONS | Existing Task 3 report |
-| Self-play joint rollout | Exploratory smoke reported PASS | Archive exact source, config, logs and checkpoint evidence |
-| Human logger action IDs and timing | Pending | Compare logger schema and ticks with actions.py; verify paired action alignment |
-| Human observation -> BC features | Pending | Compare encoder order, dtype, normalization and role IDs; verify offline vs online feature equality |
-| GUI vs headless physics | Pending | Replay matched input sequences; compare positions, collisions, jump, controls, hazard and terminal outcomes |
-| BC/HProxy checkpoint runtime | Pending | Load checkpoints and execute both roles; verify action mapping, finite outputs and frozen BC weights |
-| Training vs evaluation | Partial | Match env version, max steps, task reward and action semantics; report deterministic/stochastic modes |
-| Reward freeze | Task 5.3 pending | Keep original metric distinct from shaping, same reward for SP and PPO-BC |
 
-Limits: progress fallback zero in base env; V3 hard maps lack gray gem; retry action absent; detector coverage conservative; GUI parity not proven. Keep train levels 1–8 and held-out test 9–10; no scripted test trace in training/tuning. PPO-BC audit deferred until teammate finishes. No claim Task 5.2 fully accepted.
+## Cross-pipeline source audit
+
+Nguồn snapshot 270c258d04cd2351729b9b049b30863b345856ac. Collector chính là [collect_human_data.py](../../collect_human_data.py), không phải legacy sparse logger. Collector import FireWaterEnv, reset với MAX_STEPS=3600, tạo joint action fire/water bằng key_action, gọi env.step rồi EpisodeRecorder.record. Render đọc state từ chính env. Do đó shared physics giữa collector hiện tại và native environment được xác nhận ở source; chưa chứng minh deployed build và dataset thực tế cùng revision, cũng không khẳng định legacy GUI parity.
+
+| Check | Evidence | Status |
+|---|---|---|
+| Observation | observations.py: Dict fire/water float32 (1952,), role index 0/1; collection.py OBS_SIZE=1952, checks finite and role | source match |
+| Action | actions.py MultiDiscrete([6,6]); collector key_action + tests/test_human_data_collection.py six IDs and cancellation | source match |
+| Timing | collector one env.step then record each tick; recorder checks state.step=count+1 | source match |
+| BC alignment | header initial observation, transition t contains action and next_observation | contract defined; loader supplied below |
+| Reward | env returns shared float; recorder accumulates once; info contains component breakdown | source match |
+| Termination | mechanics: success both correct exits/no death; any death terminal; horizon truncated only if not terminal | source match; existing native tests |
+| Reset | env rebuilds level, players, reward and tracker | existing native tests |
+| Simultaneous action | two actions collected before movement, fire/water processed in fixed order then controls/lifts/doors/hazards | joint tick, not mathematical simultaneous integration |
+| Native tests | native_summary.json checker 10/10, replay 10/10, smoke 30/30; historical report 67 tests | existing evidence, not rerun |
+| Human data | per-tick firewater-hh-v2, validator checks schema and transition sequence | source match; cleaned real data not audited here |
+| SP / PPO-BC trainer | training folders only .gitkeep in snapshot | runtime not verified |
+| Evaluation | evaluation folder only .gitkeep | runtime not verified |
+| Reward freeze | base v3 zero route progress, hard maps no gray gems | unresolved protocol decision |
+
+## BC dataset contract
+Use exported gzip JSONL, not legacy sparse event snapshots. For each valid episode, read initial observation from header; for each transition use preceding obs for each role and corresponding joint action index, then replace obs with next_observation. No off-by-one. Convert float32, validate length/role/finite, label int64 0–5. Split by pair before flattening, not random ticks; levels 9–10 held out for evaluation, no fit/tuning; separate BC and HProxy training groups, no episode overlap. Exclude invalid/practice; timeout inclusion is explicit dataset policy, do not silently delete. The supplied reference loader is a contract utility, not a trained BC model.
+
+## PPO and evaluation contract
+Use canonical FireWaterEnv for both methods and evaluator, same level/reward/horizon/version; preserve role index, action order and stochastic mode documentation. One joint tick one environment step. SP shared policy samples both; PPO-BC routes frozen BC partner at reset and excludes BC from PPO update. Timeout bootstrap from final observation but no GAE across reset; success/death bootstrap zero. Reward summed once, no duplicated team return. Save per-role results and partner assignment. No test traces or held-out levels in tuning.
+
+## Verification and acceptance
+Run the existing native verification plus new interface tests from fireboy_watergirl (dependencies required):
+```bash
+python -m pip install -r configs/gymnasium_environment/requirements-environment.txt
+python -m pytest -q tests/test_environment.py tests/test_human_data_collection.py tests/test_policy_interface.py
+python scripts/environment_validation/native_verify.py
+```
+New tests are committed but not executed in this audit: execution container cannot resolve GitHub and lacks Gymnasium/Pygame. No fabricated PASS. Need actual cleaned dataset build/replay checks and SP/PPO-BC rollout/update/restore and evaluator smoke with same config before full 5.2 acceptance. The existing environment contract is ready for integration; training and evaluation readiness are not synonymous with executed pipeline parity.
