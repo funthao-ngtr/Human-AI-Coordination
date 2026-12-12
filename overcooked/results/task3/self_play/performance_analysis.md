@@ -1,0 +1,5 @@
+# Self-play — Task 3
+
+15 primary runs completed at 417 iterations / 5,004,000 environment steps. 264 observed milestone rows are committed; full raw logs are in original archives, inaccessible for this audit. No interpolation or fabricated rows. Shaped episode reward is blank wherever not present in the source. The existing executed notebooks already contain per-layout full-resolution curves (mean ± sample SD); preserve those and use the milestone summary only for consolidated visualization. [Original notebooks](../../../notebooks/self_play/rllib_reference/).
+
+Recomputed all 4,500 formal raw episodes: 3,000 HProxy and 1,500 symmetric PPO/PPO. Existing per-position layout means and sample SD match. Both player orders are combined within each seed before between-seed statistics. All episode lengths 400 and reward = 20 × soups. Counter Circuit seed 2 retained, supplemental seed 3 excluded. Seed-level and pooled episode-level dispersion are distinct. See [shared comparison](../comparison/performance_analysis.md).
