@@ -22,7 +22,6 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 - 5.1 method transfer design audit complete for SP/BC/PPO-BC: [reuse matrix](../fireboy_watergirl/docs/method_transfer/overcooked_to_fwg_comparison.md); runtime parity not claimed.
 - 5.2 integration partial: [interface](../fireboy_watergirl/docs/environment_integration/environment_interface.md); Windows environment, collector and BC adapter tests PASS (69 passed, 2 Box-bound warnings, 18.99s; user-reported). Actual cleaned data and trainer/evaluator smoke remain pending.
 - 5.3 preliminary V1 archived: 59 completed runs, 11,547,632 training environment steps (23,095,264 agent steps), excluding evaluations and G1 technical verification. [Corrected experiment log](../fireboy_watergirl/results/preliminary_v1/EXPERIMENT_LOG.md). Stable Level 1 success not established; reward not frozen.
-- Research-based V2 diagnosis in progress: [diagnostic plan and supplied preliminary evidence](../fireboy_watergirl/docs/method_transfer/research_diagnosis_v2.md). Simplified single-agent relative-observation result is promising, native parity and multi-seed validation pending. G5/G6 completed outputs not supplied. Formal FWG SP/PPO-BC training pending.
 - No change to game code, human dataset or Overcooked results in this update. Original experiment ZIPs/checkpoints remain external.
 
 ## Repository cleanup
