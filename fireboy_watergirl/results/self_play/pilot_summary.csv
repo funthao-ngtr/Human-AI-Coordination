@@ -1,0 +1,39 @@
+version,run,level,seed,action_repeat,physics_ticks,mode,episodes,success,death,timeout,success_rate,note
+V2,S1,jump,0,4,500163,greedy,200,0,0,200,0.0000,proxy diagnostic
+V2,S1,jump,0,4,500163,stochastic,200,0,0,200,0.0000,proxy diagnostic
+V2,S4,jump,0,4,500191,greedy,200,200,0,0,1.0000,proxy diagnostic
+V2,S4,jump,0,4,500191,stochastic,200,186,14,0,0.9300,proxy diagnostic
+V2,L0,level1,0,1,2000000,greedy,200,0,200,0,0.0000,proxy Level-1 pilot
+V2,L0,level1,0,1,2000000,stochastic,200,169,31,0,0.8450,proxy Level-1 pilot
+V2,L1,level1,0,4,2000074,greedy,200,200,0,0,1.0000,proxy Level-1 pilot
+V2,L1,level1,0,4,2000074,stochastic,200,193,7,0,0.9650,proxy Level-1 pilot
+V2,L2,level1,0,8,2000253,greedy,200,0,200,0,0.0000,proxy Level-1 pilot
+V2,L2,level1,0,8,2000253,stochastic,200,52,148,0,0.2600,proxy Level-1 pilot
+V2,L3,level1,0,8,2000461,greedy,200,0,200,0,0.0000,proxy Level-1 pilot
+V2,L3,level1,0,8,2000461,stochastic,200,7,193,0,0.0350,proxy Level-1 pilot
+V2.1,seed0,level1,0,4,2000074,greedy,200,200,0,0,1.0000,proxy
+V2.1,seed0,level1,0,4,2000074,stochastic,200,193,7,0,0.9650,proxy
+V2.1,seed0,level1,0,4,2000074,greedy,100,100,0,0,1.0000,native
+V2.1,seed0,level1,0,4,2000074,stochastic,100,97,3,0,0.9700,native
+V2.1,seed1,level1,1,4,2000237,greedy,200,200,0,0,1.0000,proxy
+V2.1,seed1,level1,1,4,2000237,stochastic,200,199,1,0,0.9950,proxy
+V2.1,seed1,level1,1,4,2000237,greedy,100,100,0,0,1.0000,native
+V2.1,seed1,level1,1,4,2000237,stochastic,100,99,1,0,0.9900,native
+V2.1,seed2,level1,2,4,2000103,greedy,200,200,0,0,1.0000,proxy
+V2.1,seed2,level1,2,4,2000103,stochastic,200,194,6,0,0.9700,proxy
+V2.1,seed2,level1,2,4,2000103,greedy,100,100,0,0,1.0000,native
+V2.1,seed2,level1,2,4,2000103,stochastic,100,99,1,0,0.9900,native
+V2.2,general,level1,0,4,2000193,greedy,100,100,0,0,1.0000,native PPO
+V2.2,general,level1,0,4,2000193,stochastic,100,80,20,0,0.8000,native PPO
+V2.2,l1,level1,0,4,2000074,greedy,100,100,0,0,1.0000,native PPO
+V2.2,l1,level1,0,4,2000074,stochastic,100,97,3,0,0.9700,native PPO
+V2.3,level01,level1,0,4,5000131,greedy,100,100,0,0,1.0000,native multi-layout pilot
+V2.3,level01,level1,0,4,5000131,stochastic,100,100,0,0,1.0000,native multi-layout pilot
+V2.3,level02,level2,0,4,5000229,greedy,100,100,0,0,1.0000,native multi-layout pilot
+V2.3,level02,level2,0,4,5000229,stochastic,100,97,3,0,0.9700,native multi-layout pilot
+V2.3,level03,level3,0,4,5000145,greedy,100,100,0,0,1.0000,native multi-layout pilot
+V2.3,level03,level3,0,4,5000145,stochastic,100,100,0,0,1.0000,native multi-layout pilot
+V2.3,level05,level5,0,4,5000192,greedy,100,0,0,100,0.0000,native multi-layout pilot
+V2.3,level05,level5,0,4,5000192,stochastic,100,0,0,100,0.0000,native multi-layout pilot
+V2.3,level07,level7,0,4,5000192,greedy,100,0,0,100,0.0000,native multi-layout pilot
+V2.3,level07,level7,0,4,5000192,stochastic,100,0,0,100,0.0000,native multi-layout pilot
