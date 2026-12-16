@@ -1,0 +1,20 @@
+# Fireboy & Watergirl — Method-transfer pilot experiments
+
+Phần nghiên cứu thích nghi PPO trước formal training, tổ chức theo **bốn câu hỏi nghiên cứu**, không chia theo các phiên bản V1/V2. Giữ các nguyên lý self-play và PPO, thay observation, reward, temporal interface và cấu hình cần thiết cho game platformer; không tuyên bố exact numerical parity với RLlib.
+
+![Transfer flow](transfer_flow.png)
+
+| Phase | Câu hỏi nghiên cứu | Bằng chứng chính |
+|---|---|---|
+| [01 Initial transfer](01_initial_transfer/) | Chuyển giao ban đầu có học được kỹ năng không? | 59 runs; L1 không thành công ổn định |
+| [02 Platformer adaptation](02_platformer_adaptation/) | Relative observation/action repeat và native integration | Diagnostic 0→93%; native eval qua 3 seed 98.33%; native L1–L3 học được |
+| [03 Cooperation shaping](03_cooperation_shaping/) | Làm sao thúc đẩy phối hợp button/lever/door/lift? | L7 lift milestone 95%; H1 L5 stochastic 98% nhưng L1 0% |
+| [04 Integrated final pilot](04_integrated_final_pilot/) | Một reward thống nhất kết hợp navigation và cooperation? | H1N repeat 2 L1 100% seed 0; **Final Pilot L1–L8 pending** |
+
+- [Literature and method-transfer provenance](references.md).
+- [Archive manifest](artifact_manifest.csv): SHA-256 và file gốc, lưu ngoài Git; không ghi nhận các archive/checkpoint là đã upload.
+- [Method transfer reuse matrix](../../docs/method_transfer/overcooked_to_fwg_comparison.md).
+- [Previous repository snapshot ](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/ca83d99728ed858bb57b45d25044384ac5aaa057/fireboy_watergirl): log chi tiết và các thư mục cũ được giữ trong lịch sử Git; không rewrite history. ID thực nghiệm/filename cũ có thể xuất hiện trong dữ liệu nguồn và embedded code để không phá khả năng tái lập.
+- Không chứa human demonstration data, model binaries, full ZIP, trùng raw trajectories hoặc optional smoke logs. Formal SP/PPO-BC training/results tách biệt tại training/ và results/.
+
+**Chưa freeze reward**; không đồng nhất pilot với official training hoặc human-AI evaluation. Level 9–10 được loại khỏi pilot training.

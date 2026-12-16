@@ -1,0 +1,774 @@
+{
+  "native_parity": {
+    "status": "PASS",
+    "ticks_compared": 22208,
+    "episode_outcomes": {
+      "success": 3,
+      "death": 1,
+      "timeout": 12
+    },
+    "max_reward_error": 7.105427357601002e-15,
+    "max_observation_error": 0.0,
+    "scope": "Level 1 only: physics, termination, 18-d observation, V2 reward, event counts, repeat aggregation; original legacy reward separately preserved"
+  },
+  "general_gate": [
+    {
+      "level": 1,
+      "split": "train",
+      "name": "Basic Navigation",
+      "objects": {
+        "platforms": 0,
+        "hazards": 2,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 2,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 2,
+      "split": "train",
+      "name": "Independent Routes",
+      "objects": {
+        "platforms": 3,
+        "hazards": 3,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 5,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 3,
+      "split": "train",
+      "name": "Mirror Chambers",
+      "objects": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 2,
+        "doors": 2,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 2,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 4,
+      "split": "train",
+      "name": "Reservoir Split",
+      "objects": {
+        "platforms": 0,
+        "hazards": 2,
+        "buttons": 0,
+        "levers": 2,
+        "doors": 1,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 2,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 140,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 5,
+      "split": "train",
+      "name": "Reference Temple I - Relay",
+      "objects": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 2,
+        "levers": 0,
+        "doors": 1,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 2,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 6,
+      "split": "train",
+      "name": "Loopback Temple",
+      "objects": {
+        "platforms": 6,
+        "hazards": 3,
+        "buttons": 2,
+        "levers": 1,
+        "doors": 2,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 7,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 7,
+      "split": "train",
+      "name": "Central Lift",
+      "objects": {
+        "platforms": 4,
+        "hazards": 2,
+        "buttons": 2,
+        "levers": 2,
+        "doors": 1,
+        "elevators": 1,
+        "crates": 0,
+        "flowers": 3,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 8,
+      "split": "train",
+      "name": "Team Synchronization",
+      "objects": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 3,
+        "doors": 2,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 2,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "PASS_SMOKE",
+      "ticks": 240,
+      "observation_dim": 664,
+      "done": true
+    },
+    {
+      "level": 9,
+      "split": "test",
+      "name": "Color Network",
+      "objects": {
+        "platforms": 6,
+        "hazards": 3,
+        "buttons": 2,
+        "levers": 2,
+        "doors": 3,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 7,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "METADATA_ONLY_HELD_OUT"
+    },
+    {
+      "level": 10,
+      "split": "test",
+      "name": "Supreme Cross Temple",
+      "objects": {
+        "platforms": 6,
+        "hazards": 3,
+        "buttons": 2,
+        "levers": 4,
+        "doors": 2,
+        "elevators": 1,
+        "crates": 0,
+        "flowers": 6,
+        "goals": 2
+      },
+      "truncated_slots": {
+        "platforms": 0,
+        "hazards": 0,
+        "buttons": 0,
+        "levers": 0,
+        "doors": 0,
+        "elevators": 0,
+        "crates": 0,
+        "flowers": 0,
+        "goals": 0
+      },
+      "status": "METADATA_ONLY_HELD_OUT"
+    }
+  ],
+  "representative_replay": [
+    {
+      "level": 1,
+      "scripted_ticks": 410,
+      "native_ticks": 410,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [],
+      "milestones": [],
+      "crossings": [
+        [
+          "fire",
+          0
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 3.7399999999999642,
+        "cross": 6.0,
+        "exit": 6.0,
+        "interaction": 0.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 2,
+      "scripted_ticks": 320,
+      "native_ticks": 320,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [],
+      "milestones": [],
+      "crossings": [],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 0.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 3,
+      "scripted_ticks": 197,
+      "native_ticks": 197,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "levers:L6_LEFT",
+        "levers:L6_RIGHT"
+      ],
+      "milestones": [
+        "door:L6_LEFT_GATE",
+        "door:L6_RIGHT_GATE"
+      ],
+      "crossings": [],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 4,
+      "scripted_ticks": 406,
+      "native_ticks": 406,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "levers:L8_FIRE",
+        "levers:L8_WATER"
+      ],
+      "milestones": [
+        "door:L8_GATE"
+      ],
+      "crossings": [
+        [
+          "fire",
+          1
+        ],
+        [
+          "water",
+          0
+        ]
+      ],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 6.0,
+        "exit": 6.0,
+        "interaction": 1.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 5,
+      "scripted_ticks": 441,
+      "native_ticks": 441,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE"
+      ],
+      "milestones": [
+        "door:REF1_GATE"
+      ],
+      "crossings": [],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 6,
+      "scripted_ticks": 2449,
+      "native_ticks": 2449,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "buttons:L7_POST",
+        "buttons:L7_PRE",
+        "levers:L7_TOP"
+      ],
+      "milestones": [
+        "door:L7_FINAL",
+        "door:L7_MID_GATE"
+      ],
+      "crossings": [
+        [
+          "fire",
+          0
+        ],
+        [
+          "fire",
+          2
+        ],
+        [
+          "water",
+          1
+        ],
+        [
+          "water",
+          2
+        ]
+      ],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 12.0,
+        "exit": 6.0,
+        "interaction": 3.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 7,
+      "scripted_ticks": 1400,
+      "native_ticks": 1400,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "buttons:L11_POST",
+        "buttons:L11_PRE",
+        "levers:L11_LIFT_HIGH",
+        "levers:L11_LIFT_LOW"
+      ],
+      "milestones": [
+        "door:L11_TOP_GATE",
+        "lift:L11_ELEVATOR"
+      ],
+      "crossings": [
+        [
+          "fire",
+          0
+        ]
+      ],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0
+      },
+      "status": "PASS"
+    },
+    {
+      "level": 8,
+      "scripted_ticks": 539,
+      "native_ticks": 539,
+      "success": true,
+      "death": false,
+      "repeat": 1,
+      "controls": [
+        "levers:L15_FIRE",
+        "levers:L15_TEAM",
+        "levers:L15_WATER"
+      ],
+      "milestones": [
+        "door:L15_FINAL_GATE",
+        "door:L15_GATE2"
+      ],
+      "crossings": [],
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0
+      },
+      "status": "PASS"
+    }
+  ],
+  "repeat_projection": [
+    {
+      "level": 1,
+      "method": "first",
+      "repeat": 4,
+      "ticks": 51,
+      "success": false,
+      "death": true,
+      "done": true,
+      "controls": [],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 1,
+      "method": "majority",
+      "repeat": 4,
+      "ticks": 47,
+      "success": false,
+      "death": true,
+      "done": true,
+      "controls": [],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 2,
+      "method": "first",
+      "repeat": 4,
+      "ticks": 320,
+      "success": false,
+      "death": false,
+      "done": false,
+      "controls": [],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 2,
+      "method": "majority",
+      "repeat": 4,
+      "ticks": 145,
+      "success": false,
+      "death": true,
+      "done": true,
+      "controls": [],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 3,
+      "method": "first",
+      "repeat": 4,
+      "ticks": 200,
+      "success": false,
+      "death": false,
+      "done": false,
+      "controls": [
+        "levers:L6_LEFT",
+        "levers:L6_RIGHT"
+      ],
+      "milestones": [
+        "door:L6_LEFT_GATE",
+        "door:L6_RIGHT_GATE"
+      ],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 3,
+      "method": "majority",
+      "repeat": 4,
+      "ticks": 194,
+      "success": true,
+      "death": false,
+      "done": true,
+      "controls": [
+        "levers:L6_LEFT",
+        "levers:L6_RIGHT"
+      ],
+      "milestones": [
+        "door:L6_LEFT_GATE",
+        "door:L6_RIGHT_GATE"
+      ],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 5,
+      "method": "first",
+      "repeat": 4,
+      "ticks": 441,
+      "success": true,
+      "death": false,
+      "done": true,
+      "controls": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE"
+      ],
+      "milestones": [
+        "door:REF1_GATE"
+      ],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 5,
+      "method": "majority",
+      "repeat": 4,
+      "ticks": 444,
+      "success": false,
+      "death": false,
+      "done": false,
+      "controls": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE"
+      ],
+      "milestones": [
+        "door:REF1_GATE"
+      ],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 7,
+      "method": "first",
+      "repeat": 4,
+      "ticks": 1400,
+      "success": false,
+      "death": false,
+      "done": false,
+      "controls": [
+        "levers:L11_LIFT_LOW"
+      ],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    },
+    {
+      "level": 7,
+      "method": "majority",
+      "repeat": 4,
+      "ticks": 1400,
+      "success": false,
+      "death": false,
+      "done": false,
+      "controls": [
+        "levers:L11_LIFT_LOW"
+      ],
+      "milestones": [],
+      "note": "Nonblocking projected repeat-1 solution; failure does not establish repeat-4 infeasibility. Never used for PPO."
+    }
+  ],
+  "screen": {
+    "version": "V2.3",
+    "status": "NEEDS_DIAGNOSIS",
+    "levels": [
+      {
+        "level": 1,
+        "seed": 0,
+        "ticks": 5000131,
+        "greedy": 1.0,
+        "stochastic": 1.0,
+        "death": 0.0,
+        "timeout": 0.0,
+        "screen_pass": true
+      },
+      {
+        "level": 2,
+        "seed": 0,
+        "ticks": 5000229,
+        "greedy": 1.0,
+        "stochastic": 0.97,
+        "death": 0.03,
+        "timeout": 0.0,
+        "screen_pass": true
+      },
+      {
+        "level": 3,
+        "seed": 0,
+        "ticks": 5000145,
+        "greedy": 1.0,
+        "stochastic": 1.0,
+        "death": 0.0,
+        "timeout": 0.0,
+        "screen_pass": true
+      },
+      {
+        "level": 5,
+        "seed": 0,
+        "ticks": 5000192,
+        "greedy": 0.0,
+        "stochastic": 0.0,
+        "death": 0.0,
+        "timeout": 1.0,
+        "screen_pass": false
+      },
+      {
+        "level": 7,
+        "seed": 0,
+        "ticks": 5000192,
+        "greedy": 0.0,
+        "stochastic": 0.0,
+        "death": 0.0,
+        "timeout": 1.0,
+        "screen_pass": false
+      }
+    ],
+    "requested_levels": [
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "missing_representative_levels": [],
+    "final_configuration_frozen": false,
+    "reason": "Single seed screening only. No automatic extension or seed confirmation. Inspect failed layouts before V2.4."
+  }
+}

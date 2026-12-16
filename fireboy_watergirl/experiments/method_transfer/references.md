@@ -1,6 +1,6 @@
-# V2.4 sources and provenance
+# Literature and method-transfer provenance
 
-This document preserves the sources and provenance notes bundled with the V2.4 cooperation-refinement implementation.
+Sources already consulted for the diagnostic and cooperation pilots. Original study techniques are motivation, not claims of implementation equivalence. Historical experiment labels in citations identify artifact provenance only.
 
 1. Carroll, M., Shah, R., Ho, M. K., Griffiths, T., Seshia, S., Abbeel, P., & Dragan, A. (2019). On the Utility of Learning about Humans for Human-AI Coordination. NeurIPS 32. https://papers.nips.cc/paper/2019/hash/f5b1b89d98b7286673128a5fb112cb9a-Abstract.html — research basis for self-play and human-aware coordination; this FWG pilot is not a reproduction of the paper's results.
 2. Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017). Proximal Policy Optimization Algorithms. arXiv:1707.06347. https://arxiv.org/abs/1707.06347 — clipped PPO objective.
@@ -13,13 +13,6 @@ This document preserves the sources and provenance notes bundled with the V2.4 c
 9. Ng, A. Y., Harada, D., & Russell, S. J. (1999). Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping. ICML, pp. 278–287. https://people.eecs.berkeley.edu/~pabbeel/cs287-fa09/readings/NgHaradaRussell-shaping-ICML1999.pdf — distinguishes heuristic distance/subgoal rewards from discount-consistent potential-based shaping. V2.4 uses bounded history-dependent high-watermark shaping rather than gamma*Phi(s')-Phi(s); no policy-invariance guarantee is claimed.
 10. Devlin, S., & Kudenko, D. (2016). Plan-based reward shaping for multi-agent reinforcement learning. The Knowledge Engineering Review, 31(1), 44–58. https://doi.org/10.1017/S0269888915000181 — motivates subgoal/joint-task signals for sparse multi-agent rewards. V2.4 does not implement STRIPS planning or the paper's potential-generation algorithm; weights and stage definitions are original pilot choices.
 
-## V2.4 project provenance
 
-- User-provided V2.3 results archive: summary.csv, Level 5 and Level 7 result records, and native_v2.py/run_v2_3.py. C0 reuses these baseline records in baseline_v2_3.json.
-- Pinned native repository, game/levels/level_05.json and game/levels/level_07.json: Level 5 front/back plates and OR-linked gate; Level 7 low/high levers, lift, upper platform/stair and top relay. Stage geometry and control IDs follow these level definitions.
-- V2.3 only screens five representative layouts with seed 0. Repeat-4 trace projection is a nonblocking feasibility diagnostic, not training data or proof of infeasibility.
-- All V2.4 results are still unmeasured. Local synthetic validation is not native engine or learnability evidence.
-
-## Reporting guidance
-
-Separate literature motivation, repository-derived facts and project-specific pilot results. The cited papers do not validate V2.4 reward weights or geometry heuristics.
+## Interpretation
+H1/H1N are project-specific adaptations. Discounted potential component and signed navigation heuristic are distinct; no policy-invariance or cross-layout guarantee is claimed. See the [reuse matrix](../../docs/method_transfer/overcooked_to_fwg_comparison.md).

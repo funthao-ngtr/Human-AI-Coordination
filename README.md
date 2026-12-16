@@ -10,7 +10,7 @@
 | Training/evaluation metrics và biểu đồ | [Task 3: SP / PPO-BC / BC / comparison](overcooked/results/performance_analysis/) |
 | Paper comparison | [Task 4](overcooked/reports/paper_comparison/) |
 | Stability và kết luận tái hiện | [Task 5](overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md) |
-| Fireboy & Watergirl | [Project README](fireboy_watergirl/README.md) |
+| Fireboy & Watergirl | [Project README](fireboy_watergirl/README.md) · [4-phase pilot experiments](fireboy_watergirl/experiments/method_transfer/README.md) |
 | Roadmap, status, evaluation protocol | [Roadmap](docs/project_roadmap.md) · [Status](docs/project_status.md) · [Protocol](docs/evaluation_protocol.md) |
 
 **Overcooked status (12/12/2026):** SP và PPO-BC đã hoàn thành 15 primary runs mỗi phương pháp (5 layouts × 3 seeds, 5.004M steps/seed). BC 5 models. Formal evaluation SP 4500, PPO-BC 3000, BC 1000 episodes theo artifact. Task 3–5 và implementation comparison đã lập báo cáo; còn giới hạn audit raw SP training logs, raw BC evaluation, exact parity và HProxy selection. Tái hiện một phần có điều chỉnh, không phải exact replication.

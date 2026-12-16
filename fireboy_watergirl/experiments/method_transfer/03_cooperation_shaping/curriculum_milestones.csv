@@ -1,0 +1,9 @@
+case,seed,mode,episodes,gamma,lambda_tick,repeat,curriculum,policy_ticks,prefix_ticks,native_ticks,success_rate,death_rate,timeout_rate,middle_platform:fire,middle_platform:water,both_middle,high_lever_active,stair_platform:fire,stair_platform:water,top_platform:fire,top_platform:water,both_top,past_gate:fire,past_gate:water,both_past_gate,both_goals_ever
+B0,0,greedy,50,0.995,0.95,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+B0,0,stochastic,50,0.995,0.95,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.06,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+G1,0,greedy,50,0.999,0.95,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+G1,0,stochastic,50,0.999,0.95,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+G2,0,greedy,50,0.999,0.99,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+G2,0,stochastic,50,0.999,0.99,2,False,2000000,0,2000000,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+R1,0,greedy,50,0.999,0.99,2,True,2000106,463650,2463756,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+R1,0,stochastic,50,0.999,0.99,2,True,2000106,463650,2463756,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,636 @@
+{
+  "targeted": [
+    {
+      "level": 5,
+      "variant": "C1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 1.0,
+        "subgoal_progress": 0.0
+      },
+      "events": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE"
+      ]
+    },
+    {
+      "level": 5,
+      "variant": "C2",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 5.456250000000034
+      },
+      "events": [
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 5,
+      "variant": "C3",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 1.0,
+        "subgoal_progress": 5.456250000000034
+      },
+      "events": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "C1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 2.0,
+        "subgoal_progress": 0.0
+      },
+      "events": [
+        "buttons:L11_POST",
+        "buttons:L11_PRE",
+        "levers:L11_LIFT_HIGH",
+        "levers:L11_LIFT_LOW"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "C2",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 13.873000000000031
+      },
+      "events": [
+        "lift.board.fire",
+        "lift.board.water",
+        "lift.high_control",
+        "lift.stair.fire",
+        "lift.stair.water",
+        "lift.top.fire",
+        "lift.top.water",
+        "lift.upper.fire",
+        "lift.upper.water",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "C3",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 2.0,
+        "subgoal_progress": 13.873000000000031
+      },
+      "events": [
+        "buttons:L11_POST",
+        "buttons:L11_PRE",
+        "levers:L11_LIFT_HIGH",
+        "levers:L11_LIFT_LOW",
+        "lift.board.fire",
+        "lift.board.water",
+        "lift.high_control",
+        "lift.stair.fire",
+        "lift.stair.water",
+        "lift.top.fire",
+        "lift.top.water",
+        "lift.upper.fire",
+        "lift.upper.water",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "level": 5,
+      "variant": "C0",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 0.0
+      },
+      "events": []
+    },
+    {
+      "level": 5,
+      "variant": "C1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 1.0,
+        "subgoal_progress": 0.0
+      },
+      "events": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE"
+      ]
+    },
+    {
+      "level": 5,
+      "variant": "C2",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 5.456250000000034
+      },
+      "events": [
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 5,
+      "variant": "C3",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 1.0,
+        "subgoal_progress": 5.456250000000034
+      },
+      "events": [
+        "buttons:REF1_BACK_PLATE",
+        "buttons:REF1_FRONT_PLATE",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 5,
+      "variant": "P1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -7.552819318181827
+      },
+      "events": []
+    },
+    {
+      "level": 7,
+      "variant": "C0",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 0.0
+      },
+      "events": []
+    },
+    {
+      "level": 7,
+      "variant": "C1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 2.0,
+        "subgoal_progress": 0.0
+      },
+      "events": [
+        "buttons:L11_POST",
+        "buttons:L11_PRE",
+        "levers:L11_LIFT_HIGH",
+        "levers:L11_LIFT_LOW"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "C2",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 0.0,
+        "subgoal_progress": 13.873000000000031
+      },
+      "events": [
+        "lift.board.fire",
+        "lift.board.water",
+        "lift.high_control",
+        "lift.stair.fire",
+        "lift.stair.water",
+        "lift.top.fire",
+        "lift.top.water",
+        "lift.upper.fire",
+        "lift.upper.water",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "C3",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 2.0,
+        "subgoal_progress": 13.873000000000031
+      },
+      "events": [
+        "buttons:L11_POST",
+        "buttons:L11_PRE",
+        "levers:L11_LIFT_HIGH",
+        "levers:L11_LIFT_LOW",
+        "lift.board.fire",
+        "lift.board.water",
+        "lift.high_control",
+        "lift.stair.fire",
+        "lift.stair.water",
+        "lift.top.fire",
+        "lift.top.water",
+        "lift.upper.fire",
+        "lift.upper.water",
+        "relay.back",
+        "relay.first_cross",
+        "relay.front",
+        "relay.goal.fire",
+        "relay.goal.water",
+        "relay.second_cross"
+      ]
+    },
+    {
+      "level": 7,
+      "variant": "P1",
+      "success": true,
+      "parts": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 4.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -33.42132607692317
+      },
+      "events": []
+    }
+  ],
+  "curriculum_feasibility": {
+    "level": 7,
+    "projections_nonblocking": true,
+    "runs": [
+      {
+        "repeat": 1,
+        "method": "exact",
+        "success": true,
+        "death": false,
+        "ticks": 1400,
+        "events": [
+          "both_middle",
+          "both_past_gate",
+          "both_top",
+          "high_lever_active",
+          "middle_platform:fire",
+          "middle_platform:water",
+          "one_middle",
+          "past_gate:fire",
+          "past_gate:water",
+          "stair_platform:fire",
+          "stair_platform:water",
+          "top:fire",
+          "top:water",
+          "top_platform:fire",
+          "top_platform:water",
+          "upper:fire",
+          "upper:water"
+        ]
+      },
+      {
+        "repeat": 2,
+        "method": "first",
+        "success": false,
+        "death": false,
+        "ticks": 1400,
+        "events": [
+          "upper:fire"
+        ]
+      },
+      {
+        "repeat": 2,
+        "method": "majority",
+        "success": false,
+        "death": false,
+        "ticks": 1400,
+        "events": [
+          "upper:fire"
+        ]
+      },
+      {
+        "repeat": 4,
+        "method": "first",
+        "success": false,
+        "death": false,
+        "ticks": 1400,
+        "events": []
+      },
+      {
+        "repeat": 4,
+        "method": "majority",
+        "success": false,
+        "death": false,
+        "ticks": 1400,
+        "events": []
+      }
+    ]
+  },
+  "hybrid_h1": [
+    {
+      "level": 1,
+      "status": "PASS",
+      "ticks": 410,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 6.0,
+        "exit": 6.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -5.765456140350889
+      },
+      "paid_milestones": {},
+      "idle_100_ticks_reward": 0.0,
+      "discounted_shaping": -1.6653345369377348e-15,
+      "initial_potential": 0.0,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 2,
+      "status": "PASS",
+      "ticks": 320,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -8.037473684210536
+      },
+      "paid_milestones": {},
+      "idle_100_ticks_reward": -0.8719298245614127,
+      "discounted_shaping": -1.7438596491228076,
+      "initial_potential": 1.7438596491228069,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 3,
+      "status": "PASS",
+      "ticks": 197,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "cooperation": 0.0,
+        "control_activation": 1.0,
+        "subgoal_progress": -19.59990350877196
+      },
+      "paid_milestones": {
+        "door:L6_RIGHT_GATE": "interaction",
+        "door:L6_LEFT_GATE": "interaction"
+      },
+      "idle_100_ticks_reward": -4.395321637426974,
+      "discounted_shaping": -8.790643274853814,
+      "initial_potential": 8.790643274853801,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 4,
+      "status": "PASS",
+      "ticks": 406,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 6.0,
+        "exit": 6.0,
+        "interaction": 1.0,
+        "cooperation": 0.0,
+        "control_activation": 1.0,
+        "subgoal_progress": -16.11836315789475
+      },
+      "paid_milestones": {
+        "door:L8_GATE": "interaction"
+      },
+      "idle_100_ticks_reward": -1.1438596491228026,
+      "discounted_shaping": -2.2877192982456136,
+      "initial_potential": 2.287719298245614,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 5,
+      "status": "PASS",
+      "ticks": 441,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 0.0,
+        "cooperation": 2.0,
+        "control_activation": 1.0,
+        "subgoal_progress": -20.701379532163774
+      },
+      "paid_milestones": {
+        "door:REF1_GATE": "cooperation"
+      },
+      "idle_100_ticks_reward": -1.1836257309941534,
+      "discounted_shaping": -2.367251461988308,
+      "initial_potential": 2.3672514619883045,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 6,
+      "status": "PASS",
+      "ticks": 2449,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 12.0,
+        "exit": 6.0,
+        "interaction": 1.0,
+        "cooperation": 2.0,
+        "control_activation": 1.5,
+        "subgoal_progress": -72.12842459981172
+      },
+      "paid_milestones": {
+        "door:L7_FINAL": "interaction",
+        "door:L7_MID_GATE": "cooperation"
+      },
+      "idle_100_ticks_reward": -0.8349340866290023,
+      "discounted_shaping": -1.669868173258005,
+      "initial_potential": 1.6698681732580039,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 7,
+      "status": "PASS",
+      "ticks": 1400,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 3.0,
+        "exit": 6.0,
+        "interaction": 0.0,
+        "cooperation": 4.0,
+        "control_activation": 2.0,
+        "subgoal_progress": -45.58975519658521
+      },
+      "paid_milestones": {
+        "lift:L11_ELEVATOR": "cooperation",
+        "door:L11_TOP_GATE": "cooperation"
+      },
+      "idle_100_ticks_reward": -0.8992202729044774,
+      "discounted_shaping": -1.7984405458089632,
+      "initial_potential": 1.7984405458089667,
+      "repeat1_replay_only": true
+    },
+    {
+      "level": 8,
+      "status": "PASS",
+      "ticks": 539,
+      "reward_components": {
+        "success": 30.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 6.0,
+        "interaction": 2.0,
+        "cooperation": 0.0,
+        "control_activation": 1.5,
+        "subgoal_progress": -19.88870454545459
+      },
+      "paid_milestones": {
+        "door:L15_GATE2": "interaction",
+        "door:L15_FINAL_GATE": "interaction"
+      },
+      "idle_100_ticks_reward": -0.8601010101010109,
+      "discounted_shaping": -1.7202020202020236,
+      "initial_potential": 1.7202020202020203,
+      "repeat1_replay_only": true
+    }
+  ]
+}

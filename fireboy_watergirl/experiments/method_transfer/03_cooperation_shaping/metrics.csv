@@ -1,0 +1,79 @@
+experiment,run,level,variant,repeat,seed,curriculum,budget,ticks,prefix_ticks,mode,episodes,success_rate,death_rate,timeout_rate,selected_target,controls,milestones,stage_counts,source
+targeted_control_subgoal,C1,7,C1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C1,7,C1,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C4,7,C3,2,0,False,5000000,5000061,0,greedy,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 100}",{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C4,7,C3,2,0,False,5000000,5000061,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 100}","{""lift:L11_ELEVATOR"": 95}","{""upper:water"": 96}",fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C3,5,C3,4,0,False,5000000,5000053,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C3,5,C3,4,0,False,5000000,5000053,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C1,5,C1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C1,5,C1,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C2,7,C2,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C2,7,C2,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C2,5,C2,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,"{""buttons:REF1_FRONT_PLATE"": 100}",{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C2,5,C2,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""buttons:REF1_FRONT_PLATE"": 100}",{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C3,7,C3,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_4_cooperation_results.zip
+targeted_control_subgoal,C3,7,C3,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 5}",{},{},fwg_v2_4_cooperation_results.zip
+potential_and_coverage,L5_C0_r4_s0_c0,5,C0,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_C0_r4_s0_c0,5,C0,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_C3_r4_s0_c0,5,C3,4,0,False,5000000,5000053,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_C3_r4_s0_c0,5,C3,4,0,False,5000000,5000053,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s0_c0,5,P1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,"{""buttons:REF1_BACK_PLATE"": 100, ""buttons:REF1_FRONT_PLATE"": 100}","{""door:REF1_GATE"": 100}",{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s0_c0,5,P1,4,0,False,5000000,5000192,0,stochastic,100,0.04,0.0,0.96,,"{""buttons:REF1_BACK_PLATE"": 35, ""buttons:REF1_FRONT_PLATE"": 100}","{""door:REF1_GATE"": 27}",{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_C0_r2_s0_c0,7,C0,2,0,False,5000000,5000063,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_C0_r2_s0_c0,7,C0,2,0,False,5000000,5000063,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_C3_r2_s0_c0,7,C3,2,0,False,5000000,5000061,0,greedy,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_C3_r2_s0_c0,7,C3,2,0,False,5000000,5000061,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 100}","{""lift:L11_ELEVATOR"": 95}","{""upper:water"": 96}",fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r2_s0_c0,7,P1,2,0,False,5000000,5000064,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r2_s0_c0,7,P1,2,0,False,5000000,5000064,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 66}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s0_c1,5,P1,4,0,True,5000000,5000086,71808,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s0_c1,5,P1,4,0,True,5000000,5000086,71808,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r2_s0_c1,7,P1,2,0,True,5000000,5000048,285600,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r2_s0_c1,7,P1,2,0,True,5000000,5000048,285600,stochastic,100,0.0,0.02,0.98,,"{""levers:L11_LIFT_LOW"": 100}",{},"{""upper:fire"": 2}",fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r2_s0_c0,5,P1,2,0,False,5000000,5000064,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r2_s0_c0,5,P1,2,0,False,5000000,5000064,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s0_c0,7,P1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s0_c0,7,P1,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 74}",{},"{""upper:fire"": 24}",fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s1_c0,5,P1,4,1,False,5000000,5000186,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s1_c0,5,P1,4,1,False,5000000,5000186,0,stochastic,100,0.0,0.0,1.0,,"{""buttons:REF1_FRONT_PLATE"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s2_c0,5,P1,4,2,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,"{""buttons:REF1_FRONT_PLATE"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L5_P1_r4_s2_c0,5,P1,4,2,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""buttons:REF1_FRONT_PLATE"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s1_c0,7,P1,4,1,False,5000000,5000164,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s1_c0,7,P1,4,1,False,5000000,5000164,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 96}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s2_c0,7,P1,4,2,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_LOW"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L7_P1_r4_s2_c0,7,P1,4,2,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L11_LIFT_HIGH"": 100, ""levers:L11_LIFT_LOW"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L1_P1_r4_s0_c0,1,P1,4,0,False,5000000,5000131,0,greedy,100,1.0,0.0,0.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L1_P1_r4_s0_c0,1,P1,4,0,False,5000000,5000131,0,stochastic,100,1.0,0.0,0.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L2_P1_r4_s0_c0,2,P1,4,0,False,5000000,5000229,0,greedy,100,1.0,0.0,0.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L2_P1_r4_s0_c0,2,P1,4,0,False,5000000,5000229,0,stochastic,100,0.97,0.03,0.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L3_P1_r4_s0_c0,3,P1,4,0,False,5000000,5000145,0,greedy,100,1.0,0.0,0.0,,"{""levers:L6_LEFT"": 100, ""levers:L6_RIGHT"": 100}","{""door:L6_LEFT_GATE"": 100, ""door:L6_RIGHT_GATE"": 100}",{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L3_P1_r4_s0_c0,3,P1,4,0,False,5000000,5000145,0,stochastic,100,1.0,0.0,0.0,,"{""levers:L6_LEFT"": 100, ""levers:L6_RIGHT"": 100}","{""door:L6_LEFT_GATE"": 100, ""door:L6_RIGHT_GATE"": 100}",{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L4_P1_r4_s0_c0,4,P1,4,0,False,5000000,5000163,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L4_P1_r4_s0_c0,4,P1,4,0,False,5000000,5000163,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L8_FIRE"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L6_P1_r4_s0_c0,6,P1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L6_P1_r4_s0_c0,6,P1,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,{},{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L8_P1_r4_s0_c0,8,P1,4,0,False,5000000,5000192,0,greedy,100,0.0,0.0,1.0,,"{""levers:L15_WATER"": 100}",{},{},fwg_v2_5_full_5000000_100 (1).zip
+potential_and_coverage,L8_P1_r4_s0_c0,8,P1,4,0,False,5000000,5000192,0,stochastic,100,0.0,0.0,1.0,,"{""levers:L15_FIRE"": 99, ""levers:L15_WATER"": 100}","{""door:L15_GATE2"": 99}",{},fwg_v2_5_full_5000000_100 (1).zip
+hybrid_h1,H1,1,H1,2,0,False,5000000,5000029,0,greedy,50,0.0,0.0,1.0,3500000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,1,H1,2,0,False,5000000,5000029,0,stochastic,50,0.0,0.0,1.0,3500000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,2,H1,2,0,False,5000000,5000051,0,greedy,50,1.0,0.0,0.0,5000000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,2,H1,2,0,False,5000000,5000051,0,stochastic,50,1.0,0.0,0.0,5000000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,3,H1,2,0,False,5000000,5000043,0,greedy,50,1.0,0.0,0.0,5000000,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 50, ""door:L6_RIGHT_GATE"": 50}",{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,3,H1,2,0,False,5000000,5000043,0,stochastic,50,1.0,0.0,0.0,5000000,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 49, ""door:L6_RIGHT_GATE"": 50}",{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,4,H1,2,0,False,5000000,5000028,0,greedy,50,0.0,0.0,1.0,5000000,"{""levers:L8_FIRE"": 50}",{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,4,H1,2,0,False,5000000,5000028,0,stochastic,50,0.0,0.0,1.0,5000000,"{""levers:L8_FIRE"": 50}",{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,5,H1,2,0,False,5000000,5000117,0,greedy,50,0.0,0.0,1.0,5000000,"{""buttons:REF1_FRONT_PLATE"": 50}",{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,5,H1,2,0,False,5000000,5000117,0,stochastic,50,0.98,0.0,0.02,5000000,"{""buttons:REF1_BACK_PLATE"": 49, ""buttons:REF1_FRONT_PLATE"": 50}","{""door:REF1_GATE"": 49}",{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,6,H1,2,0,False,5000000,5000064,0,greedy,50,0.0,0.0,1.0,5000000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,6,H1,2,0,False,5000000,5000064,0,stochastic,50,0.0,0.0,1.0,5000000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,7,H1,2,0,False,5000000,5000061,0,greedy,50,0.0,0.0,1.0,5000000,{},{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,7,H1,2,0,False,5000000,5000061,0,stochastic,50,0.0,0.0,1.0,5000000,"{""levers:L11_LIFT_LOW"": 39}",{},{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,8,H1,2,0,False,5000000,5000003,0,greedy,50,0.0,0.0,1.0,4500000,"{""levers:L15_FIRE"": 50, ""levers:L15_WATER"": 50}","{""door:L15_GATE2"": 50}",{},fwg_final_h1_5000000_50_s10_i500000.zip
+hybrid_h1,H1,8,H1,2,0,False,5000000,5000003,0,stochastic,50,0.06,0.0,0.94,4500000,"{""levers:L15_FIRE"": 43, ""levers:L15_TEAM"": 7, ""levers:L15_WATER"": 46}","{""door:L15_FINAL_GATE"": 7, ""door:L15_GATE2"": 39}",{},fwg_final_h1_5000000_50_s10_i500000.zip
+temporal_and_curriculum_diagnosis,B0,7,C3,2,0,False,2000000,2000000,0,greedy,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,B0,7,C3,2,0,False,2000000,2000000,0,stochastic,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,G1,7,C3,2,0,False,2000000,2000000,0,greedy,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,G1,7,C3,2,0,False,2000000,2000000,0,stochastic,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,G2,7,C3,2,0,False,2000000,2000000,0,greedy,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,G2,7,C3,2,0,False,2000000,2000000,0,stochastic,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,R1,7,C3,2,0,True,2000000,2000106,463650,greedy,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip
+temporal_and_curriculum_diagnosis,R1,7,C3,2,0,True,2000000,2000106,463650,stochastic,50,0.0,0.0,1.0,,{},{},{},fwg_v2_6_coordination_2000000_50(1).zip

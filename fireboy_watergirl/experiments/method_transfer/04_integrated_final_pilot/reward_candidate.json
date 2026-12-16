@@ -1,0 +1,67 @@
+{
+  "status": "PILOT_RUNNING_RESULTS_PENDING",
+  "variant": "H1N",
+  "reward_frozen": false,
+  "shared_across_layouts": true,
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "excluded_levels": [
+    9,
+    10
+  ],
+  "seed": 0,
+  "budget_native_ticks_per_layout": 2000000,
+  "repeat": 2,
+  "horizon_native_ticks": 3600,
+  "obs_dim_per_role": 664,
+  "actions_per_role": 6,
+  "actor_critic": "shared MLP 64x64 tanh",
+  "gamma_tick": 0.995,
+  "lambda_tick": 0.95,
+  "n_envs": 64,
+  "rollout_decisions": 64,
+  "epochs": 4,
+  "minibatch": 512,
+  "learning_rate": 0.0003,
+  "entropy": 0.01,
+  "ppo_clip": 0.2,
+  "value_loss_coef": 0.5,
+  "gradient_clip": 0.5,
+  "curriculum": false,
+  "initialization": "random",
+  "reward": {
+    "success": 30,
+    "exit_first": 3,
+    "safe_hazard_cross_first": 3,
+    "interaction_verified": 1,
+    "cooperation_verified": 2,
+    "linked_control_first_activation": 0.5,
+    "death_direct": 0,
+    "timeout_direct": 0,
+    "phi_weights": {
+      "goal": 6,
+      "setup": 4,
+      "mechanism": 5
+    },
+    "state_potential": "gamma*Phi(next)-Phi(current); Phi=0 on terminal; bootstrap truncation",
+    "navigation": "0.002 * signed reduction in summed Manhattan foot-center to own-exit foot-center distance; zero on death transition"
+  },
+  "evaluation": {
+    "checkpoint_interval_ticks": 500000,
+    "screen_episodes": 10,
+    "selected_report_episodes_per_mode": 50,
+    "modes": [
+      "greedy",
+      "stochastic"
+    ]
+  },
+  "native_environment_commit": "dcf839f97217347a19d49a2a443af377f2faa492"
+}

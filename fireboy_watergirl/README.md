@@ -1,6 +1,6 @@
 # Fireboy & Watergirl
 
-Reusable game and environment code lives in game/, game_engine/, and environment/. Tests live in tests/. Task-specific documentation, configuration, scripts and outputs live in docs/taskN/, configs/taskN/, scripts/taskN/, and results/taskN/.
+Reusable game and environment code lives in game/, game_engine/, and environment/. Tests live in tests/. Method-transfer pilot experiments are organized in experiments/method_transfer/; official training and evaluation remain separate.
 
 ## Task 3
 
@@ -11,13 +11,11 @@ See [Task 3 guide](docs/gymnasium_environment/README_ENVIRONMENT.md) and [test r
 
 Offline verification is not native Gymnasium certification. Existing Task 1 and Task 2 paths are preserved.
 
-## Task 5 — PPO Self-play pilot development
+## Method transfer — exploratory PPO pilots
 
-- [V2–V2.4 pilot history and limitations](results/self_play/pilot_history.md)
-- [Consolidated pilot metrics](results/self_play/pilot_summary.csv)
-- [Original archive checksums](results/self_play/archive_manifest.md)
-- [V2.4 cooperation reward design and verification status](docs/method_transfer/v2_4_cooperation_reward_pilot.md)
-- [V2.4 pilot configuration](configs/self_play/v2_4_cooperation/pilot_config.json)
-- [V2.4 local synthetic validation logs](results/self_play/v2_4_cooperation/local_validation/README.md)
+- [Four-phase experiment index and flowchart](experiments/method_transfer/README.md)
+- [Transfer/reuse matrix](docs/method_transfer/overcooked_to_fwg_comparison.md)
+- [Final Pilot notebook](experiments/method_transfer/04_integrated_final_pilot/final_pilot.ipynb)
+- [Current reward candidate — not frozen](experiments/method_transfer/04_integrated_final_pilot/reward_candidate.json)
 
-The V2.x runs are pilot diagnostics only. V2.4 source code and Kaggle notebook were prepared as working attachments, but are not included in this results-only commit. Native reward replay and full PPO training remain pending. No official Fireboy & Watergirl evaluation protocol, official training, official evaluation, BC/HProxy or PPO-BC result is claimed.
+The Final Pilot evaluates a common H1N repeat-2 configuration across Levels 1–8. The prior H1 experiment is historical; results pending for H1N all layouts. Seed-0 ablation on Level 1 achieved 100% success in each evaluation mode. No official FWG PPO-SP/PPO-BC training, multi-seed final replication or official evaluation is claimed by these pilot artifacts.

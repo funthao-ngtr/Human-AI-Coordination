@@ -1,0 +1,5 @@
+environment,mode,seeds,seed_ids,episodes_per_seed,mean_success_rate,sample_std_success_rate,min_success_rate,max_success_rate,all_three_seeds
+proxy,greedy,3,"[0, 1, 2]","[200, 200, 200]",1.0,0.0,1.0,1.0,True
+proxy,stochastic,3,"[0, 1, 2]","[200, 200, 200]",0.9766666666666667,0.016072751268321604,0.965,0.995,True
+native,greedy,3,"[0, 1, 2]","[100, 100, 100]",1.0,0.0,1.0,1.0,True
+native,stochastic,3,"[0, 1, 2]","[100, 100, 100]",0.9833333333333333,0.011547005383792526,0.97,0.99,True

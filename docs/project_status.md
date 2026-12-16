@@ -1,4 +1,4 @@
-# Project status — 14/12/2026
+# Project status — 16/12/2026
 
 Current summary replaces dated working notes. [Full previous status and timeline](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/564c9e59b0f2c7973462f22f9550010a1154630e/docs/project_status.md) preserved in Git.
 
@@ -17,15 +17,14 @@ Overall: **partial methodological reproduction**, sufficient basis to proceed wi
 
 Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environment/optimizer/unstuck parity; final trajectory-level audit; all-run independent BC freeze verification. Paper reference values approximate. No gold-standard PPO-HProxy or real-human study in scope.
 
-## Fireboy & Watergirl (updated 14/12/2026)
+## Fireboy & Watergirl (updated 16/12/2026)
 
-- 5.1 method transfer design audit remains complete for SP/BC/PPO-BC: [reuse matrix](../fireboy_watergirl/docs/method_transfer/overcooked_to_fwg_comparison.md); runtime parity is not claimed.
-- 5.2 environment interface/integration remains partial: [interface](../fireboy_watergirl/docs/environment_integration/environment_interface.md). The previously recorded Windows environment, collector and BC adapter tests passed (69 passed, 2 Box-bound warnings, 18.99s; user-reported). Actual cleaned data and complete trainer/evaluator integration remain pending.
-- 5.3/5.4 PPO Self-play pilots V2–V2.3 are summarized in [pilot history](../fireboy_watergirl/results/self_play/pilot_history.md) and [per-run metrics](../fireboy_watergirl/results/self_play/pilot_summary.csv). V2.1 native Level-1 stochastic success averaged 98.33% across three seeds. V2.2 native parity passed over 22,208 compared ticks. V2.3 completed five seed-0, 5M-tick runs: Levels 1–3 passed the pilot screen; Levels 5 and 7 had 0% success and 100% timeout in both modes. V2.3 process completion is not equivalent to all-layout screening success.
-- V2.4 cooperation reward refinement has a prepared design, configuration and local synthetic validation record: [design/status](../fireboy_watergirl/docs/method_transfer/v2_4_cooperation_reward_pilot.md), [configuration](../fireboy_watergirl/configs/self_play/v2_4_cooperation/pilot_config.json), [local logs](../fireboy_watergirl/results/self_play/v2_4_cooperation/local_validation/README.md). The source code bundle and Kaggle notebook were delivered as working attachments but are not included in this results-only commit. Native reward replay, native physics regression and full V2.4 PPO training have **not** been run. No V2.4 learnability result is claimed.
-- No official Fireboy & Watergirl evaluation protocol, official training/evaluation, BC/HProxy training or PPO-BC training is claimed. No reward configuration has been frozen. Levels 9–10 remain held out.
-- V2–V2.3 compact result summaries and V2.4 local validation logs are committed. Full raw run archives and .pt checkpoints remain external; checksums are listed in the Fireboy & Watergirl archive manifest.
+- Transfer design and reuse audit: [matrix](../fireboy_watergirl/docs/method_transfer/overcooked_to_fwg_comparison.md), runtime numerical equivalence not claimed.
+- Exploratory PPO pilots consolidated into [four method-transfer phases](../fireboy_watergirl/experiments/method_transfer/README.md), separate from formal training. Initial L1 learnability problems motivated relative observations and action repeat; native evaluation of three proxy-training seeds averaged 98.33% stochastic success. Direct native training and representative-layout screening verified learning on L1–L3, while L5/L7 remained difficult.
+- Cooperation shaping produced verified lift milestones on L7 (95% stochastic episodes for C3 repeat 2) and H1 repeat 2 reached 98% stochastic success on L5 but 0% on L1.
+- H1N repeat 2 ablation reached 50/50 greedy and 50/50 stochastic successes on L1 at 2M native ticks (seed 0). [Final Pilot](../fireboy_watergirl/experiments/method_transfer/04_integrated_final_pilot/README.md) across L1–L8 is running; no completed results available at this update, no official reward freeze. Common reward, observation and action timing for PPO-SP and PPO-BC must be confirmed before formal training.
+- No claim of official FWG training/evaluation in this commit. Original ZIP archives and model weights remain external, with provenance in the [manifest](../fireboy_watergirl/experiments/method_transfer/artifact_manifest.csv).
 
 ## Repository cleanup
 
-[Report index](../overcooked/reports/README.md) is canonical entry point. 311 legacy files removed from main checkout only; [archive snapshot](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/564c9e59b0f2c7973462f22f9550010a1154630e/outdated_repo) and archive branch preserve all files. Current evidence paths unchanged.
+[Report index](../overcooked/reports/README.md) is canonical entry point. 311 legacy files removed from main checkout only; [archive snapshot](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/564c9e59b0f2c7973462f22f9550010a1154630e/outdated_repo) and archive branch preserve all files. FWG pilot paths are consolidated under the four-phase index; old files remain accessible in the pre-cleanup commit.
