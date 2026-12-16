@@ -1,0 +1,184 @@
+[
+  {
+    "target": 500000,
+    "ticks": 507902,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 2,
+        "timeout": 8,
+        "success_rate": 0.0,
+        "death_rate": 0.2,
+        "timeout_rate": 0.8,
+        "mean_ticks": 2916.2,
+        "cross": 0,
+        "takeoff": 1269,
+        "both_goals_ever": 0,
+        "mean_raw_return": -89.44762699826842,
+        "mean_legacy_return": -6.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {
+          "levers:L11_LIFT_LOW": 10,
+          "levers:L11_LIFT_HIGH": 2
+        },
+        "death_hazard_episode_counts": {
+          "water:1:lava": 2
+        },
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 6.0,
+          "subgoal_progress": -943.4082699826832,
+          "navigation_progress": 42.93200000000005
+        },
+        "shaping_event_episode_counts": {
+          "levers:L11_LIFT_LOW": 10,
+          "levers:L11_LIFT_HIGH": 2
+        },
+        "stage_episode_counts": {
+          "upper:water": 2
+        }
+      }
+    }
+  },
+  {
+    "target": 1000000,
+    "ticks": 1007611,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 3,
+        "timeout": 7,
+        "success_rate": 0.0,
+        "death_rate": 0.3,
+        "timeout_rate": 0.7,
+        "mean_ticks": 2581.6,
+        "cross": 0,
+        "takeoff": 1133,
+        "both_goals_ever": 0,
+        "mean_raw_return": -78.67260182918247,
+        "mean_legacy_return": -8.933333333333334,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {
+          "levers:L11_LIFT_LOW": 10,
+          "levers:L11_LIFT_HIGH": 2
+        },
+        "death_hazard_episode_counts": {
+          "water:1:lava": 3
+        },
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 6.0,
+          "subgoal_progress": -836.3820182918241,
+          "navigation_progress": 43.656000000000034
+        },
+        "shaping_event_episode_counts": {
+          "levers:L11_LIFT_LOW": 10,
+          "levers:L11_LIFT_HIGH": 2
+        },
+        "stage_episode_counts": {
+          "upper:water": 3
+        }
+      }
+    }
+  },
+  {
+    "target": 1500000,
+    "ticks": 1507321,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1576,
+        "both_goals_ever": 0,
+        "mean_raw_return": -111.12772771929838,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {
+          "levers:L11_LIFT_LOW": 10
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 5.0,
+          "subgoal_progress": -1159.6492771929834,
+          "navigation_progress": 43.372000000000014
+        },
+        "shaping_event_episode_counts": {
+          "levers:L11_LIFT_LOW": 10
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 2000000,
+    "ticks": 2000121,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1581,
+        "both_goals_ever": 0,
+        "mean_raw_return": -108.45724801656942,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {
+          "levers:L11_LIFT_LOW": 9
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 4.5,
+          "subgoal_progress": -1132.6584801656938,
+          "navigation_progress": 43.58600000000003
+        },
+        "shaping_event_episode_counts": {
+          "levers:L11_LIFT_LOW": 9
+        },
+        "stage_episode_counts": {
+          "upper:water": 1
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "status": "PASS_GIT_BLOB_PARITY_ONLY",
+  "engine_commit": "dcf839f97217347a19d49a2a443af377f2faa492",
+  "head_before_changes": "80dcb4947add5d4ee056c7003f1574a4b8ab124b",
+  "pilot_source_files_exact": 10,
+  "files": [
+    {
+      "path": "fireboy_watergirl/environment/env.py",
+      "head": "64c8fb93f3d9e5bde1f4a80a58b7aa11c879e5ff",
+      "pinned": "64c8fb93f3d9e5bde1f4a80a58b7aa11c879e5ff",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/observations.py",
+      "head": "5bf4c083605a2b49c0729da74f504c6dc39a9e80",
+      "pinned": "5bf4c083605a2b49c0729da74f504c6dc39a9e80",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/actions.py",
+      "head": "f9b94cc747f771b8e85557455c27a820a6d221a9",
+      "pinned": "f9b94cc747f771b8e85557455c27a820a6d221a9",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/levels.py",
+      "head": "6e98a49f90279f765817329f16a204ff7a85624a",
+      "pinned": "6e98a49f90279f765817329f16a204ff7a85624a",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/mechanics.py",
+      "head": "383d17e3a788780ced961b6806e6ae7379b423f1",
+      "pinned": "383d17e3a788780ced961b6806e6ae7379b423f1",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/state.py",
+      "head": "711f8878cf582888356baed4e989451b5039afcc",
+      "pinned": "711f8878cf582888356baed4e989451b5039afcc",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/milestones.py",
+      "head": "f4b005e830eca5956033e9d6dd665789d6b9a772",
+      "pinned": "f4b005e830eca5956033e9d6dd665789d6b9a772",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/rewards.py",
+      "head": "eb1d9f700c6a5c24c2abd9955a5fb058219ccfa3",
+      "pinned": "eb1d9f700c6a5c24c2abd9955a5fb058219ccfa3",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/environment/__init__.py",
+      "head": "f60c2897e8f801c2a264dc2ce9611cb922c1d19c",
+      "pinned": "f60c2897e8f801c2a264dc2ce9611cb922c1d19c",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game_engine/player.py",
+      "head": "72cf2374fac6b6a2746065db749da508cca83c1f",
+      "pinned": "72cf2374fac6b6a2746065db749da508cca83c1f",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game_engine/level.py",
+      "head": "ccb84b00f668e63e3a8289570511782ba745b705",
+      "pinned": "ccb84b00f668e63e3a8289570511782ba745b705",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game_engine/objects.py",
+      "head": "2ea96cec28857a562f254fe524187fab79fb6194",
+      "pinned": "2ea96cec28857a562f254fe524187fab79fb6194",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game_engine/__init__.py",
+      "head": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "pinned": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/rewards/rewards.py",
+      "head": "2f68d1a2cba2abe0a50522b59069466fb5655ce1",
+      "pinned": "2f68d1a2cba2abe0a50522b59069466fb5655ce1",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/rewards/reward_config.yaml",
+      "head": "6404fed3b3a902679ee0f7ccabac62d9afce415f",
+      "pinned": "6404fed3b3a902679ee0f7ccabac62d9afce415f",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_01.json",
+      "head": "02c2e6d90f10c10b89be2b1374e09184bce1a7d0",
+      "pinned": "02c2e6d90f10c10b89be2b1374e09184bce1a7d0",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_02.json",
+      "head": "772ab52c0d82f93b89174820cc9b394bd5d90e70",
+      "pinned": "772ab52c0d82f93b89174820cc9b394bd5d90e70",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_03.json",
+      "head": "dd274a7595a245b5598acffebc04e823812b2133",
+      "pinned": "dd274a7595a245b5598acffebc04e823812b2133",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_04.json",
+      "head": "4a3ca75409409c90ea03928b0ca6d8c512988d4f",
+      "pinned": "4a3ca75409409c90ea03928b0ca6d8c512988d4f",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_05.json",
+      "head": "c43d927506a60fe88bbd75908619dd779748d1d3",
+      "pinned": "c43d927506a60fe88bbd75908619dd779748d1d3",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_06.json",
+      "head": "0d525def8c096e2871967bdd5c0c39188c75f0f9",
+      "pinned": "0d525def8c096e2871967bdd5c0c39188c75f0f9",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_07.json",
+      "head": "effa59aae8d274df9ee485f11eec07809fa9a961",
+      "pinned": "effa59aae8d274df9ee485f11eec07809fa9a961",
+      "match": true
+    },
+    {
+      "path": "fireboy_watergirl/game/levels/level_08.json",
+      "head": "ceb13717cc561879a535222cf35da1762658d66c",
+      "pinned": "ceb13717cc561879a535222cf35da1762658d66c",
+      "match": true
+    }
+  ],
+  "offline_test": "400 synthetic snapshot transitions exact vs archived pilot; cadence mask PASS",
+  "native_new_wrapper": "PENDING_KAGGLE",
+  "dependencies": "No gymnasium/pygame/torch; pip failed in executor"
+}

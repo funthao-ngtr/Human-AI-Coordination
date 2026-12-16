@@ -1,0 +1,186 @@
+[
+  {
+    "target": 500000,
+    "ticks": 507902,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 73,
+        "both_goals_ever": 2,
+        "mean_raw_return": -141.1924329251957,
+        "mean_legacy_return": 3.2,
+        "milestone_episode_counts": {
+          "door:REF1_GATE": 2
+        },
+        "control_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 2
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 12.0,
+          "interaction": 0.0,
+          "cooperation": 4.0,
+          "control_activation": 6.0,
+          "subgoal_progress": -1454.9743292519533,
+          "navigation_progress": 21.049999999999997
+        },
+        "shaping_event_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 2
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1000000,
+    "ticks": 1007611,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 2,
+        "death": 0,
+        "timeout": 8,
+        "success_rate": 0.2,
+        "death_rate": 0.0,
+        "timeout_rate": 0.8,
+        "mean_ticks": 2949.8,
+        "cross": 0,
+        "takeoff": 25,
+        "both_goals_ever": 2,
+        "mean_raw_return": -101.00747008833092,
+        "mean_legacy_return": 11.1,
+        "milestone_episode_counts": {
+          "door:REF1_GATE": 3
+        },
+        "control_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 3
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 60.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 15.0,
+          "interaction": 0.0,
+          "cooperation": 6.0,
+          "control_activation": 6.5,
+          "subgoal_progress": -1120.54270088331,
+          "navigation_progress": 22.967999999999964
+        },
+        "shaping_event_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 3
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1500000,
+    "ticks": 1507315,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 78,
+        "both_goals_ever": 2,
+        "mean_raw_return": -144.60847633162922,
+        "mean_legacy_return": 3.6,
+        "milestone_episode_counts": {
+          "door:REF1_GATE": 3
+        },
+        "control_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 3
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 15.0,
+          "interaction": 0.0,
+          "cooperation": 6.0,
+          "control_activation": 6.5,
+          "subgoal_progress": -1495.9847633162894,
+          "navigation_progress": 22.399999999999984
+        },
+        "shaping_event_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 3
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 2000000,
+    "ticks": 2000113,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 2,
+        "death": 0,
+        "timeout": 8,
+        "success_rate": 0.2,
+        "death_rate": 0.0,
+        "timeout_rate": 0.8,
+        "mean_ticks": 2941.2,
+        "cross": 0,
+        "takeoff": 6,
+        "both_goals_ever": 3,
+        "mean_raw_return": -108.61343917397843,
+        "mean_legacy_return": 11.5,
+        "milestone_episode_counts": {
+          "door:REF1_GATE": 2
+        },
+        "control_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 4
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 60.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 21.0,
+          "interaction": 0.0,
+          "cooperation": 4.0,
+          "control_activation": 7.0,
+          "subgoal_progress": -1202.7143917397837,
+          "navigation_progress": 24.579999999999956
+        },
+        "shaping_event_episode_counts": {
+          "buttons:REF1_FRONT_PLATE": 10,
+          "buttons:REF1_BACK_PLATE": 4
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  }
+]

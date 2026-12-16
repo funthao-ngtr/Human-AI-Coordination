@@ -1,0 +1,34 @@
+{
+  "reward": {
+    "success": 30,
+    "death": 0,
+    "timeout": 0,
+    "exit": 3,
+    "cross": 3,
+    "interaction": 1,
+    "cooperation": 2,
+    "progress": 0,
+    "control_activation": 0.5,
+    "subgoal_progress": "gamma*Phi(next)-Phi(current)",
+    "potential_weights": {
+      "goal": 6.0,
+      "setup": 4.0,
+      "mechanism": 5.0
+    },
+    "navigation_progress": "0.002 * (D(current) - D(next)); zero on death",
+    "navigation_weight": 0.002,
+    "navigation_distance": "sum of minimum Manhattan distance from player foot-center to own exit foot-center"
+  },
+  "scope": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen": false,
+  "protocol_id": "c109dec02e274405a0c8b9b76956a75dfdd101c9cc5f42714e5a48b6efe158c9"
+}

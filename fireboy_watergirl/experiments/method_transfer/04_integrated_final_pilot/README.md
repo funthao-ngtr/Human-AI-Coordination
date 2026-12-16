@@ -14,9 +14,13 @@ A không có independent 50-episode report cùng budget; runtime/library version
 
 [Metrics](ablation_metrics.csv) (tách screening, independent selected và independent last) · [Records](ablation_records.json) (reward breakdown, outcome returns và native gate) · [Ablation notebook](navigation_ablation.ipynb). Notebook lịch sử chỉ sửa hai biến tên output SCREEN_N/CHECKPOINT_INTERVAL bị thiếu; embedded source giữ nguyên.
 
-## Final Pilot — hiện đang chạy
-[**final_pilot.ipynb**](final_pilot.ipynb) là notebook duy nhất được gọi là Final Pilot. [Candidate config](reward_candidate.json) và [source](source/) cho review/reproducibility. Một cấu hình H1N repeat 2 cho 8 independent SP models (L1–L8), seed 0, 2M native ticks/layout, observation 664, horizon 3600, không curriculum/warm start; 10 screening episodes mỗi 500k ticks, independent report 50 greedy + 50 stochastic. Level 9/10 không huấn luyện.
+## Final Pilot — hoàn thành 8/8 (16/12/2026)
 
-**Kaggle:** CPU, Internet ON, Run All. Attach output của chính notebook để resume các layout đã hoàn thành; incomplete layout restart. ZIP sau mỗi layout. Chưa có kết quả Final Pilot tại thời điểm commit, không dùng các file H1 cũ làm kết quả H1N.
+[Notebook pilot](final_pilot.ipynb) · [Protocol](results/protocol.json) · [Summary](results/summary.csv) · [Learning curves](results/learning_curve.csv) · [Outcome audit](results/outcome_audit.csv) · [Native reward gate](results/native_reward_gate.json) · [Archive provenance](results/archive_provenance.json).
 
-Trước khi cố định reward: xem success/death/timeout, learning curve, milestone, dạng hành vi từ trajectories, positive-return failures (không tự động coi là reward hacking), sau đó xác minh nhiều seed. Reward/observation/action compatibility phải được giữ tương đương giữa PPO Self-play và PPO-BC. Không tuyên bố official training completed.
+H1N repeat 2, 664-d, 3600 ticks horizon, 2M native ticks/layout, seed 0, independent policy per L1–L8; 50 episodes/mode independent report. Stochastic success: L1 100%, L2 96%, L3 100%, L4 0%, L5 14%, L6 0%, L7 0%, L8 100%. Greedy: L1/L2/L3/L8 100%; others 0%. Selected checkpoints at 1.5M L4 and 1M L5, 2M others. No curriculum. 16M ticks total. 4/8 reached >=96%; not generalization of one policy.
+
+**Design lock**: [H1N shared config](../../../configs/method_transfer/h1n_locked.json). The original reward_candidate.json remains historical. Common recipe chosen for integration/verification, not a claim of full validation. Source under source/ matches the completed archive. Original archive/model binaries remain external.
+
+**Next gates:** [Task 5.2 interface](../../../docs/method_transfer/task_5_2_environment_interface.md), [Task 5.3 reward design](../../../docs/method_transfer/task_5_3_reward_design.md), [combined verification notebook](verify_and_replicate.ipynb) — native wrapper parity, Human Dataset conversion and independent H1N seeds 1/2. No official training claimed.
+

@@ -1,0 +1,15 @@
+{
+  "selected_target": 2000000,
+  "selected_ticks": 2000079,
+  "screen_rank": [
+    1.0,
+    0.0,
+    1.0,
+    -0.0,
+    2000000
+  ],
+  "screen_n": 10,
+  "checkpoint_interval": 500000,
+  "screen_seed": 22000,
+  "report_seed": 902000
+}

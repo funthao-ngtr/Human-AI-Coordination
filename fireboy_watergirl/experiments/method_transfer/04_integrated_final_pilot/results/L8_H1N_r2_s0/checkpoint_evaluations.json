@@ -1,0 +1,198 @@
+[
+  {
+    "target": 500000,
+    "ticks": 507894,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 1,
+        "death": 0,
+        "timeout": 9,
+        "success_rate": 0.1,
+        "death_rate": 0.0,
+        "timeout_rate": 0.9,
+        "mean_ticks": 3290.9,
+        "cross": 0,
+        "takeoff": 925,
+        "both_goals_ever": 1,
+        "mean_raw_return": -119.72931747527272,
+        "mean_legacy_return": 5.45,
+        "milestone_episode_counts": {
+          "door:L15_GATE2": 8,
+          "door:L15_FINAL_GATE": 1
+        },
+        "control_episode_counts": {
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 9,
+          "levers:L15_TEAM": 1
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 30.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 6.0,
+          "interaction": 9.0,
+          "cooperation": 0.0,
+          "control_activation": 10.0,
+          "subgoal_progress": -1290.3331747527309,
+          "navigation_progress": 38.0399999999999
+        },
+        "shaping_event_episode_counts": {
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 9,
+          "levers:L15_TEAM": 1
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1000000,
+    "ticks": 1007537,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 7,
+        "death": 0,
+        "timeout": 3,
+        "success_rate": 0.7,
+        "death_rate": 0.0,
+        "timeout_rate": 0.3,
+        "mean_ticks": 1315.4,
+        "cross": 0,
+        "takeoff": 200,
+        "both_goals_ever": 7,
+        "mean_raw_return": -17.74121893623719,
+        "mean_legacy_return": 31.4,
+        "milestone_episode_counts": {
+          "door:L15_GATE2": 9,
+          "door:L15_FINAL_GATE": 7
+        },
+        "control_episode_counts": {
+          "levers:L15_TEAM": 7,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 9
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 210.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 42.0,
+          "interaction": 16.0,
+          "cooperation": 0.0,
+          "control_activation": 13.0,
+          "subgoal_progress": -502.108189362373,
+          "navigation_progress": 43.69599999999993
+        },
+        "shaping_event_episode_counts": {
+          "levers:L15_TEAM": 7,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 9
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1500000,
+    "ticks": 1506803,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 10,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_ticks": 268.8,
+        "cross": 0,
+        "takeoff": 12,
+        "both_goals_ever": 10,
+        "mean_raw_return": 33.46199750946962,
+        "mean_legacy_return": 44.0,
+        "milestone_episode_counts": {
+          "door:L15_GATE2": 10,
+          "door:L15_FINAL_GATE": 10
+        },
+        "control_episode_counts": {
+          "levers:L15_TEAM": 10,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 10
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 300.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 60.0,
+          "interaction": 20.0,
+          "cooperation": 0.0,
+          "control_activation": 15.0,
+          "subgoal_progress": -109.85002490530314,
+          "navigation_progress": 49.469999999999835
+        },
+        "shaping_event_episode_counts": {
+          "levers:L15_TEAM": 10,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 10
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 2000000,
+    "ticks": 2000108,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 10,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_ticks": 249.0,
+        "cross": 0,
+        "takeoff": 0,
+        "both_goals_ever": 10,
+        "mean_raw_return": 34.26304797979789,
+        "mean_legacy_return": 44.0,
+        "milestone_episode_counts": {
+          "door:L15_GATE2": 10,
+          "door:L15_FINAL_GATE": 10
+        },
+        "control_episode_counts": {
+          "levers:L15_TEAM": 10,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 10
+        },
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 300.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 60.0,
+          "interaction": 20.0,
+          "cooperation": 0.0,
+          "control_activation": 15.0,
+          "subgoal_progress": -102.16952020202035,
+          "navigation_progress": 49.79999999999982
+        },
+        "shaping_event_episode_counts": {
+          "levers:L15_TEAM": 10,
+          "levers:L15_WATER": 10,
+          "levers:L15_FIRE": 10
+        },
+        "stage_episode_counts": {}
+      }
+    }
+  }
+]

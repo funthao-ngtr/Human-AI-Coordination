@@ -1,0 +1,117 @@
+{
+  "version": "fwg-h1n-664-r2-v1",
+  "design_locked": true,
+  "validation_complete": false,
+  "official_launch_allowed": false,
+  "decision": "Freeze common design for compatibility/replication; no per-level tuning. Do not claim validation complete until gates pass.",
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "excluded_levels": [
+    9,
+    10
+  ],
+  "engine": "native",
+  "engine_commit": "dcf839f97217347a19d49a2a443af377f2faa492",
+  "profile": "general",
+  "variant": "H1N",
+  "observation": {
+    "dim": 664,
+    "dtype": "float32",
+    "per_role": true,
+    "role_id": {
+      "fire": 0,
+      "water": 1
+    },
+    "normalization": "none"
+  },
+  "action": {
+    "n_per_role": 6,
+    "joint_order": [
+      "fire",
+      "water"
+    ],
+    "ids": [
+      "IDLE",
+      "LEFT",
+      "RIGHT",
+      "JUMP",
+      "LEFT_JUMP",
+      "RIGHT_JUMP"
+    ]
+  },
+  "horizon": 3600,
+  "repeat": 2,
+  "gamma_tick": 0.995,
+  "lambda_tick": 0.95,
+  "reward": {
+    "success": 30,
+    "death": 0,
+    "timeout": 0,
+    "exit": 3,
+    "cross": 3,
+    "interaction": 1,
+    "cooperation": 2,
+    "progress": 0,
+    "control_activation": 0.5,
+    "subgoal_progress": "gamma*Phi(next)-Phi(current)",
+    "potential_weights": {
+      "goal": 6.0,
+      "setup": 4.0,
+      "mechanism": 5.0
+    },
+    "navigation_progress": "0.002 * (D(current) - D(next)); zero on death",
+    "navigation_weight": 0.002,
+    "navigation_distance": "sum of minimum Manhattan distance from player foot-center to own exit foot-center"
+  },
+  "policy": "shared actor-critic, 64x64 tanh, six actions per role",
+  "curriculum": false,
+  "initialization": "random",
+  "ppo": {
+    "n": 64,
+    "rollout": 64,
+    "epochs": 4,
+    "minibatch": 512,
+    "learning_rate": 0.0003,
+    "entropy": 0.01,
+    "ppo_clip": 0.2,
+    "value_loss_coef": 0.5,
+    "gradient_clip": 0.5
+  },
+  "pilot": {
+    "budget": 2000000,
+    "eval_n": 50,
+    "seed": 0,
+    "screen_n": 10,
+    "checkpoint_interval": 500000,
+    "protocol_id": "c109dec02e274405a0c8b9b76956a75dfdd101c9cc5f42714e5a48b6efe158c9"
+  },
+  "formal_training_proposed": {
+    "budget_ticks_per_level_seed_method": 5000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "eval_n": 100,
+    "methods": [
+      "PPO-SP",
+      "PPO-BC"
+    ],
+    "status": "proposed_not_run"
+  },
+  "gates": {
+    "native_pilot_seed0": "PASS_EXECUTED_KAGGLE",
+    "new_interface_native_parity": "PENDING_RUNTIME",
+    "human_664_replay_conversion": "PENDING_RUNTIME",
+    "h1n_multiseed_replication": "PENDING",
+    "ppo_bc_end_to_end": "PENDING"
+  }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "target": 500000,
+    "ticks": 507904,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1576,
+        "both_goals_ever": 0,
+        "mean_raw_return": -86.42434514124304,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -884.1894514124313,
+          "navigation_progress": 19.945999999999874
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1000000,
+    "ticks": 1007616,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1598,
+        "both_goals_ever": 0,
+        "mean_raw_return": -82.6634349340869,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -846.4363493408681,
+          "navigation_progress": 19.801999999999943
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1500000,
+    "ticks": 1507328,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1592,
+        "both_goals_ever": 0,
+        "mean_raw_return": -86.0998008286254,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -881.9020082862531,
+          "navigation_progress": 20.903999999999893
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 2000000,
+    "ticks": 2000000,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "mean_ticks": 3600.0,
+        "cross": 0,
+        "takeoff": 1607,
+        "both_goals_ever": 0,
+        "mean_raw_return": -86.14417060263673,
+        "mean_legacy_return": 0.0,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 0.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 0.0,
+          "exit": 0.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -882.8117060263664,
+          "navigation_progress": 21.369999999999894
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  }
+]

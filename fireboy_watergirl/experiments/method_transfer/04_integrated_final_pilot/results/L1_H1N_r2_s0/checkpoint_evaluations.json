@@ -1,0 +1,163 @@
+[
+  {
+    "target": 500000,
+    "ticks": 506213,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 3,
+        "death": 7,
+        "timeout": 0,
+        "success_rate": 0.3,
+        "death_rate": 0.7,
+        "timeout_rate": 0.0,
+        "mean_ticks": 141.8,
+        "cross": 10,
+        "takeoff": 59,
+        "both_goals_ever": 3,
+        "mean_raw_return": 14.819535087719293,
+        "mean_legacy_return": -7.3,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {
+          "water:1:lava": 4,
+          "fire:0:water": 3
+        },
+        "reward_component_sums": {
+          "success": 90.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 30.0,
+          "exit": 18.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -12.56864912280702,
+          "navigation_progress": 22.764
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1000000,
+    "ticks": 1004249,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 5,
+        "death": 5,
+        "timeout": 0,
+        "success_rate": 0.5,
+        "death_rate": 0.5,
+        "timeout_rate": 0.0,
+        "mean_ticks": 156.7,
+        "cross": 12,
+        "takeoff": 55,
+        "both_goals_ever": 5,
+        "mean_raw_return": 22.81412105263157,
+        "mean_legacy_return": 6.8,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {
+          "fire:0:water": 3,
+          "water:1:lava": 2
+        },
+        "reward_component_sums": {
+          "success": 150.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 36.0,
+          "exit": 30.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -13.676789473684229,
+          "navigation_progress": 25.818000000000005
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 1500000,
+    "ticks": 1501872,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 5,
+        "death": 5,
+        "timeout": 0,
+        "success_rate": 0.5,
+        "death_rate": 0.5,
+        "timeout_rate": 0.0,
+        "mean_ticks": 150.5,
+        "cross": 12,
+        "takeoff": 49,
+        "both_goals_ever": 5,
+        "mean_raw_return": 22.824849122807013,
+        "mean_legacy_return": 6.9,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {
+          "water:1:lava": 2,
+          "fire:0:water": 3
+        },
+        "reward_component_sums": {
+          "success": 150.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 36.0,
+          "exit": 30.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -13.64550877192984,
+          "navigation_progress": 25.894
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  },
+  {
+    "target": 2000000,
+    "ticks": 2000075,
+    "evaluation": {
+      "stochastic": {
+        "episodes": 10,
+        "success": 10,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "mean_ticks": 197.8,
+        "cross": 20,
+        "takeoff": 33,
+        "both_goals_ever": 10,
+        "mean_raw_return": 43.2518947368421,
+        "mean_legacy_return": 44.1,
+        "milestone_episode_counts": {},
+        "control_episode_counts": {},
+        "death_hazard_episode_counts": {},
+        "reward_component_sums": {
+          "success": 300.0,
+          "death": 0.0,
+          "progress": 0.0,
+          "cross": 60.0,
+          "exit": 60.0,
+          "interaction": 0.0,
+          "cooperation": 0.0,
+          "control_activation": 0.0,
+          "subgoal_progress": -24.809052631578968,
+          "navigation_progress": 37.32800000000001
+        },
+        "shaping_event_episode_counts": {},
+        "stage_episode_counts": {}
+      }
+    }
+  }
+]

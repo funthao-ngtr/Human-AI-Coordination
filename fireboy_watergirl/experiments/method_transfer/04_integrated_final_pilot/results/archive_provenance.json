@@ -1,0 +1,8 @@
+{
+  "filename": "fwg_final_pilot_h1n_1_8_2000000_50_s10_i500000.zip",
+  "sha256": "e0d92d3731d940a2b734620e9b50ec9c16041b5f3cc84c9db6452c9e085b9477",
+  "bytes": 10783122,
+  "source_sha256_verified": "f337dcbf4b283205e07c70f94bdc7d08e16e1d5cc12d2c6f831c570f2d18ef57",
+  "levels": 8,
+  "notes": "Compact evidence only; original archive and model weights not uploaded."
+}

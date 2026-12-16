@@ -16,6 +16,10 @@ Offline verification is not native Gymnasium certification. Existing Task 1 and 
 - [Four-phase experiment index and flowchart](experiments/method_transfer/README.md)
 - [Transfer/reuse matrix](docs/method_transfer/overcooked_to_fwg_comparison.md)
 - [Final Pilot notebook](experiments/method_transfer/04_integrated_final_pilot/final_pilot.ipynb)
-- [Current reward candidate — not frozen](experiments/method_transfer/04_integrated_final_pilot/reward_candidate.json)
+- [Locked common H1N design](configs/method_transfer/h1n_locked.json)
+- [Task 5.2 environment interface](docs/method_transfer/task_5_2_environment_interface.md)
+- [Task 5.3 reward design and results](docs/method_transfer/task_5_3_reward_design.md)
+- [Kaggle verification and seed replication](experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb)
 
-The Final Pilot evaluates a common H1N repeat-2 configuration across Levels 1–8. The prior H1 experiment is historical; results pending for H1N all layouts. Seed-0 ablation on Level 1 achieved 100% success in each evaluation mode. No official FWG PPO-SP/PPO-BC training, multi-seed final replication or official evaluation is claimed by these pilot artifacts.
+The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. New runtime verification, multi-seed H1N replication and official SP/PPO-BC training remain pending. Legacy Task 3 environment remains intact.
+

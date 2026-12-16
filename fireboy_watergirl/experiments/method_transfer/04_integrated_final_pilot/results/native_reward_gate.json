@@ -1,0 +1,298 @@
+[
+  {
+    "level": 1,
+    "status": "PASS",
+    "ticks": 410,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 6.0,
+      "exit": 6.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -5.765456140350889,
+      "navigation_progress": 3.739999999999969
+    },
+    "paid_milestones": {},
+    "idle_100_ticks_reward": 0.0,
+    "discounted_shaping": -1.6653345369377348e-15,
+    "initial_potential": 0.0,
+    "initial_navigation_distance": 1922.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": 0.0,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 2,
+    "status": "PASS",
+    "ticks": 320,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 6.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -8.037473684210536,
+      "navigation_progress": 2.3879999999999977
+    },
+    "paid_milestones": {},
+    "idle_100_ticks_reward": -0.8719298245614127,
+    "discounted_shaping": -1.7438596491228076,
+    "initial_potential": 1.7438596491228069,
+    "initial_navigation_distance": 1275.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -0.8719298245614127,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 3,
+    "status": "PASS",
+    "ticks": 197,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 6.0,
+      "interaction": 2.0,
+      "cooperation": 0.0,
+      "control_activation": 1.0,
+      "subgoal_progress": -19.59990350877196,
+      "navigation_progress": 1.6100000000000012
+    },
+    "paid_milestones": {
+      "door:L6_LEFT_GATE": "interaction",
+      "door:L6_RIGHT_GATE": "interaction"
+    },
+    "idle_100_ticks_reward": -4.395321637426974,
+    "discounted_shaping": -8.790643274853814,
+    "initial_potential": 8.790643274853801,
+    "initial_navigation_distance": 860.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -4.395321637426974,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 4,
+    "status": "PASS",
+    "ticks": 406,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 6.0,
+      "exit": 6.0,
+      "interaction": 1.0,
+      "cooperation": 0.0,
+      "control_activation": 1.0,
+      "subgoal_progress": -16.11836315789475,
+      "navigation_progress": 3.699999999999965
+    },
+    "paid_milestones": {
+      "door:L8_GATE": "interaction"
+    },
+    "idle_100_ticks_reward": -1.1438596491228026,
+    "discounted_shaping": -2.2877192982456136,
+    "initial_potential": 2.287719298245614,
+    "initial_navigation_distance": 1902.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -1.1438596491228026,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 5,
+    "status": "PASS",
+    "ticks": 441,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 6.0,
+      "interaction": 0.0,
+      "cooperation": 2.0,
+      "control_activation": 1.0,
+      "subgoal_progress": -20.701379532163774,
+      "navigation_progress": 3.699999999999965
+    },
+    "paid_milestones": {
+      "door:REF1_GATE": "cooperation"
+    },
+    "idle_100_ticks_reward": -1.1836257309941534,
+    "discounted_shaping": -2.367251461988308,
+    "initial_potential": 2.3672514619883045,
+    "initial_navigation_distance": 1902.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -1.1836257309941534,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 6,
+    "status": "PASS",
+    "ticks": 2449,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 12.0,
+      "exit": 6.0,
+      "interaction": 1.0,
+      "cooperation": 2.0,
+      "control_activation": 1.5,
+      "subgoal_progress": -72.12842459981172,
+      "navigation_progress": 4.243999999999957
+    },
+    "paid_milestones": {
+      "door:L7_FINAL": "interaction",
+      "door:L7_MID_GATE": "cooperation"
+    },
+    "idle_100_ticks_reward": -0.8349340866290023,
+    "discounted_shaping": -1.669868173258005,
+    "initial_potential": 1.6698681732580039,
+    "initial_navigation_distance": 2177.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -0.8349340866290023,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 7,
+    "status": "PASS",
+    "ticks": 1400,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 3.0,
+      "exit": 6.0,
+      "interaction": 0.0,
+      "cooperation": 4.0,
+      "control_activation": 2.0,
+      "subgoal_progress": -45.58975519658521,
+      "navigation_progress": 5.699999999999935
+    },
+    "paid_milestones": {
+      "door:L11_TOP_GATE": "cooperation",
+      "lift:L11_ELEVATOR": "cooperation"
+    },
+    "idle_100_ticks_reward": -0.8992202729044774,
+    "discounted_shaping": -1.7984405458089632,
+    "initial_potential": 1.7984405458089667,
+    "initial_navigation_distance": 2902.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -0.8992202729044774,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  },
+  {
+    "level": 8,
+    "status": "PASS",
+    "ticks": 539,
+    "reward_components": {
+      "success": 30.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 6.0,
+      "interaction": 2.0,
+      "cooperation": 0.0,
+      "control_activation": 1.5,
+      "subgoal_progress": -19.88870454545459,
+      "navigation_progress": 4.979999999999952
+    },
+    "paid_milestones": {
+      "door:L15_GATE2": "interaction",
+      "door:L15_FINAL_GATE": "interaction"
+    },
+    "idle_100_ticks_reward": -0.8601010101010109,
+    "discounted_shaping": -1.7202020202020236,
+    "initial_potential": 1.7202020202020203,
+    "initial_navigation_distance": 2542.0,
+    "idle_reward_components": {
+      "success": 0.0,
+      "death": 0.0,
+      "progress": 0.0,
+      "cross": 0.0,
+      "exit": 0.0,
+      "interaction": 0.0,
+      "cooperation": 0.0,
+      "control_activation": 0.0,
+      "subgoal_progress": -0.8601010101010109,
+      "navigation_progress": 0.0
+    },
+    "repeat1_replay_only": true
+  }
+]
