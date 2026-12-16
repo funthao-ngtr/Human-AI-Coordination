@@ -1,4 +1,4 @@
-# Formal training outputs — not yet generated
+# Formal training outputs
 
 Raw artifacts are generated outside Git by default in fireboy_watergirl/runs/ (ignored). Keep them separately for each phase, method, layout and seed:
 
@@ -29,7 +29,7 @@ runs/
     ppo_bc/L01/seed_0/{hproxy,self}/...
 ```
 
-results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plots and source/checkpoint hashes, not raw model weights, private demonstrations or huge duplicate logs. Exploratory transfer-pilot evidence remains in experiments/method_transfer/ (four phases). This directory is intentionally empty of experimental results until real runs complete.
+results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plots and source/checkpoint hashes, not raw model weights, private demonstrations or huge duplicate logs. Exploratory transfer-pilot evidence remains in experiments/method_transfer/ (four phases). [Native integration smoke results](integration_smoke/README.md) are reviewed smoke-only evidence; human-model, representative pilot and official results remain pending.
 
 ## Artifact naming convention
 

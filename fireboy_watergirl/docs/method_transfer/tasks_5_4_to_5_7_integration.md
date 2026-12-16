@@ -1,6 +1,6 @@
 # Task 5.4–5.7 — Training integration preparation (17/12/2026)
 
-**Status: prepared, not certified.** All pipeline source is organized and compiled. NumPy-only tests PASS; PyTorch/Gymnasium/Pygame unavailable in the preparation executor, so Torch/native smoke, real BC/HProxy training, PPO-BC pilot and formal training are NOT executed here. Task 5.2/5.3 runtime/seed gates stay pending. No fabricated learning curves/checkpoints/results. The official release gate is closed.
+**Status: native smoke PASS, not certified for formal training.** NumPy and compilation PASS, followed by Kaggle PyTorch/native smoke on both methods (L1 seed0, 512 ticks/run, random BC fixture). [Reviewed evidence](../../results/formal_training/integration_smoke/README.md). Real BC/HProxy training, PPO pilots, Task 5.2/5.3 runtime/seed gates and formal approval remain pending. The official release gate is closed.
 
 ## 1. Common interface and run configuration
 
@@ -38,8 +38,8 @@ Pin: [739950a079cdaed5a44fcc662efc40244c205d06](https://github.com/HumanCompatib
 |---|---|
 | Common config / role / duration-aware GAE / schedule / formal block | NumPy offline PASS |
 | Source syntax | Compile PASS |
-| Torch PPO update ignores excluded BC samples | Test prepared, NOT RUN |
-| Native SP + fixture PPO-BC smoke, exact checkpoint replay resume, load evaluation | Script prepared, NOT RUN |
+| Torch PPO update ignores excluded BC samples | Kaggle PASS |
+| Native SP + fixture PPO-BC smoke, exact checkpoint replay resume, load evaluation | Kaggle PASS_SMOKE_ONLY |
 | Native adapter parity and 664 human replay | Task 5.2 notebook pending |
 | H1N independent seed replication | Task 5.3 notebook pending |
 | Human BC/HProxy selected checkpoint and validation, rollout | Prepared, NOT RUN |
@@ -51,7 +51,7 @@ Pin: [739950a079cdaed5a44fcc662efc40244c205d06](https://github.com/HumanCompatib
 Output directory: [results organization](../../results/formal_training/README.md); all raw data/checkpoints in runs/ or Kaggle working, ignored. Every run has own config, logs, checkpoints, evaluation, status. [Matrix runner](../../scripts/formal_training/run_matrix.py) keeps method/layout/seed separated, validates reused complete run identity; resume only valid checkpoint. [Curve exporter](../../scripts/formal_training/export_curves.py). Evaluation [evaluate_ppo.py](../../evaluation/evaluate_ppo.py): same fixed HProxy checkpoint, seed and stochastic evaluation episodes for both methods; PPO in Fireboy and Watergirl reported separately, no model update; self-play evaluation separate. Fixed final training budget checkpoint, report raw team outcomes and discounted return, duration, crossing, control frequency. Screening does not select formal checkpoint. 100 episodes/role per formal run proposed; report seed mean and variation, do not count evaluation episodes as independent training seeds. No L9–10 training.
 
 ### Run order
-1. [01 Integration smoke](../../notebooks/formal_training/01_integration_smoke.ipynb) (CPU; no human data needed).
+1. [01 Integration smoke](../../notebooks/formal_training/01_integration_smoke.ipynb) — completed; [reviewed PASS evidence](../../results/formal_training/integration_smoke/README.md) (CPU; no human data needed).
 2. [02 Human Models](../../notebooks/formal_training/02_human_models.ipynb) after Task 5.2 conversion PASS. BC and HProxy separately selected; source human comparison optional.
 3. [03 PPO Pilot](../../notebooks/formal_training/03_ppo_pilot.ipynb) after selected BC available; can run SP-only pilot earlier by setting methods. Default L1/L3 seed0 both methods; extend L5/L8 and seeds after smoke gates. Do not claim representative replication with default subset alone.
 4. Review actual outputs, verify source/config and approve release before formal training. Run matrix with profile formal only after all gates PASS; actual proposed 5M × 8 ×3 ×2 =240M target native ticks.

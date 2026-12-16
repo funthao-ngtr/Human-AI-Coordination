@@ -12,5 +12,13 @@
   },
   "approved_source_commit": null,
   "note": "Do not mark PASS or allow formal training without actual recorded artifacts and group review.",
-  "approved_source_sha256": null
+  "approved_source_sha256": null,
+  "verified_evidence": {
+    "native_integration_smoke": {
+      "status": "PASS_SMOKE_ONLY",
+      "path": "results/formal_training/integration_smoke/README.md",
+      "source_commit": "58de20fdf1e5cca32f8961a54467d99bc8233580",
+      "scope": "L1 seed0, random frozen BC fixture; both native pipelines, masked PPO, exact resume and checkpoint reload. No learning/replication or trained-BC approval."
+    }
+  }
 }

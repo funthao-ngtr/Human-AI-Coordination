@@ -1,0 +1,56 @@
+{
+  "status": "PASS_SMOKE_ONLY",
+  "fixture": true,
+  "methods": [
+    {
+      "method": "self_play",
+      "exact_resume": true,
+      "bc_frozen": false,
+      "status": {
+        "status": "SMOKE_ONLY",
+        "run_id": "a06fea948d9848b9483e6217403066d11541539c049828793d582bfeb0270edc",
+        "updates": 8,
+        "ticks": 512,
+        "target_ticks": 512,
+        "overshoot_ticks": 0,
+        "decisions": 256,
+        "ppo_samples": 512,
+        "bc_samples": 0,
+        "outcomes": {},
+        "method": "self_play",
+        "partner": null,
+        "elapsed_seconds": 0.37057440299992095,
+        "model_sha256": "0aa3a049f22f4d90babb14be25e92db85a178c8fdfcdb884244df45792014e40"
+      }
+    },
+    {
+      "method": "ppo_bc",
+      "exact_resume": true,
+      "bc_frozen": true,
+      "status": {
+        "status": "SMOKE_ONLY",
+        "run_id": "2356e6ca37f583c3b8ec4d51b4823e376dd35ed8fdc4dec89db047f6f4037f31",
+        "updates": 8,
+        "ticks": 512,
+        "target_ticks": 512,
+        "overshoot_ticks": 0,
+        "decisions": 256,
+        "ppo_samples": 256,
+        "bc_samples": 256,
+        "outcomes": {},
+        "method": "ppo_bc",
+        "partner": {
+          "file_sha256": "0ae822751807cd77271bb081829be19eea8fb74137eff2f2f86cd18cbece4be5",
+          "weight_sha256": "99640c4dbec8a15d6ad2b7cee6abaf71f6bb15a39c82088da7613bdf2f646509",
+          "purpose": "bc",
+          "dataset_sha256": null,
+          "fixture": true,
+          "selected_seed": null
+        },
+        "elapsed_seconds": 0.36412895300003356,
+        "model_sha256": "875539f41cfef2a9d7d4ab6b61872d0ace5fc36816c5e4e9447b2c6e8165597b"
+      }
+    }
+  ],
+  "note": "Random BC fixture only; actual trained BC partner still needs end-to-end pilot."
+}

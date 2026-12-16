@@ -32,5 +32,5 @@ The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 
 - [Organized output schema](results/formal_training/README.md)
 - Kaggle: [01 native smoke](notebooks/formal_training/01_integration_smoke.ipynb), [02 human models](notebooks/formal_training/02_human_models.ipynb), [03 PPO pilots](notebooks/formal_training/03_ppo_pilot.ipynb), [04 evaluation](notebooks/formal_training/04_evaluation.ipynb).
 
-Source prepared; offline NumPy checks and compilation PASS. Runtime tests and trained models are pending. Common H1N uses the same native interface and recipe in both methods; PPO-BC schedule is proposed; formal launch remains blocked by the review gate. Raw runs and converted human data are not committed.
+Source prepared; offline NumPy checks, compilation, and [native PyTorch integration smoke](results/formal_training/integration_smoke/README.md) PASS for both PPO methods with a random frozen BC fixture. Actual trained BC/HProxy, representative PPO pilots, replication and approval remain pending. Common H1N uses the same native interface and recipe in both methods; PPO-BC schedule is proposed; formal launch remains blocked by the review gate. Raw runs and converted human data are not committed.
 

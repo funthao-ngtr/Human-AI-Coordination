@@ -1,0 +1,94 @@
+{
+  "status": "PASS_SMOKE_ONLY",
+  "archive_sha256": "0f705df269127e1bb48d7948bf5d27920074ed119537116646fea19eafbbe7b2",
+  "notebook_sha256": "ce81b7713267c13fc276883a48716aca189c9cddc79558b2e9979edea5139764",
+  "source_commit": "58de20fdf1e5cca32f8961a54467d99bc8233580",
+  "source_sha256": "481af878fc969a41d675e473984e3c1815c66f7dc7c36762ac64bc20043e49a9",
+  "methods": {
+    "self_play": {
+      "configs_identical": true,
+      "updates_identical_excluding_elapsed_seconds": true,
+      "finite_logged_losses": true,
+      "model_sha256": "0aa3a049f22f4d90babb14be25e92db85a178c8fdfcdb884244df45792014e40",
+      "final_checkpoint_tensor_payloads_identical": true,
+      "tensor_payload_count": 34,
+      "checkpoint_file_sha256": {
+        "continuous": {
+          "latest.pt": "8532d0efd8f70493748c65abcadd4d0042edfa62d73d83b1ff317e441636b386",
+          "ticks_000000256.pt": "2a67015082b5700a50db4812caf8107dcac53a10267e13d72e9b1e90c54b51d3",
+          "ticks_000000512.pt": "4fe6faa954725ce49484ca79fdae8185caa105ffce332075317850a5e5cda8e2",
+          "final.pt": "18ba41effa4e0428443b6b65115b000a588de20e6a2c90564d3a574ac38586e7"
+        },
+        "resume": {
+          "latest.pt": "6127a2cf87102b5d4943a3800e1e67fa386c377a578246d9ea32d1580f321efe",
+          "ticks_000000256.pt": "1b87835532c1e3e714d124fe21b7ac5976ef377071b0440a6e2fc5d0d701fa5d",
+          "ticks_000000512.pt": "8827c46a09b21c595e047d60865af23aab1fc3e2e8042c0bf98b7e53d0d6e8f0",
+          "final.pt": "940742f84ba4a86a46665db48f89dbfd684fcf391641dccecf16e391f2cd9b5e"
+        }
+      },
+      "training_ticks_per_run": 512,
+      "joint_decisions_per_run": 256,
+      "ppo_agent_samples_per_run": 512,
+      "bc_agent_samples_per_run": 0,
+      "completed_training_episodes": 0,
+      "bc_frozen_all_updates": null,
+      "evaluation": {
+        "episodes": 2,
+        "mode": "stochastic",
+        "seed_base": 90900,
+        "success": 0,
+        "death": 2,
+        "timeout": 0
+      }
+    },
+    "ppo_bc": {
+      "configs_identical": true,
+      "updates_identical_excluding_elapsed_seconds": true,
+      "finite_logged_losses": true,
+      "model_sha256": "875539f41cfef2a9d7d4ab6b61872d0ace5fc36816c5e4e9447b2c6e8165597b",
+      "final_checkpoint_tensor_payloads_identical": true,
+      "tensor_payload_count": 34,
+      "checkpoint_file_sha256": {
+        "continuous": {
+          "latest.pt": "30e1bb4c296172c32d49a59d28225c5b93db65ecf4ba27fc872a88b84ff481df",
+          "ticks_000000256.pt": "94269ac005d5b1df76962ff6f215293bdbf65eb253c364fb2489d3ae0935c75b",
+          "ticks_000000512.pt": "2cee71416651a2930b9caab84747eef89c7cdbe43d30d7bbff8b5c81e85ed1ca",
+          "final.pt": "a0a2e5872fabd083d4df5c4b29c9c98613810a4c8f80b5ffcf6012a8482b2d2c"
+        },
+        "resume": {
+          "latest.pt": "9be8d0c54e5cf1e1d87a13f0b1d17f47ebba7370de94ef9af09da813c17966c2",
+          "ticks_000000256.pt": "e518d83fa6813a7ecb4fb26acf8f32c5475a09a76be240933653d24403143668",
+          "ticks_000000512.pt": "6d9b0b2584a92033cad657f88dbbb4a84cd8f64081f5d507f304d961f4ff027b",
+          "final.pt": "72aa307b70a1e7e8a7f689706911c94579fc4b3c43442d8d4dad0234726335f5"
+        }
+      },
+      "training_ticks_per_run": 512,
+      "joint_decisions_per_run": 256,
+      "ppo_agent_samples_per_run": 256,
+      "bc_agent_samples_per_run": 256,
+      "completed_training_episodes": 0,
+      "bc_frozen_all_updates": true,
+      "evaluation": {
+        "episodes": 2,
+        "mode": "stochastic",
+        "seed_base": 90900,
+        "success": 0,
+        "death": 0,
+        "timeout": 2
+      }
+    }
+  },
+  "limitations": [
+    "Level 1 only, one training seed, 512 ticks per run; no completed training episodes.",
+    "BC fixture is random and not trained on human data.",
+    "Evaluation tests checkpoint loading with two PPO roles, not HProxy or real BC.",
+    "Offline audit verifies archived logs and checkpoint tensor payloads without deserialization; Kaggle executed native/PyTorch tests."
+  ],
+  "common_config_identical_except_method_and_partner_schedule": true,
+  "fixture_bc_file_sha256": "0ae822751807cd77271bb081829be19eea8fb74137eff2f2f86cd18cbece4be5",
+  "notebook_reported_tests": [
+    "PASS: NumPy GAE/terminal/timeout/duration/role masks, schedule, common config, closed release gate.",
+    "PASS: PPO update ignores excluded BC action/log-prob samples.",
+    "PASS: both native methods, exact resume, frozen BC, evaluation checkpoint load"
+  ]
+}

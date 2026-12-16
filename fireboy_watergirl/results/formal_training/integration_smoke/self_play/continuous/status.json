@@ -1,0 +1,16 @@
+{
+  "status": "SMOKE_ONLY",
+  "run_id": "a06fea948d9848b9483e6217403066d11541539c049828793d582bfeb0270edc",
+  "updates": 8,
+  "ticks": 512,
+  "target_ticks": 512,
+  "overshoot_ticks": 0,
+  "decisions": 256,
+  "ppo_samples": 512,
+  "bc_samples": 0,
+  "outcomes": {},
+  "method": "self_play",
+  "partner": null,
+  "elapsed_seconds": 0.5835288849999642,
+  "model_sha256": "0aa3a049f22f4d90babb14be25e92db85a178c8fdfcdb884244df45792014e40"
+}

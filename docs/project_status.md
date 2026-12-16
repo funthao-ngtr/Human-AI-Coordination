@@ -30,7 +30,7 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 ### Task 5.4–5.7 preparation — 17/12/2026
 
 - [Training package](../fireboy_watergirl/training/README.md) and [integration analysis](../fireboy_watergirl/docs/method_transfer/tasks_5_4_to_5_7_integration.md): shared PPO runner, duration-aware GAE, per-episode role-aware BC partner, masked PPO updates, checkpoint/resume, independent BC/HProxy training and evaluation; organized output directories. NumPy offline tests and syntax PASS.
-- [Four Kaggle launchers](../fireboy_watergirl/notebooks/formal_training/) for native smoke, human training, actual PPO pilot and evaluation. No Torch/native execution or human model training in this commit; real BC integration, representative pilots, multi-seed verification and approval remain pending. Formal profile blocked by release gate.
+- [Four Kaggle launchers](../fireboy_watergirl/notebooks/formal_training/) for native smoke, human training, actual PPO pilot and evaluation. [Native PyTorch integration smoke](../fireboy_watergirl/results/formal_training/integration_smoke/README.md) PASS_SMOKE_ONLY (17/12/2026): both methods on L1, 512 ticks/run, exact resume, frozen random BC fixture, checkpoint reload. No actual human-model training; real BC integration, representative pilots, multi-seed verification and approval remain pending. Formal profile blocked by release gate.
 
 ## Repository cleanup
 

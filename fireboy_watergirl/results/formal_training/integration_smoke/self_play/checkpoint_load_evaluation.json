@@ -1,0 +1,123 @@
+{
+  "metrics": {
+    "episodes": 2,
+    "seed_base": 90900,
+    "mode": "stochastic",
+    "level": 1,
+    "ppo_role": null,
+    "success": 0,
+    "death": 2,
+    "timeout": 0,
+    "success_rate": 0.0,
+    "death_rate": 1.0,
+    "timeout_rate": 0.0,
+    "mean_ticks": 551.5,
+    "mean_raw_return": 0.12364912280701745,
+    "mean_discounted_return": -0.14119628815138707,
+    "crossings": 0,
+    "takeoffs": 48,
+    "controls": {},
+    "action_counts": [
+      [
+        90,
+        73,
+        117,
+        90,
+        87,
+        95
+      ],
+      [
+        96,
+        96,
+        93,
+        84,
+        89,
+        94
+      ]
+    ]
+  },
+  "episodes": [
+    {
+      "episode": 0,
+      "seed": 90900,
+      "outcome": "death",
+      "ticks": 642,
+      "raw_return": 0.06121052631578927,
+      "discounted_return": -0.05150762190403549,
+      "cross": 0,
+      "takeoff": 28,
+      "controls": [],
+      "reward_components": {
+        "success": 0.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 0.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -0.5767894736842107,
+        "navigation_progress": 0.6380000000000005
+      },
+      "action_counts": [
+        [
+          44,
+          40,
+          67,
+          55,
+          57,
+          58
+        ],
+        [
+          49,
+          60,
+          62,
+          51,
+          44,
+          55
+        ]
+      ]
+    },
+    {
+      "episode": 1,
+      "seed": 90901,
+      "outcome": "death",
+      "ticks": 461,
+      "raw_return": 0.18608771929824564,
+      "discounted_return": -0.23088495439873863,
+      "cross": 0,
+      "takeoff": 20,
+      "controls": [],
+      "reward_components": {
+        "success": 0.0,
+        "death": 0.0,
+        "progress": 0.0,
+        "cross": 0.0,
+        "exit": 0.0,
+        "interaction": 0.0,
+        "cooperation": 0.0,
+        "control_activation": 0.0,
+        "subgoal_progress": -0.09391228070175439,
+        "navigation_progress": 0.2799999999999999
+      },
+      "action_counts": [
+        [
+          46,
+          33,
+          50,
+          35,
+          30,
+          37
+        ],
+        [
+          47,
+          36,
+          31,
+          33,
+          45,
+          39
+        ]
+      ]
+    }
+  ]
+}
