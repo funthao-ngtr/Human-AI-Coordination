@@ -23,3 +23,14 @@ Offline verification is not native Gymnasium certification. Existing Task 1 and 
 
 The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. New runtime verification, multi-seed H1N replication and official SP/PPO-BC training remain pending. Legacy Task 3 environment remains intact.
 
+
+## Task 5.4–5.7 — Integrated training preparation (17/12/2026)
+
+- [Task 5 canonical method-transfer index](docs/method_transfer/method_transfer_analysis.md)
+- [SP, Human Model, PPO-BC and validation report](docs/method_transfer/tasks_5_4_to_5_7_integration.md)
+- [Training package](training/README.md), [common configuration](configs/formal_training/common.json), [Human Model configuration](configs/formal_training/human.json)
+- [Organized output schema](results/formal_training/README.md)
+- Kaggle: [01 native smoke](notebooks/formal_training/01_integration_smoke.ipynb), [02 human models](notebooks/formal_training/02_human_models.ipynb), [03 PPO pilots](notebooks/formal_training/03_ppo_pilot.ipynb), [04 evaluation](notebooks/formal_training/04_evaluation.ipynb).
+
+Source prepared; offline NumPy checks and compilation PASS. Runtime tests and trained models are pending. Common H1N uses the same native interface and recipe in both methods; PPO-BC schedule is proposed; formal launch remains blocked by the review gate. Raw runs and converted human data are not committed.
+

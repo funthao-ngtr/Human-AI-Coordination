@@ -1,0 +1,16 @@
+{
+  "status": "PENDING",
+  "official_launch_allowed": false,
+  "required": {
+    "task52_native_wrapper_parity": "PENDING",
+    "task52_human_conversion": "PENDING",
+    "task53_h1n_replication": "PENDING",
+    "task54_native_selfplay_smoke_pilot_replication": "PENDING",
+    "task55_bc_hproxy_validation_and_rollout": "PENDING",
+    "task56_frozen_bc_smoke_pilot": "PENDING",
+    "task57_common_config_checkpoint_evaluation_audit": "PENDING"
+  },
+  "approved_source_commit": null,
+  "note": "Do not mark PASS or allow formal training without actual recorded artifacts and group review.",
+  "approved_source_sha256": null
+}

@@ -1,0 +1,57 @@
+# Task 5.4–5.7 — Training integration preparation (17/12/2026)
+
+**Status: prepared, not certified.** All pipeline source is organized and compiled. NumPy-only tests PASS; PyTorch/Gymnasium/Pygame unavailable in the preparation executor, so Torch/native smoke, real BC/HProxy training, PPO-BC pilot and formal training are NOT executed here. Task 5.2/5.3 runtime/seed gates stay pending. No fabricated learning curves/checkpoints/results. The official release gate is closed.
+
+## 1. Common interface and run configuration
+
+H1N design [locked config](../../configs/method_transfer/h1n_locked.json); L1–L8 (each layout separate policy), role feature 0=Fireboy/1=Watergirl, 664 float32, 6 categorical actions, joint [fire,water], same 3600 physics-tick horizon, repeat 2, gamma_tick .995, lambda_tick .95, same reward; no reward annealing/curriculum warm-start. See [environment](task_5_2_environment_interface.md) and [reward](task_5_3_reward_design.md). Native [TransferEnv](../../environment/transfer_env.py) used for all PPO and deployment, not proxy.
+
+[common config](../../configs/formal_training/common.json) preserves H1N pilot 64 env ×64 decisions; 64×64 tanh shared actor-critic, orthogonal initialization (actor gain .01, critic gain 1); PPO clip .2, value coefficient .5, entropy .01, Adam .0003 eps 1e-5, 4 epochs, minibatch 512, grad clip .5. Exact minibatches + final short batch, unlike pilot array_split; acknowledge change. Fixed LR/entropy and no adaptive KL; record approximate KL, clip fraction, entropy and loss. PyTorch port rather than numerical reproduction RLlib. CPU training. 2M tick pilot, proposed 5M tick formal per method/layout/seed, seeds 0/1/2; both methods use same target and bounded vector-step overshoot <2*n physics ticks, report actual tick and agent sample counts rather than equate optimizer updates or force BC through PPO loss.
+
+## 2. Task 5.4 — PPO Self-play
+
+[Entry point](../../training/self_play/train_selfplay.py) calls [shared runner](../../training/common/runner.py), [rollout](../../training/common/rollout.py), [GAE](../../training/common/gae.py), [PPO](../../training/common/ppo.py). Both roles share one policy/value network, independent categorical sampling conditioned on role. At each decision collect joint action, original macro reward, duration d, final observation and terminal/truncated flags. For each role: delta = R + gamma_tick^d * (1-terminated) * V(next) - V(current); recursion uses (gamma_tick*lambda_tick)^d and masks any episode end. Timeout bootstraps final observation, death/success zero; no leakage across resets. Reward reported once, duplicated only for trainable role advantage. Normalize advantage only on PPO samples; clipped ratio objective, value MSE, entropy, gradient clipping. Actual PPO samples and BC samples separately counted.
+
+Checkpoint includes model/optimizer, Python/NumPy/Torch RNG, seed, counters, partner schedule/config, source hashes, complete in-flight episode action histories, role masks and observations/true states. Resume reconstructs native in-flight states with recorded actions; reject divergence or mismatched code/config/partner/dependency version. Append JSONL logs and truncate uncheckpointed records on resume. Fixed-budget final checkpoint plus interval milestones. Independent screen (PPO/PPO both methods, no HProxy) is diagnostic; does not choose the official checkpoint.
+
+## 3. Task 5.5 — Human Model
+
+[Human configuration](../../configs/formal_training/human.json); [BC](../../training/behavior_cloning/train_bc.py), [HProxy](../../training/behavior_cloning/train_hproxy.py). Use only native replay conversion PASS with exact repeat-2 mask; preserve original four pair/player/episode-disjoint splits. Audit all four converted manifests and shard file hashes before training; reject overlap, invalid role label, scope outside L1–8, missing samples. One shared role-conditioned model per purpose across train layouts; no comparing per-layout separately trained models. 664→64 ReLU→64 ReLU→6 logits, Adam 1e-3, categorical cross entropy, uniform shuffled train samples, no extra normalization. Proposed seeds 0/1/2, max 30 epochs, patience 6, batch 512. These are preliminary choices, not known-optimal. Unweighted loss retains empirical action distribution; class imbalance addressed diagnostically with macro-F1, per-action recall/F1, confusion, per-role/layout accuracy, train NLL/validation NLL gap, not silently oversampling validation. Stable-anchor selection changes distribution; report source audit. Selection: lowest validation NLL independently per purpose; tie higher macro-F1, then seed, epoch. Never select PPO using HProxy. Separate trained BC/HProxy files with purpose, interface-recipe fingerprint, full dataset fingerprint, validation metrics and selected seed. Human rollout self-pair evaluation uses native stochastic sampling, reports outcomes/actions/time, optional original held-out human baseline; not actual participant trial. Original paper compares human model proficiency; FWG reports each on its disjoint validation split and does not claim HProxy must outperform BC or that raw cross-split metrics are paired. Optional rollout baseline uses held-out stable anchors vs rollout decisions and cannot prove human-likeness alone. Training output kept private; no participant IDs committed.
+
+## 4. Task 5.6 — PPO-BC
+
+[Entry point](../../training/ppo_bc/train_ppo_bc.py) uses identical runner and reward. At least one PPO role in every episode. At reset, partner selected with probability from linearly interpolated schedule; uniformly random assignment of BC to Fireboy or Watergirl, masks fixed until termination/truncation. If no BC, two PPO roles share weights. Proposed **one common schedule for every FWG layout**: p=0 through 15% of target physics ticks, linear p=0→1 over 15–75%, p=1 thereafter. No additional behavior-cloning loss on PPO. Original schedule varied by Overcooked layout; 15/75 is our declared normalized adaptation, not an upstream default or experimentally verified optimum. Smoke uses p=1 specifically to exercise BC. BC weights require_grad=False, eval mode, no optimizer membership, SHA256 checked at updates/checkpoints, BC samples excluded from objective and advantage normalization. HProxy is rejected as training partner; random fixture restricted to smoke and explicitly not a trained partner. Real validated BC checkpoint required for pilot.
+
+## 5. Source audit against the pinned author repository
+
+Pin: [739950a079cdaed5a44fcc662efc40244c205d06](https://github.com/HumanCompatibleAI/overcooked_ai/tree/739950a079cdaed5a44fcc662efc40244c205d06). Reviewed directly during implementation:
+- [rllib.py lines 123–124](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/rllib/rllib.py#L123-L124): SP schedule zero.
+- [lines 262–281](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/rllib/rllib.py#L262-L281): always PPO, random BC partner based on factor, shuffle role positions.
+- [lines 370–391](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/rllib/rllib.py#L370-L391): piecewise-linear partner schedule.
+- [lines 488–501](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/rllib/rllib.py#L488-L501): update schedule at training result by timestep_total, separate reward factor. FWG updates p for reset at vector joint ticks; not exact RLlib timing; H1N fixed shaping.
+- [lines 734–755](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/rllib/rllib.py#L734-L755): mappings and policies_to_train PPO only.
+- PPO objective, original architectural/hyperparameter audit: [Task 5.1](overcooked_to_fwg_comparison.md), [Overcooked implementation comparison](../../../overcooked/reports/reproduction/paper_implementation_comparison.md); [upstream PPO configuration](https://github.com/HumanCompatibleAI/overcooked_ai/blob/739950a079cdaed5a44fcc662efc40244c205d06/src/human_aware_rl/ppo/ppo_rllib_client.py). FWG differs in observation, action physics, framework, optimizer/minibatch/entropy/KL and shaping. No exact parity claim.
+
+## 6. Task 5.7 — validation gates and output management
+
+| Gate | Current |
+|---|---|
+| Common config / role / duration-aware GAE / schedule / formal block | NumPy offline PASS |
+| Source syntax | Compile PASS |
+| Torch PPO update ignores excluded BC samples | Test prepared, NOT RUN |
+| Native SP + fixture PPO-BC smoke, exact checkpoint replay resume, load evaluation | Script prepared, NOT RUN |
+| Native adapter parity and 664 human replay | Task 5.2 notebook pending |
+| H1N independent seed replication | Task 5.3 notebook pending |
+| Human BC/HProxy selected checkpoint and validation, rollout | Prepared, NOT RUN |
+| Actual frozen trained BC smoke/pilot; SP representative pilot/replication | Prepared, NOT RUN |
+| Official matched-budget 3-seed training | Blocked |
+
+[release gate](../../configs/formal_training/release_gate.json): formal requires all recorded PASS, approved source commit and actual source fingerprint (excludes release_gate.json itself). Never bypass solely to start training. Tests are not experiment outcomes. Native smoke fixture uses 512 ticks, pBC=1, exact continuous vs paused/replayed run comparison, then evaluation of loaded checkpoint. Actual trained BC smoke after 5.5. Final pilot of Task 5.3 was from historical experimental PPO, not this integrated pipeline.
+
+Output directory: [results organization](../../results/formal_training/README.md); all raw data/checkpoints in runs/ or Kaggle working, ignored. Every run has own config, logs, checkpoints, evaluation, status. [Matrix runner](../../scripts/formal_training/run_matrix.py) keeps method/layout/seed separated, validates reused complete run identity; resume only valid checkpoint. [Curve exporter](../../scripts/formal_training/export_curves.py). Evaluation [evaluate_ppo.py](../../evaluation/evaluate_ppo.py): same fixed HProxy checkpoint, seed and stochastic evaluation episodes for both methods; PPO in Fireboy and Watergirl reported separately, no model update; self-play evaluation separate. Fixed final training budget checkpoint, report raw team outcomes and discounted return, duration, crossing, control frequency. Screening does not select formal checkpoint. 100 episodes/role per formal run proposed; report seed mean and variation, do not count evaluation episodes as independent training seeds. No L9–10 training.
+
+### Run order
+1. [01 Integration smoke](../../notebooks/formal_training/01_integration_smoke.ipynb) (CPU; no human data needed).
+2. [02 Human Models](../../notebooks/formal_training/02_human_models.ipynb) after Task 5.2 conversion PASS. BC and HProxy separately selected; source human comparison optional.
+3. [03 PPO Pilot](../../notebooks/formal_training/03_ppo_pilot.ipynb) after selected BC available; can run SP-only pilot earlier by setting methods. Default L1/L3 seed0 both methods; extend L5/L8 and seeds after smoke gates. Do not claim representative replication with default subset alone.
+4. Review actual outputs, verify source/config and approve release before formal training. Run matrix with profile formal only after all gates PASS; actual proposed 5M × 8 ×3 ×2 =240M target native ticks.

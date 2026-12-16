@@ -1,0 +1,16 @@
+{
+  "version":"fwg-human-664-v1-draft",
+  "interface":"fwg-h1n-664-r2-v1",
+  "architecture":{"obs_dim":664,"actions":6,"hidden":[64,64],"activation":"relu"},
+  "optimizer":"Adam",
+  "learning_rate":0.001,
+  "batch_size":512,
+  "max_epochs":30,
+  "patience":6,
+  "seeds":[0,1,2],
+  "objective":"unweighted categorical cross entropy",
+  "normalization":"none",
+  "selection":"lowest purpose-specific validation NLL; tie by higher macro-F1 then seed/epoch",
+  "scope":"one role-conditioned BC model and one independent HProxy across L1-L8",
+  "status":"proposed; no trained checkpoints yet"
+}

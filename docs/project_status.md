@@ -26,7 +26,14 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 - [Task 5.2](../fireboy_watergirl/docs/method_transfer/task_5_2_environment_interface.md): 664-d/repeat-2 shared wrapper and converter implemented; native pilot evidence, source parity and offline synthetic tests PASS; 372 human episodes action/split audited. Native new wrapper parity, converted dataset and PPO-BC integration pending.
 - [Task 5.3](../fireboy_watergirl/docs/method_transfer/task_5_3_reward_design.md): pilot evidence and common config locked; independent seeds 1/2 representative replication pending. No claim of official FWG training/evaluation in this commit. Original ZIP archives and model weights remain external, with provenance in the [manifest](../fireboy_watergirl/experiments/method_transfer/artifact_manifest.csv).
 
+
+### Task 5.4–5.7 preparation — 17/12/2026
+
+- [Training package](../fireboy_watergirl/training/README.md) and [integration analysis](../fireboy_watergirl/docs/method_transfer/tasks_5_4_to_5_7_integration.md): shared PPO runner, duration-aware GAE, per-episode role-aware BC partner, masked PPO updates, checkpoint/resume, independent BC/HProxy training and evaluation; organized output directories. NumPy offline tests and syntax PASS.
+- [Four Kaggle launchers](../fireboy_watergirl/notebooks/formal_training/) for native smoke, human training, actual PPO pilot and evaluation. No Torch/native execution or human model training in this commit; real BC integration, representative pilots, multi-seed verification and approval remain pending. Formal profile blocked by release gate.
+
 ## Repository cleanup
 
 [Report index](../overcooked/reports/README.md) is canonical entry point. 311 legacy files removed from main checkout only; [archive snapshot](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/564c9e59b0f2c7973462f22f9550010a1154630e/outdated_repo) and archive branch preserve all files. FWG pilot paths are consolidated under the four-phase index; old files remain accessible in the pre-cleanup commit.
+
 
