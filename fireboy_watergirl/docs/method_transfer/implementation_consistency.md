@@ -21,13 +21,13 @@ Local NumPy [offline contract audit](../../results/formal_training/consistency/o
 | Source comparison to Carroll/RLlib | [Reuse audit](overcooked_to_fwg_comparison.md), [integration analysis](training_pipeline_integration.md) | Recorded differences, no claim of exact numerical replication |
 | Selected BC+HProxy | [Reselection and native reports](human_event_aware_pilot.md) | 16/16 selected-model reports; 48 candidate hashes and BC identity verified; final common loader/runtime review pending |
 | Actual integrated pilot evidence | [Trained BC pilot and smoke](../../results/formal_training/ppo_bc_pilot/L01/seed_0/README.md) | L1 seed0 2M, technical PASS; current HProxy compatibility pending |
-| Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Actual trained BC pilot source 2d9ca671 fingerprint recorded; formal approval withheld |
+| Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Actual trained BC pilot source 2d9ca671 fingerprint recorded; formal launch authorized with documented waivers |
 
 ## Final Task 5 scope
 
 The [implementation transfer report](implementation_transfer_report.md) maps the original task bullets to existing evidence. Historical H1N SP pilots and representative replications meet the research pilot scope; they are not identical to the integrated runner. A new matched integrated SP pilot is optional supplemental evidence, not required simply to repeat historical learning tests. Actual integrated trained-BC pilot is complete at L1 seed0.
 
-The [scoped verifier](../../scripts/formal_training/verify_task5_scope.py) and matched-pilot notebook are retained for traceability, but not requested as additional runs for this design lock. The fresh current-source SP resume smoke, actual PPO/HProxy evaluation in both roles, and direct private-shard re-audit are not newly executed. No PASS is inferred for these checks. The design is locked by user decision; [formal release approval](../../configs/formal_training/release_gate.json) is distinct and remains pending. See [final lock decision](implementation_lock.md).
+The [scoped verifier](../../scripts/formal_training/verify_task5_scope.py) and matched-pilot notebook are retained for traceability, but not requested as additional runs for this design lock. The fresh current-source SP resume smoke, actual PPO/HProxy evaluation in both roles, and direct private-shard re-audit are not newly executed. No PASS is inferred for these checks. The design is locked by user decision; [formal release approval](../../configs/formal_training/release_gate.json) is authorized by user decision with documented waivers for Task 5.4 and 5.7. See [final lock decision](implementation_lock.md).
 
 ## Products
 

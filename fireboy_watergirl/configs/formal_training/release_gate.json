@@ -1,18 +1,18 @@
 {
-  "status": "PENDING",
-  "official_launch_allowed": false,
+  "status": "APPROVED_WITH_WAIVERS",
+  "official_launch_allowed": true,
   "required": {
     "task52_native_wrapper_parity": "PASS",
     "task52_human_conversion": "PASS",
     "task53_h1n_replication": "PASS",
-    "task54_native_selfplay_smoke_pilot_replication": "PENDING",
+    "task54_native_selfplay_smoke_pilot_replication": "WAIVED_BY_USER",
     "task55_bc_hproxy_validation_and_rollout": "PASS",
     "task56_frozen_bc_smoke_pilot": "PASS",
-    "task57_common_config_checkpoint_evaluation_audit": "PENDING"
+    "task57_common_config_checkpoint_evaluation_audit": "WAIVED_BY_USER"
   },
-  "approved_source_commit": null,
-  "note": "Implementation design locked by user on existing evidence; no further runs requested for design lock. Formal release remains unapproved. Unexecuted current-source runtime checks are not assigned PASS.",
-  "approved_source_sha256": null,
+  "approved_source_commit": "7d60b3679c4308be6aab6f806a9fccf8eefb799a",
+  "note": "User-directed formal launch on locked implementation and existing pilot evidence. Only release authorization logic changed; shared PPO, model, reward and config remain frozen. Runtime checks not executed are documented waivers, not PASS. No advisor/group approval is asserted.",
+  "approved_source_sha256": "fc0dce5f79a3f007cf229042c25c6f9ab88fbe7838ed9b5bbba1410ec4ea4982",
   "verified_evidence": {
     "native_integration_smoke": {
       "status": "PASS_SMOKE_ONLY",
@@ -45,7 +45,7 @@
     "human_model_reselection": {
       "status": "COMPLETE_REVIEW_REQUIRED",
       "path": "docs/method_transfer/human_event_aware_pilot.md",
-      "scope": "Six event-aware pilot runs completed but not adopted; baseline HProxy success/return/death ranking selected all eight candidates. New native reports completed for five changes; no retraining. Archive 02dcba0ef88bfe54418b601592b4f509597f33e58418edcbb78605fc8bfbd425. Task 5.5 artifacts ready; formal gate remains closed."
+      "scope": "Six event-aware pilot runs completed but not adopted; baseline HProxy success/return/death ranking selected all eight candidates. New native reports completed for five changes; no retraining. Archive 02dcba0ef88bfe54418b601592b4f509597f33e58418edcbb78605fc8bfbd425. Task 5.5 artifacts ready; formal launch authorized with explicit waivers."
     },
     "real_bc_smoke_pilot": {
       "status": "PASS_TECHNICAL_PILOT_SCOPE",
@@ -55,9 +55,24 @@
       "scope": "Actual trained-BC smoke and 2M L1 seed0 PPO-BC pilot completed; 245 updates, 10202 episodes, recorded checkpoint reload, frozen/sample/schedule checks passed. PPO/PPO screens variable; PPO/HProxy mixed-role evaluation not executed."
     },
     "task5_scope": {
-      "status": "LOCKED_ON_EXISTING_EVIDENCE",
+      "status": "LOCKED_RELEASE_AUTHORIZED_WITH_WAIVERS",
       "path": "docs/method_transfer/implementation_lock.md",
-      "scope": "User-directed freeze on existing historical H1N SP pilots/replication, historical integrated smoke, actual trained-BC 2M pilot, Human Model selection and 48-pair offline contract audit. Fresh current-source SP smoke and selected HProxy mixed-role evaluation are NOT EXECUTED; direct private shard re-audit not performed. No further runs requested for implementation freeze. Formal release approval remains separate."
+      "scope": "User-directed freeze on existing historical H1N SP pilots/replication, historical integrated smoke, actual trained-BC 2M pilot, Human Model selection and 48-pair offline contract audit. Fresh current-source SP smoke and selected HProxy mixed-role evaluation are NOT EXECUTED; direct private shard re-audit not performed. No further runs requested for implementation freeze. Formal release approval remains separate. Formal training launch authorized by user request with explicitly documented waivers."
     }
+  },
+  "user_release_approval": {
+    "decision": "AUTHORIZE_FORMAL_TRAINING_ON_EXISTING_EVIDENCE",
+    "date": "2026-12-17",
+    "basis": "User requested no additional runs, immediate implementation lock, and removal of formal-training release block.",
+    "waived_checks": [
+      "task54_native_selfplay_smoke_pilot_replication",
+      "task57_common_config_checkpoint_evaluation_audit"
+    ],
+    "limits": [
+      "Fresh current-source SP smoke not executed; historical SP pilots/replication and native integrated smoke retained.",
+      "Selected HProxy mixed-role PPO evaluation not executed; offline match and selected model evidence retained.",
+      "Direct private shard re-audit not executed; original conversion/training split checks retained."
+    ],
+    "scope": "Formal training launch only; no claim of all-passed runtime tests or final coordination performance."
   }
 }

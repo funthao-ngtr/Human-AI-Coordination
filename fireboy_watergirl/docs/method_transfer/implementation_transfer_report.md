@@ -1,6 +1,6 @@
 # Task 5 — Implementation transfer report and acceptance scope (17/12/2026)
 
-**LOCKED ON EXISTING EVIDENCE (17/12/2026).** User-directed implementation freeze: H1N and shared native PPO, selected BC/HProxy, existing SP and PPO-BC pilot evidence. No further smoke test, pilot, or learning run requested for this implementation lock. Unexecuted acceptance checks are explicitly disclosed below; formal release approval remains separate and is not granted by this report.
+**LOCKED ON EXISTING EVIDENCE (17/12/2026).** User-directed implementation freeze: H1N and shared native PPO, selected BC/HProxy, existing SP and PPO-BC pilot evidence. No further smoke test, pilot, or learning run requested for this implementation lock. Unexecuted acceptance checks are explicitly disclosed below; formal launch is now authorized by user decision with documented waivers (see implementation lock).
 
 ## Mapping to the seven task requirements
 
@@ -12,7 +12,7 @@
 | 5.4 PPO Self-play | [Implementation lock](self_play_implementation.md), [historical integrated smoke](../../results/formal_training/integration_smoke/README.md). Historical native H1N learning/replication meets pilot scope, A fresh current-source SP smoke was not executed for this lock. No claim that the historical and current training runners are identical. |
 | 5.5 Human Models | [Validation report](human_model_validation_report.md): 48 trained candidates, 16 selected models, 800 independent report episodes, 4 disjoint splits, preserved BC and HProxy selection. Model and data identity reviewed; No repeat private-shard loader audit requested. |
 | 5.6 PPO-BC | [Actual trained-BC smoke and pilot](../../results/formal_training/ppo_bc_pilot/L01/seed_0/README.md): L1 seed0, 2,000,106 ticks, 245 PPO updates, all BC frozen/mask checks pass, final checkpoint reload recorded. Actual PPO/HProxy mixed-role evaluation is not executed for this lock. |
-| 5.7 Common consistency | [48-pair offline test](../../results/formal_training/consistency/offline_contract.json); [final scoped runtime verifier](../../scripts/formal_training/verify_task5_scope.py) is retained for traceability, not a requirement to repeat tests for this design lock. Its current-source SP and HProxy pairing checks are NOT EXECUTED. Formal release approval is separate. |
+| 5.7 Common consistency | [48-pair offline test](../../results/formal_training/consistency/offline_contract.json); [final scoped runtime verifier](../../scripts/formal_training/verify_task5_scope.py) is retained for traceability, not a requirement to repeat tests for this design lock. Its current-source SP and HProxy pairing checks are NOT EXECUTED. Formal launch authorized with documented waivers. |
 
 ## Locked source and controlled comparison
 
@@ -37,4 +37,4 @@ Reviewed source commit `2d9ca671fbec195f27752b3b975dc31f64dcf906`, training sour
 
 H1N failures L4/L6/L7, weak L5 and variable L8 remain findings. PPO-BC pilot PPO/PPO screening varied (40/20/70/30% for 10 episodes per checkpoint); it does not establish coordination benefit with HProxy. A weak model or stochastic rollout failure does not itself indicate a functional integration defect. Prior conversion and model training already audited the dataset; fresh direct loading of the private shards is optional supplementary evidence and must be labeled NOT_REAUDITED if absent. Never claim exact numerical parity with RLlib.
 
-**Final disposition:** the implementation design is frozen based on the available evidence, at the user's direction. No additional runs are requested for Task 5 design lock. Fresh current-source SP functional smoke and selected HProxy mixed-role evaluation were not executed; historical smoke and pilot results are retained without extrapolating their scope. The formal release gate remains closed unless separately approved; unexecuted tests are not assigned PASS. See [implementation lock decision](implementation_lock.md).
+**Final disposition:** the implementation design is frozen based on the available evidence, at the user's direction. No additional runs are requested for Task 5 design lock. Fresh current-source SP functional smoke and selected HProxy mixed-role evaluation were not executed; historical smoke and pilot results are retained without extrapolating their scope. Formal launch is authorized by user decision with documented waivers for Task 5.4 and 5.7; unexecuted tests are not assigned PASS. See [implementation lock decision](implementation_lock.md).

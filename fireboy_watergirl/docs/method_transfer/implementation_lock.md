@@ -1,7 +1,7 @@
 # Task 5 — Implementation lock decision
 
 Date: 17 December 2026
-Status: **LOCKED_ON_EXISTING_EVIDENCE** (implementation/design only).
+Status: **LOCKED / FORMAL TRAINING AUTHORIZED WITH DOCUMENTED WAIVERS**.
 
 At the user's direction, stop additional pilot and smoke runs and freeze implementation on the reviewed evidence. No additional experiment is requested for this freeze.
 
@@ -28,6 +28,7 @@ At the user's direction, stop additional pilot and smoke runs and freeze impleme
 - Actual selected HProxy pairing with PPO in both roles is NOT EXECUTED; PPO/PPO screening does not demonstrate human coordination performance.
 - Direct private shard re-audit is NOT EXECUTED. Existing conversion and training split evidence retained.
 - Learning failures and limited success on several layouts remain recorded, not hidden by freeze.
-- No unexecuted runtime check is marked PASS. Formal training has not been launched. The formal release gate remains PENDING and official_launch_allowed remains false; release approval is separate from design freeze.
+- No unexecuted runtime check is marked PASS. Formal training launch is authorized at the user's request with Task 5.4 and 5.7 checks explicitly waived; no advisor/group approval is asserted. The gate is APPROVED_WITH_WAIVERS, official_launch_allowed = true. Formal training itself has not yet been launched.
+- Release authorization source: `7d60b3679c4308be6aab6f806a9fccf8eefb799a`; source fingerprint `fc0dce5f79a3f007cf229042c25c6f9ab88fbe7838ed9b5bbba1410ec4ea4982`. Only the release gate validation in training/common/contract.py changed from the audited training source. The shared experimental algorithm and configuration are unchanged.
 
 See [transfer report](implementation_transfer_report.md) for deliverables.
