@@ -38,3 +38,6 @@ results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plot
 ## Artifact naming convention
 
 Name files and folders by their scientific content, method, phase, layout, metric, seed or checkpoint—not by task/roadmap number (e.g. avoid `task_5_6_results.csv`, `task57/`, `result_1.csv`). Use descriptive snake_case names such as `self_play/learning_curves.csv`, `ppo_bc/l05_success_rate.csv`, `human_models/bc_validation_metrics.json`, `integration/native_smoke_report.json`, and `evaluation/hproxy_crossplay_summary.csv`. Task IDs may appear in documentation as traceability metadata, not as artifact names. Preserve meaningful version identifiers and original filenames only when necessary for provenance; do not overwrite original evidence or mix pilot and formal results. Apply this convention to all new FWG experimental artifacts and reports.
+
+- [Pilot result index](../pilot_results/README.md) links existing preliminary/diagnostic/H1N and integrated results without duplication.
+- [Final consistency results](consistency/README.md) — offline audit now recorded; real partner smoke and artifact audit pending.

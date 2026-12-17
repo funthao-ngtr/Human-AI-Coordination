@@ -16,3 +16,5 @@ Run commands from fireboy_watergirl/ with native dependencies plus PyTorch. Desi
 Human Models are written to `human_models/L01/{bc,hproxy}/selected.pt` (and L02–L08). HProxy candidate selection uses native stochastic task success, then death rate, validation NLL and seed. See integration report. Revised pipeline source requires repeat native smoke; no trained results yet.
 
 [PPO Self-play implementation lock](../docs/method_transfer/self_play_implementation.md): role organization and shared training/logging/checkpoint/evaluation contract frozen for integration; no duplicate preliminary experiment required. Formal release is separate.
+
+- [Final implementation consistency](../docs/method_transfer/implementation_consistency.md): 48 matched common configurations offline PASS. [05 verification notebook](../notebooks/formal_training/05_consistency_verification.ipynb) audits existing results and exercises short smoke; no formal training.

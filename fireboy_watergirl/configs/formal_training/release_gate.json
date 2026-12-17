@@ -34,6 +34,12 @@
       "source_commit": "dc5139c08a63a6c933017e45503ba5f71ce28492",
       "path": "docs/method_transfer/self_play_implementation.md",
       "scope": "User-directed integration design lock using existing H1N pilot/replication plus historical integrated smoke. No new integrated-runner multi-seed result or formal-source certification claimed; remaining runtime checks at common implementation validation."
+    },
+    "common_consistency_offline": {
+      "status": "PASS_OFFLINE_ONLY",
+      "source_commit": "6edd36bbf27aa1436074189d8a93e4ded6394219",
+      "path": "results/formal_training/consistency/offline_contract.json",
+      "scope": "48 matched PPO-SP/PPO-BC config pairs, NumPy contract tests PASS; final current-source runtime, actual selected Human Model and integrated pilot evidence pending. Formal release remains blocked."
     }
   }
 }
