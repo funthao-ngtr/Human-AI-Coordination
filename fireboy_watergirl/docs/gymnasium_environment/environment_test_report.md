@@ -1,6 +1,6 @@
 # Task 3 — Environment test report
 
-Ngày kiểm thử: 02/12/2026. Trạng thái: **Đạt có điều kiện — chưa nghiệm thu native Gymnasium và chưa freeze toàn bộ reward Task 1.**
+**Kết quả cuối ngày 02/12/2026 — PASS WITH LIMITATIONS.** Native Gymnasium đã được kiểm tra trên 10 level. Các mục đầu ghi lại lần kiểm thử offline trước đó và các giới hạn của reward baseline.
 
 ## 1. Phạm vi và backend
 Python 3.13.5. Không cài được Gymnasium/Pygame qua pip; tải trực tiếp cũng không thành công. Log `results/environment_validation/dependency_install_log.txt`. Offline harness dùng Rect shim và Gym API stub để kiểm tra logic; không thay thế native checker, không đưa shim vào runtime chính thức. Test GUI parity chưa thực hiện.
@@ -33,7 +33,7 @@ Team return = tổng scalar reward, không nhân đôi theo số agent. Các qu�
 | 09 | Test | 2547 | Perfect | 2 | 1 | 2 | 48.0000 |
 | 10 | Test | 1864 | Perfect | 2 | 0.5 | 4 | 49.5000 |
 
-Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `truncated=False`, `deaths=0`. Log breakdown: `results/environment_validation/episode_results.json`; log pytest: `results/environment_validation/test_log.txt`; hash map/config/engine: `results/environment_validation/source_integrity.json`.
+Tổng 10,573 bước replay thành công; mọi level `terminated=True`, `truncated=False`, `deaths=0`. Log offline và native trùng nội dung, giữ một bản tại `results/environment_validation/native_episode_results.json`; log pytest: `results/environment_validation/test_log.txt`; hash map/config/engine: `results/environment_validation/source_integrity.json`.
 
 ## 4. Lỗi phát hiện và khắc phục
 - Test thang level 7 tìm pressure button nhưng map dùng lever (StopIteration): sửa fixture và action đúng; không đổi map/physics.

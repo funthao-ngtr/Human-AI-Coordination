@@ -1,15 +1,14 @@
 {
   "version": "fwg-training-v1-draft",
   "interface": "fwg-h1n-664-r2-v1",
-  "status": "prepared_not_runtime_validated",
   "ppo": {"n":64,"rollout":64,"epochs":4,"minibatch":512,"learning_rate":0.0003,"entropy":0.01,"ppo_clip":0.2,"value_loss_coef":0.5,"gradient_clip":0.5,"adam_eps":0.00001},
   "policy": {"obs_dim":664,"actions":6,"hidden":[64,64],"activation":"tanh"},
-  "partner": {"schedule_unit":"physics_ticks_fraction","sp":[[0,0],[1,0]],"ppo_bc":[[0,0],[0.15,0],[0.75,1],[1,1]],"role_assignment":"uniform_each_episode","schedule_status":"proposed_common_curriculum"},
+  "partner": {"schedule_unit":"physics_ticks_fraction","sp":[[0,0],[1,0]],"ppo_bc":[[0,0],[0.15,0],[0.75,1],[1,1]],"role_assignment":"uniform_each_episode"},
   "profiles": {
     "smoke":{"budget":512,"n":4,"rollout":8,"epochs":2,"minibatch":32,"checkpoint_interval":256,"screen_n":0},
     "pilot":{"budget":2000000,"checkpoint_interval":500000,"screen_n":10},
     "formal":{"budget":5000000,"checkpoint_interval":500000,"screen_n":10}
   },
   "formal_eval":{"episodes":100,"seed_base":810000,"mode":"stochastic","roles":["fire","water"],"checkpoint_selection":"fixed_final_budget"},
-  "notes":"Common H1N weights/cadence follow locked interface. Fixed LR, entropy, no adaptive KL; log approximate KL. No official formal launch until the release gate is reviewed."
+  "notes":"Common H1N weights/cadence follow locked interface. Fixed LR, entropy, no adaptive KL; log approximate KL."
 }

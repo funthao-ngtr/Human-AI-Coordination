@@ -33,11 +33,8 @@ runs/
     ppo_bc/L01/seed_0/{hproxy,self}/...
 ```
 
-results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plots and source/checkpoint hashes, not raw model weights, private demonstrations or huge duplicate logs. Exploratory transfer-pilot evidence remains in experiments/method_transfer/ (four phases). [Native integration smoke results](integration_smoke/README.md) are reviewed smoke-only evidence; human-model, representative pilot and official results remain pending.
+## Lưu kết quả
 
-## Artifact naming convention
+Tách theo phương pháp, level, seed và đối tác. Lưu trọng số và log đầy đủ ngoài Git. Với mỗi lần chạy, giữ commit, fingerprint, cấu hình, số tick thực tế, đường học, thông tin checkpoint và số liệu đánh giá từng vai. [Script tổng hợp CSV](../../scripts/formal_training/export_curves.py).
 
-Name files and folders by their scientific content, method, phase, layout, metric, seed or checkpoint—not by task/roadmap number (e.g. avoid `task_5_6_results.csv`, `task57/`, `result_1.csv`). Use descriptive snake_case names such as `self_play/learning_curves.csv`, `ppo_bc/l05_success_rate.csv`, `human_models/bc_validation_metrics.json`, `integration/native_smoke_report.json`, and `evaluation/hproxy_crossplay_summary.csv`. Task IDs may appear in documentation as traceability metadata, not as artifact names. Preserve meaningful version identifiers and original filenames only when necessary for provenance; do not overwrite original evidence or mix pilot and formal results. Apply this convention to all new FWG experimental artifacts and reports.
-
-- [Pilot result index](../pilot_results/README.md) links existing preliminary/diagnostic/H1N and integrated results without duplication.
-- [Final consistency results](consistency/README.md) — offline audit now recorded; real partner smoke and artifact audit pending.
+Các thư mục [smoke](integration_smoke/), [pilot PPO-BC](ppo_bc_pilot/L01/seed_0/) và [đối chiếu cấu hình](consistency/offline_contract.json) lưu bằng chứng tích hợp lịch sử. [Chỉ mục pilot](../pilot_results/README.md) liên kết tới cả bốn phase. Các kết quả này không tính vào báo cáo formal.

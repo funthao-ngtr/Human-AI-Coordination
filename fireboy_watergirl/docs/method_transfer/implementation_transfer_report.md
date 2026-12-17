@@ -1,24 +1,22 @@
-# Task 5 — Implementation transfer report and acceptance scope (17/12/2026)
+# Kết quả chuyển giao và tích hợp FWG
 
-**LOCKED ON EXISTING EVIDENCE (17/12/2026).** User-directed implementation freeze: H1N and shared native PPO, selected BC/HProxy, existing SP and PPO-BC pilot evidence. No further smoke test, pilot, or learning run requested for this implementation lock. Unexecuted acceptance checks are explicitly disclosed below; formal launch is now authorized by user decision with documented waivers (see implementation lock).
+Nguồn [pilot PPO-BC 2d9ca67](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/2d9ca671fbec195f27752b3b975dc31f64dcf906/fireboy_watergirl) và [bản tổng hợp trước dọn dẹp c8ba434](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/c8ba434d9b7bcc743717267ec7470577212d5cd5/fireboy_watergirl). Các số đo dưới đây đến từ lần chạy ghi trong từng báo cáo. Chưa có kết quả formal trong phần này.
 
-## Mapping to the seven task requirements
-
-| Task | Evidence / disposition |
+| Mục | Bằng chứng và phạm vi |
 |---|---|
-| 5.1 Reuse and original-source comparison | [Reuse matrix and upstream audit](overcooked_to_fwg_comparison.md): role assignment, PPO update, rollout, partner schedule, framework differences. Complete. |
-| 5.2 Environment interface | [Interface and adaptation](environment_interface.md), [native parity](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/native_parity.json), [conversion](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/conversion_report.json): 8/8 native layouts, 372/372 human trajectories, 664-d, 6 actions/role, repeat 2, horizon 3600. Locked. |
-| 5.3 Reward and representative experiments | [H1N reward design](reward_design.md), [final pilot](../../experiments/method_transfer/04_integrated_final_pilot/README.md), [representative replication](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md): 8 layouts seed0, 8 additional runs on L1/L3/L5/L8 seeds1/2. Retain failures and reward-hacking limitations; no tuning. Locked. |
-| 5.4 PPO Self-play | [Implementation lock](self_play_implementation.md), [historical integrated smoke](../../results/formal_training/integration_smoke/README.md). Historical native H1N learning/replication meets pilot scope, A fresh current-source SP smoke was not executed for this lock. No claim that the historical and current training runners are identical. |
-| 5.5 Human Models | [Validation report](human_model_validation_report.md): 48 trained candidates, 16 selected models, 800 independent report episodes, 4 disjoint splits, preserved BC and HProxy selection. Model and data identity reviewed; No repeat private-shard loader audit requested. |
-| 5.6 PPO-BC | [Actual trained-BC smoke and pilot](../../results/formal_training/ppo_bc_pilot/L01/seed_0/README.md): L1 seed0, 2,000,106 ticks, 245 PPO updates, all BC frozen/mask checks pass, final checkpoint reload recorded. Actual PPO/HProxy mixed-role evaluation is not executed for this lock. |
-| 5.7 Common consistency | [48-pair offline test](../../results/formal_training/consistency/offline_contract.json); [final scoped runtime verifier](../../scripts/formal_training/verify_task5_scope.py) is retained for traceability, not a requirement to repeat tests for this design lock. Its current-source SP and HProxy pairing checks are NOT EXECUTED. Formal launch authorized with documented waivers. |
+| 5.1. Đối chiếu | [Ma trận chuyển giao và mã RLlib tham chiếu](method_transfer_analysis.md). Dùng lại nguyên lý PPO, điều chỉnh framework, feature, reward và cách tính thời gian. |
+| 5.2. Môi trường | [Native parity 8/8](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/native_parity.json), [replay 372 episode](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/conversion_report.json). Cùng H1N, observation 664, 6 action, repeat 2. |
+| 5.3. Reward | [Bốn phase](../../experiments/method_transfer/README.md). H1N seed 0 chạy L1–L8. Thêm seed 1 và 2 trên L1, L3, L5, L8. L4/L6/L7 thất bại ở seed 0, L5 yếu, L8 biến động. |
+| 5.4. Self-play | [Smoke tích hợp](../../results/formal_training/integration_smoke/README.md) có cả resume và nạp checkpoint. [Pilot nhiều seed](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/three_seed_summary.csv) dùng runner lịch sử. Runner chung hiện tại thay đổi cách chia minibatch và định tuyến model theo level. |
+| 5.5. Human Model | [48 ứng viên, 16 model được chọn, 800 episode báo cáo](human_model_validation_report.md). BC giữ seed 0. Tiêu chí xếp lại HProxy thay đổi sau screening, tách riêng seed báo cáo. Trọng số nằm trong archive riêng. |
+| 5.6. PPO-BC | [BC thật, L1 seed 0](../../results/formal_training/ppo_bc_pilot/L01/seed_0/README.md). Smoke 512 tick, pilot 2.000.106 tick, 245 lần cập nhật, 10.202 episode, BC đóng băng. Các lượt kiểm tra PPO/PPO đạt 40%, 20%, 70%, 30% trên 10 episode mỗi mốc. |
+| 5.7. Nhất quán | [48 cặp cấu hình](../../results/formal_training/consistency/offline_contract.json) của 8 level × 3 seed × 2 profile smoke/pilot. Hai phương pháp dùng chung runner, H1N, ngân sách, checkpoint, logging và evaluation. |
 
-## Locked source and controlled comparison
+## Giới hạn
 
-Reviewed source commit `2d9ca671fbec195f27752b3b975dc31f64dcf906`, training source fingerprint `c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2`. [H1N config](../../configs/method_transfer/h1n_locked.json), [common PPO config](../../configs/formal_training/common.json). PPO-SP and PPO-BC share native environment, team objective, observation, action cadence, reward, horizon, network/optimizer, rollout, GAE, logging, checkpoint and evaluation. Intended difference: partner schedule and PPO role mask. Selected BC is frozen; selected HProxy is evaluation-only. No code, reward or hyperparameter modification during acceptance.
+[Evaluation](../../evaluation/evaluate_ppo.py) có đường nạp HProxy theo level và đảo hai vai. Chưa có báo cáo chạy cặp PPO–HProxy đã chọn trên bản tích hợp này. Chưa chạy lại smoke SP sau khi thay đổi source. Kết quả rollout Human Model và screening PPO/PPO chưa đủ để kết luận lợi ích phối hợp. Tính ổn định trên toàn bộ level vẫn là câu hỏi thực nghiệm.
 
-## Deliverable index (12 requested products)
+## Sản phẩm Task 5
 
 1. [method_transfer_analysis.md](method_transfer_analysis.md)
 2. [environment_interface.md](environment_interface.md)
@@ -32,9 +30,3 @@ Reviewed source commit `2d9ca671fbec195f27752b3b975dc31f64dcf906`, training sour
 10. [human_model_validation_report.md](human_model_validation_report.md)
 11. [Locked environment/reward configuration](../../configs/method_transfer/h1n_locked.json) and [training configurations](../../configs/formal_training/).
 12. This implementation_transfer_report.md.
-
-## Limits and final acceptance
-
-H1N failures L4/L6/L7, weak L5 and variable L8 remain findings. PPO-BC pilot PPO/PPO screening varied (40/20/70/30% for 10 episodes per checkpoint); it does not establish coordination benefit with HProxy. A weak model or stochastic rollout failure does not itself indicate a functional integration defect. Prior conversion and model training already audited the dataset; fresh direct loading of the private shards is optional supplementary evidence and must be labeled NOT_REAUDITED if absent. Never claim exact numerical parity with RLlib.
-
-**Final disposition:** the implementation design is frozen based on the available evidence, at the user's direction. No additional runs are requested for Task 5 design lock. Fresh current-source SP functional smoke and selected HProxy mixed-role evaluation were not executed; historical smoke and pilot results are retained without extrapolating their scope. Formal launch is authorized by user decision with documented waivers for Task 5.4 and 5.7; unexecuted tests are not assigned PASS. See [implementation lock decision](implementation_lock.md).

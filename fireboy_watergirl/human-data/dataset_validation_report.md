@@ -15,8 +15,6 @@ Pair-level split keeps both agents of each episode together. Samples pair pre-ac
 ## Limitations
 Levels 6–7 account for approximately 71% of timesteps. The team explains this by their greater gameplay difficulty and longer completion attempts; this explanation has not been independently tested. Preserve natural frequencies in the canonical dataset. IDLE accounts for approximately 56% of actions; report per-action metrics and per-level results. Each validation split contains only one pair, limiting generalization claims. Levels 3/5/8 have only successful demonstrations.
 
-## Observation integration
-The official main-branch environment/observations.py defines SIZE = 8 + 2*12 + 128*15 = 1952, matching the offline dataset dimension. Role is encoded in column zero (fire=0, water=1). Do not truncate or pad a 664-feature PPO observation to fit this model. Use the exact native encoder for the human policy and verify feature ordering, action mapping, step cadence and normalization against the training environment. The PPO training implementation and end-to-end integration remain to be verified. No trained Human Model rollout is claimed.
+## From collection to training
 
-## Handoff status
-Dataset archive, preprocessing scripts and full reports must still be uploaded; this report is a summary, not a replacement for those artifacts. Confirm participant sharing permission before publishing the dataset.
+The [dataset archive](FireWater_Human_Model_Data.zip) uses 1,952 features per role. [Native replay conversion](../training/behavior_cloning/convert_h1n_dataset.py) reconstructs 664 features and aligns repeat-2 actions. The [conversion report](../experiments/method_transfer/04_integrated_final_pilot/results/verification/conversion_report.json) records retained sample counts per split. See the [model report](../docs/method_transfer/human_model_validation_report.md) for training and rollout findings.

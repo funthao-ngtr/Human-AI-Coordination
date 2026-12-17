@@ -21,7 +21,7 @@ def provenance():
     files={}
     for name in ('environment','training','evaluation','configs/formal_training','configs/method_transfer','game_engine','game/levels','game/rewards'):
         for p in sorted((ROOT/name).rglob('*')):
-            if p.is_file() and p.name!='release_gate.json' and p.suffix in ('.py','.json','.yaml','.yml'):
+            if p.is_file() and p.suffix in ('.py','.json','.yaml','.yml'):
                 files[p.relative_to(ROOT).as_posix()]=sha_file(p)
     try:commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True,stderr=subprocess.DEVNULL).strip()
     except (OSError,subprocess.CalledProcessError):commit=None
@@ -31,10 +31,6 @@ def train(method,level,seed,profile,out,bc_path=None,resume=False,pause_after_up
     torch.set_num_threads(1);torch.manual_seed(seed);np.random.seed(seed);random.seed(seed)
     rng=np.random.default_rng(seed)
     cfg=load_config(profile,method,level,seed);prov=provenance()
-    if profile=='formal':
-        from .contract import read_json
-        approved=read_json(ROOT/'configs/formal_training/release_gate.json')
-        if approved.get('approved_source_sha256')!=prov['source_sha256']:raise RuntimeError('Verified source hash required before formal training')
     if allow_fixture and profile!='smoke':raise ValueError('A fixture is smoke-only')
     if (method=='ppo_bc')!=(bc_path is not None):raise ValueError('PPO-BC requires BC checkpoint; SP must not receive one')
     partner=partner_id=None

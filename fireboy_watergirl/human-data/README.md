@@ -68,7 +68,7 @@ Các file sample NPZ lưu chỉ mục và nhãn, không phải toàn bộ observ
 
 ## 5. Kiểm tra chất lượng và hạn chế
 
-Báo cáo đi kèm ghi nhận verification PASS, replay parity 372/372 episode và smoke test PyTorch có loss/gradient hữu hạn. Đây là kiểm thử pipeline, không phải kết quả huấn luyện Human Model. Xem [dataset validation report](./dataset_validation_report.md) và báo cáo gốc trong archive. Observation dimension khớp encoder chính thức `environment/observations.py`; tích hợp end-to-end với PPO vẫn cần kiểm thử.
+Báo cáo đi kèm ghi nhận verification PASS, replay parity 372/372 episode và smoke test PyTorch có loss/gradient hữu hạn. Đây là kiểm thử pipeline, không phải kết quả huấn luyện Human Model. Xem [dataset validation report](./dataset_validation_report.md) và báo cáo gốc trong archive. Observation dimension khớp encoder chính thức `environment/observations.py`; quá trình chuyển đổi sang H1N và đánh giá BC/HProxy được ghi trong [báo cáo Human Model](../docs/method_transfer/human_model_validation_report.md).
 
 - Level 6–7 chiếm khoảng 71% timestep; theo giải thích của nhóm, đây là các level khó, cần nhiều thời gian phối hợp. Giữ phân bố tự nhiên của dữ liệu; giải thích độ khó chưa được kiểm chứng độc lập.
 - IDLE chiếm khoảng 56% action. Nên báo cáo macro-F1, recall theo action và kết quả theo level bên cạnh accuracy.

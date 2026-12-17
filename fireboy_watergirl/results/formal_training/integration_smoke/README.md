@@ -24,7 +24,7 @@ Kaggle console reports PASS for NumPy GAE/termination/truncation/duration/role m
 
 Checkpoint evaluation is diagnostic: two stochastic PPO/PPO episodes per method (seeds 90900–90901). Self-play: two deaths; PPO-BC-trained PPO paired with itself: two timeouts. Neither completed a level. This is expected for such a tiny smoke budget and is **not** evidence about learning quality, comparative performance, or real-human coordination. No completed training episodes means episode-level training success cannot be estimated. The fixture interacted during rollout (256 BC samples per run), even though no BC episode completed.
 
-This supplies the native runtime and checkpoint portion of the integration gates only. New native-wrapper parity and human conversion, H1N replication, trained BC/HProxy, real-BC pilot, representative layouts, independent seeds, and formal approval remain pending. The official release stays closed.
+This smoke covers native execution and checkpoint replay with a fixture. See the [trained BC pilot](../ppo_bc_pilot/L01/seed_0/README.md) for the later integration with an actual partner.
 
 ## Evidence index
 

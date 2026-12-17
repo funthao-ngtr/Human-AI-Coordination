@@ -1,15 +1,8 @@
-# Pilot results — method transfer evidence index
+# Chỉ mục kết quả pilot
 
-This index avoids duplicating any experiment files. All evidence is named by purpose, phase, metric, layout and seed.
+- [Bốn phase chuyển giao](../../experiments/method_transfer/README.md) · [learning curve H1N](../../experiments/method_transfer/04_integrated_final_pilot/results/learning_curve.csv) · [tổng hợp ba seed](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/three_seed_summary.csv)
+- [Smoke hai pipeline](../formal_training/integration_smoke/README.md) · [48 cặp cấu hình](../formal_training/consistency/offline_contract.json)
+- [Human Model](../../docs/method_transfer/human_model_validation_report.md) · [learning curves](../human_models/learning_curves.csv) · [selection](../human_models/candidate_screening.csv)
+- [PPO-BC với BC thật](../formal_training/ppo_bc_pilot/L01/seed_0/README.md) · [learning curve](../formal_training/ppo_bc_pilot/L01/seed_0/ppo_updates.csv) · [screening](../formal_training/ppo_bc_pilot/L01/seed_0/ppo_screens.csv)
 
-- [Initial transfer](../../experiments/method_transfer/01_initial_transfer/) — preliminary reward/learning experiments.
-- [Platformer adaptation](../../experiments/method_transfer/02_platformer_adaptation/) — jump diagnostic, observation/action-repeat experiments and L1 proxy/native verification.
-- [Cooperation shaping](../../experiments/method_transfer/03_cooperation_shaping/) — control/subgoal reward experiments and native behavior.
-- [Integrated final H1N pilot](../../experiments/method_transfer/04_integrated_final_pilot/) — ablation, all eight layout results, learning curves and failure analysis.
-- [Native verification and representative seed replication](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/) — new wrapper parity, conversion report, per-seed metrics, screening/learning curves and outcome audit.
-- [Historical integrated smoke](../formal_training/integration_smoke/) — both methods with random BC fixture, not trained BC performance.
-- [Actual trained BC smoke and L1 seed0 PPO-BC pilot](../formal_training/ppo_bc_pilot/L01/seed_0/README.md) — completed 2M pilot, independent archive review, update curves, checkpoints and limitations.
-- [Implementation consistency](../formal_training/consistency/) — offline contract audit; final runtime results pending.
-- [Integrated human and PPO run output convention](../formal_training/README.md) — actual model/pilot evidence is separate from H1N exploratory results; raw binaries remain external.
-
-The existing results fulfill exploratory learning evidence; actual trained BC integration is complete at tested scope, while current-source final HProxy functionality/release review remains pending. No L9/L10 and no official training in these pilot results.
+[Phân tích phạm vi từng kết quả](../../docs/method_transfer/implementation_transfer_report.md)

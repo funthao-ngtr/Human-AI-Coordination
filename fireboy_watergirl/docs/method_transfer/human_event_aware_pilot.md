@@ -1,6 +1,6 @@
 # Human Model event-aware pilot and baseline reselection
 
-**Status:** Historical pilot completed, not adopted. Baseline reselection is the active integration candidate; official approval remains pending. The shared H1N contract, PPO reward, decision frequency, observation schema, role-conditioned MLP and four disjoint participant/pair splits remain unchanged.
+**Status:** Historical pilot completed, not adopted. Baseline reselection is the active integration candidate. The shared H1N contract, PPO reward, decision frequency, observation schema, role-conditioned MLP and four disjoint participant/pair splits remain unchanged.
 
 ## Motivation
 
@@ -12,7 +12,7 @@ Pilot L1 (hazard), L3 (previously strong), L6 (previously failing) trains BC/HPr
 
 The original conditional plan (not executed) was to run all eight layouts, 1 BC + 5 HProxy seeds/layout. Resume compatible complete seed 0 candidates. Across HProxy candidates select success descending, raw undiscounted H1N return descending, death ascending, ordinary validation NLL ascending, seed ascending on 50 stochastic screening episodes. Separately report 50 episodes at 830000 + 1000 * layout (disjoint from screening and pilot). Do not reselect using report scores. Pilot output never contains a selected checkpoint.
 
-Only code/configuration and aggregate documentation are tracked in Git; source demonstrations and trained model outputs remain private. The default human training configuration and release gate are not changed; review event-aware results before any adoption. NumPy event grouping/capping tests and Python/notebook syntax checks passed locally. The subsequent six-run Kaggle pilot completed; results are recorded below.
+Only code/configuration and aggregate documentation are tracked in Git; source demonstrations and trained model outputs remain private. The baseline training configuration is retained for reproducibility. NumPy event grouping/capping tests and Python/notebook syntax checks passed locally. The subsequent six-run Kaggle pilot completed; results are recorded below.
 
 ## Pilot result and disposition (17/12/2026)
 
@@ -46,7 +46,7 @@ Reuse the completed original 30-epoch/early-stopping baseline. Preserve all BC w
 
 The five changed checkpoints received new 50-episode native reports (same report seeds as the baseline, independent of screening). Report results cannot change selection. Original baseline checkpoint selection is archived and untouched. The selection criterion changed after inspecting prior results; this is a documented methodological decision, not a preregistered comparison. No claim of improved task success when candidates tie at zero.
 
-[Kaggle selection notebook](../../notebooks/formal_training/human_model_selection.ipynb) — no training. Output `human_models_reselected.zip` with original BCs, all candidates, selected HProxy weights and independent reports; status COMPLETE_REVIEW_REQUIRED only after audit and reporting. Runtime re-export and native evaluation completed; artifact integrity reviewed below. The consistency verifier checks this output rather than the failed event-aware pilot. The official release gate remains closed.
+[Kaggle selection notebook](../../notebooks/formal_training/human_model_selection.ipynb) — no training. Output `human_models_reselected.zip` with original BCs, all candidates, selected HProxy weights and independent reports; status COMPLETE_REVIEW_REQUIRED only after audit and reporting. Runtime re-export and native evaluation completed; artifact integrity reviewed below.
 
 ## Aggregate results and provenance
 
@@ -77,4 +77,4 @@ Submitted archive `human_models_reselected.zip` (SHA-256 `02dcba0ef88bfe54418b60
 
 Each report uses 50 stochastic native episodes of the same model controlling both roles. For five changed selections, report success was unchanged relative to the previous HProxy; raw return increased on all five (L1 +0.012, L3 +2.076, L4 +0.719, L6 +11.115, L7 +3.206). L6 death rose from 8% to 18%, consistent with prioritizing reward over death at tied zero task success. This is not evidence of improved task completion, general human-likeness, or PPO-BC performance. HProxy does not surpass BC on all layouts. Keep all selected models fixed for comparison and document weak-partner limitations; no reselection using report outcomes.
 
-The [candidate screening CSV](../../results/human_models/candidate_screening.csv) now includes completed selected reports and checkpoint hashes. Model selection and reporting are complete for integration review; common verification and formal release approval remain separate.
+The [candidate screening CSV](../../results/human_models/candidate_screening.csv) now includes completed selected reports and checkpoint hashes. Model selection and reporting are complete for integration review.

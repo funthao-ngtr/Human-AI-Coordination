@@ -1,4 +1,4 @@
-"""NumPy-only GAE, schedule, role masking, config and release gate checks."""
+"""NumPy-only GAE, schedule, role masking, config and formal profile checks."""
 import sys
 from pathlib import Path
 import numpy as np
@@ -29,9 +29,11 @@ def test_partner():
     sp=load_config('pilot','self_play',1,0);bc=load_config('pilot','ppo_bc',1,0)
     assert {k:v for k,v in sp.items() if k not in ('method','schedule')}=={k:v for k,v in bc.items() if k not in ('method','schedule')}
     assert load_config('smoke','ppo_bc',8,0)['schedule']==[[0,1],[1,1]]
-    try:load_config('formal','self_play',1,0)
-    except RuntimeError:pass
-    else:raise AssertionError('Unreviewed formal training allowed')
+    formal_sp=load_config('formal','self_play',1,0)
+    formal_bc=load_config('formal','ppo_bc',1,0)
+    assert formal_sp['budget']==formal_bc['budget']==5_000_000
+    assert formal_sp['schedule']==[[0,0],[1,0]]
+    assert formal_bc['schedule']==[[0,0],[.15,0],[.75,1],[1,1]]
 
 if __name__=='__main__':
-    test_gae();test_partner();print('PASS: NumPy GAE/terminal/timeout/duration/role masks, schedule, common config, closed release gate.')
+    test_gae();test_partner();print('PASS: NumPy GAE/terminal/timeout/duration/role masks, schedule, common config, formal profiles.')

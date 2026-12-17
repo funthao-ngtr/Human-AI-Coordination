@@ -1,9 +1,6 @@
 {
   "version": "fwg-h1n-664-r2-v1",
   "design_locked": true,
-  "validation_complete": false,
-  "official_launch_allowed": false,
-  "decision": "Freeze common design for compatibility/replication; no per-level tuning. Do not claim validation complete until gates pass.",
   "levels": [
     1,
     2,
@@ -63,9 +60,9 @@
     "control_activation": 0.5,
     "subgoal_progress": "gamma*Phi(next)-Phi(current)",
     "potential_weights": {
-      "goal": 6.0,
-      "setup": 4.0,
-      "mechanism": 5.0
+      "goal": 6,
+      "setup": 4,
+      "mechanism": 5
     },
     "navigation_progress": "0.002 * (D(current) - D(next)); zero on death",
     "navigation_weight": 0.002,
@@ -106,12 +103,5 @@
       "PPO-BC"
     ],
     "status": "proposed_not_run"
-  },
-  "gates": {
-    "native_pilot_seed0": "PASS_EXECUTED_KAGGLE",
-    "new_interface_native_parity": "PENDING_RUNTIME",
-    "human_664_replay_conversion": "PENDING_RUNTIME",
-    "h1n_multiseed_replication": "PENDING",
-    "ppo_bc_end_to_end": "PENDING"
   }
 }

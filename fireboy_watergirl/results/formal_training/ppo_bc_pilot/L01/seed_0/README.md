@@ -1,6 +1,6 @@
 # PPO-BC actual trained BC — smoke and L1 seed0 pilot
 
-**PASS technical integration at tested scope; learning performance variable.** Current approved training source is not automatically released. Actual BC checkpoint is the original archived L1 baseline seed0 (unchanged by reselection); selected HProxy is not used for training.
+**PASS technical integration at tested scope; learning performance variable.** Actual BC checkpoint is the original archived L1 baseline seed0 (unchanged by reselection); selected HProxy is not used for training.
 
 - [Real BC smoke](smoke_report.json): commit cf5dfdb, 512 ticks, 256 decisions, 8 PPO updates, 256 PPO and 256 BC samples, both roles tested, checkpoint reload.
 - [Integrated pilot review](pilot_review.json): source commit 2d9ca671fbec195f27752b3b975dc31f64dcf906, source SHA-256 c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2; 2,000,106 ticks, 245 updates, 1,002,368 decisions, 1,423,751 PPO samples, 580,985 BC samples. Runtime 814.054 s. All scheduled partner probabilities, sample masks, finite losses/gradients and frozen checks audited for every update.

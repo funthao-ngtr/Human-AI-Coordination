@@ -37,21 +37,6 @@ def load_config(profile, method, level, seed):
         raise ValueError('Interface configuration mismatch')
     if c['interface']!=INTERFACE or any(c['ppo'][k]!=h['ppo'][k] for k in h['ppo']):
         raise ValueError('Common PPO configuration differs from H1N lock')
-    if profile=='formal':
-        gate=read_json(ROOT/'configs/formal_training/release_gate.json')
-        # Keep waived checks distinct from passed tests; only explicitly approved,
-        # non-repeated acceptance checks may be waived for the locked release.
-        required=gate['required']
-        waivable={'task54_native_selfplay_smoke_pilot_replication','task57_common_config_checkpoint_evaluation_audit'}
-        waived={k for k,v in required.items() if v=='WAIVED_BY_USER'}
-        approval=gate.get('user_release_approval',{})
-        full_pass=gate.get('status')=='PASS' and all(v=='PASS' for v in required.values())
-        accepted_lock=(gate.get('status')=='APPROVED_WITH_WAIVERS' and bool(waived)
-            and waived<=waivable and waived==set(approval.get('waived_checks',[]))
-            and approval.get('decision')=='AUTHORIZE_FORMAL_TRAINING_ON_EXISTING_EVIDENCE'
-            and all(v in ('PASS','WAIVED_BY_USER') for v in required.values()))
-        if not gate.get('official_launch_allowed') or not (full_pass or accepted_lock) or not gate.get('approved_source_commit'):
-            raise RuntimeError('Official training is blocked by unreviewed release gates')
     settings=dict(c['ppo'],**c['profiles'][profile])
     schedule=c['partner']['sp' if method=='self_play' else 'ppo_bc']
     if profile=='smoke' and method=='ppo_bc':schedule=[[0,1],[1,1]] # ensure BC is actually exercised

@@ -13,7 +13,7 @@ Phần nghiên cứu thích nghi PPO trước formal training, tổ chức theo 
 
 - [Literature and method-transfer provenance](references.md).
 - [Archive manifest](artifact_manifest.csv): SHA-256 và file gốc, lưu ngoài Git; không ghi nhận các archive/checkpoint là đã upload.
-- [Method transfer reuse matrix](../../docs/method_transfer/overcooked_to_fwg_comparison.md).
+- [Method transfer reuse matrix](../../docs/method_transfer/method_transfer_analysis.md).
 - [Previous repository snapshot ](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/ca83d99728ed858bb57b45d25044384ac5aaa057/fireboy_watergirl): log chi tiết và các thư mục cũ được giữ trong lịch sử Git; không rewrite history. ID thực nghiệm/filename cũ có thể xuất hiện trong dữ liệu nguồn và embedded code để không phá khả năng tái lập.
 - Không chứa human demonstration data, model binaries, full ZIP, trùng raw trajectories hoặc optional smoke logs. Formal SP/PPO-BC training/results tách biệt tại training/ và results/.
 
