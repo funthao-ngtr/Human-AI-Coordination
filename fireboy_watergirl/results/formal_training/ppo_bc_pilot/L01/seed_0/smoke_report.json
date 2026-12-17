@@ -1,0 +1,53 @@
+{
+  "status": "PASS_REAL_BC_SMOKE_ONLY",
+  "method": "ppo_bc",
+  "level": 1,
+  "seed": 0,
+  "source_commit": "cf5dfdb5de01cb962426c93216078721b0f145a5",
+  "config_profile": "smoke",
+  "bc": {
+    "status": "ARCHIVED_BC_VERIFIED_FOR_SMOKE_ONLY",
+    "level": 1,
+    "archive_selected_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+    "candidate_sha256": "51f6bbe8c7002b4a8123db3b80c5aa10dd6de98b275d8db86d57b5fcd258089b",
+    "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+    "bc_seed": 0,
+    "best_epoch": 29,
+    "commit": "cf5dfdb5de01cb962426c93216078721b0f145a5",
+    "final_selection_not_claimed": true
+  },
+  "ticks": 512,
+  "decisions": 256,
+  "updates": 8,
+  "ppo_samples": 256,
+  "bc_samples": 256,
+  "verified": {
+    "actual_trained_bc": true,
+    "interface_compatible": true,
+    "bc_frozen": true,
+    "trainable_mask_counts": true,
+    "finite_losses_and_gradients": true,
+    "ppo_weights_changed": true,
+    "checkpoint_reload": true,
+    "real_bc_both_role_complete_episodes": true
+  },
+  "roles": [
+    {
+      "ppo_role": "fire",
+      "outcome": "death",
+      "ticks": 1581,
+      "raw_return": -1.0901929824561374
+    },
+    {
+      "ppo_role": "water",
+      "outcome": "death",
+      "ticks": 104,
+      "raw_return": 0.5689122807017543
+    }
+  ],
+  "initial_ppo_weight_sha256": "3a7263f5401f9c0038e6eb71116ebee67a9d36e1b53db6cfaec9c9eeed7dc8b1",
+  "final_ppo_weight_sha256": "df8b7d8a8544c1c0ae5d8902bd40fa37b4dbfba9efd5bc6537294cb3d0aae556",
+  "note": "Integration only; no learning claim, final selection or formal release."
+}

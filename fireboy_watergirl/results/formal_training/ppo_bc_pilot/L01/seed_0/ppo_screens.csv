@@ -1,0 +1,5 @@
+method,profile,level,seed,update,ticks,pairing,episodes,seed_base,mode,ppo_role,success,death,timeout,success_rate,death_rate,timeout_rate,mean_ticks,mean_raw_return,mean_discounted_return,crossings,takeoffs
+ppo_bc,pilot,1,0,62,506499,ppo_ppo,10,501000,stochastic,,4,5,1,0.4,0.5,0.1,492.3,12.083791228070154,8.40849405601536,12,213
+ppo_bc,pilot,1,0,123,1005320,ppo_ppo,10,501000,stochastic,,2,8,0,0.2,0.8,0.0,147.7,9.357891228070173,3.4287223826796427,5,60
+ppo_bc,pilot,1,0,184,1503906,ppo_ppo,10,501000,stochastic,,7,3,0,0.7,0.3,0.0,200.9,30.433254385964908,12.426704161648178,16,86
+ppo_bc,pilot,1,0,245,2000106,ppo_ppo,10,501000,stochastic,,3,7,0,0.3,0.7,0.0,137.6,13.877659649122805,5.851250309392451,8,59

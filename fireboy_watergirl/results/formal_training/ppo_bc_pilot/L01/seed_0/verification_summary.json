@@ -1,0 +1,26 @@
+{
+  "status": "PASS_TECHNICAL_PILOT_SCOPE",
+  "archive_sha256": "de328b0749a6ac381eb1caa73332ee83335302105a67374a39d06c9c9ce68fcf",
+  "source_commit": "2d9ca671fbec195f27752b3b975dc31f64dcf906",
+  "source_sha256": "c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2",
+  "verified_update_records": 245,
+  "verified_episode_records": 10202,
+  "verified_screen_records": 4,
+  "optimizer_minibatch_updates": 11432,
+  "checks": {
+    "archive_integrity": true,
+    "pinned_ppo_config_and_key_sources_sha256": true,
+    "source_manifest_fingerprint": true,
+    "run_id": true,
+    "budget_and_overshoot": true,
+    "sample_counts_and_gradient_updates": true,
+    "partner_schedule_and_episode_masks": true,
+    "finite_loss_and_gradient": true,
+    "bc_frozen_every_update": true,
+    "episode_outcome_counters": true,
+    "screen_per_episode_seeds_and_metrics": true,
+    "final_checkpoint_file_sha256": true,
+    "final_latest_milestone_matching_34_storage_arrays": true
+  },
+  "limitations": "No local PyTorch re-execution; checkpoint reload reported from Kaggle. No HProxy pilot evaluation or all-layout stability claim. Original weights remain external."
+}

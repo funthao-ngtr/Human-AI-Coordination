@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETE_REVIEW_REQUIRED",
+  "run_id": "ba787c82b618d7da4b4867935ee3450a72f6250b6b6254b749e162e002a51b94",
+  "updates": 245,
+  "ticks": 2000106,
+  "target_ticks": 2000000,
+  "overshoot_ticks": 106,
+  "decisions": 1002368,
+  "ppo_samples": 1423751,
+  "bc_samples": 580985,
+  "outcomes": {
+    "death": 9015,
+    "success": 1162,
+    "timeout": 25
+  },
+  "method": "ppo_bc",
+  "partner": {
+    "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+    "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+    "purpose": "bc",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "fixture": false,
+    "selected_seed": 0,
+    "level": 1
+  },
+  "elapsed_seconds": 814.054371594,
+  "model_sha256": "7fdc66899eba6168eee57fe7d315b2c7cfe2e7a34023f473e13216d151717406"
+}

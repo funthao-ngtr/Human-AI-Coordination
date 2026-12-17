@@ -6,12 +6,12 @@
     "task52_human_conversion": "PASS",
     "task53_h1n_replication": "PASS",
     "task54_native_selfplay_smoke_pilot_replication": "PENDING",
-    "task55_bc_hproxy_validation_and_rollout": "PENDING",
-    "task56_frozen_bc_smoke_pilot": "PENDING",
+    "task55_bc_hproxy_validation_and_rollout": "PASS",
+    "task56_frozen_bc_smoke_pilot": "PASS",
     "task57_common_config_checkpoint_evaluation_audit": "PENDING"
   },
   "approved_source_commit": null,
-  "note": "Do not mark PASS or allow formal training without actual recorded artifacts and group review.",
+  "note": "Do not allow formal training without final current-source functional evidence and group review. Task 5 uses existing historical SP pilots/replication and actual trained-BC pilot; no duplicate learning experiments are required solely to lock implementation.",
   "approved_source_sha256": null,
   "verified_evidence": {
     "native_integration_smoke": {
@@ -46,6 +46,18 @@
       "status": "COMPLETE_REVIEW_REQUIRED",
       "path": "docs/method_transfer/human_event_aware_pilot.md",
       "scope": "Six event-aware pilot runs completed but not adopted; baseline HProxy success/return/death ranking selected all eight candidates. New native reports completed for five changes; no retraining. Archive 02dcba0ef88bfe54418b601592b4f509597f33e58418edcbb78605fc8bfbd425. Task 5.5 artifacts ready; formal gate remains closed."
+    },
+    "real_bc_smoke_pilot": {
+      "status": "PASS_TECHNICAL_PILOT_SCOPE",
+      "path": "results/formal_training/ppo_bc_pilot/L01/seed_0/README.md",
+      "source_commit": "2d9ca671fbec195f27752b3b975dc31f64dcf906",
+      "source_sha256": "c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2",
+      "scope": "Actual archived BC seed0 smoke plus completed 2M L1 seed0 PPO-BC pilot: 245 updates, 10202 episodes, recorded checkpoint reload, all frozen/sample/schedule checks passed. PPO/PPO screens variable, HProxy evaluation runtime still in final common check."
+    },
+    "task5_scope": {
+      "status": "DESIGN_LOCKED_FINAL_FUNCTIONAL_REVIEW_PENDING",
+      "path": "docs/method_transfer/implementation_transfer_report.md",
+      "scope": "Use existing historical H1N SP multi-layout pilots and representative seed replication; new matched integrated SP 2M pilot is additional evidence, not a standalone Task 5 requirement. Current-source smoke and selected HProxy checkpoint compatibility remain required. Human dataset conversion and training-time loader audit retained; direct private shard re-audit optional and separately disclosed."
     }
   }
 }

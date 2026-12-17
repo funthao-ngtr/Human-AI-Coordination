@@ -1,0 +1,263 @@
+{
+  "status": "COMPLETE_REVIEW_REQUIRED",
+  "scope": "L1 seed0 integrated PPO-BC pilot only",
+  "source_commit": "2d9ca671fbec195f27752b3b975dc31f64dcf906",
+  "source_sha256": "c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2",
+  "level": 1,
+  "seed": 0,
+  "config": {
+    "version": "fwg-training-v1-draft",
+    "interface": "fwg-h1n-664-r2-v1",
+    "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+    "common_sha256": "21030176b279c1a8a6e4d4ac6ebbed30dd9312287bc17aa85046736737482229",
+    "method": "ppo_bc",
+    "profile": "pilot",
+    "level": 1,
+    "seed": 0,
+    "policy": {
+      "obs_dim": 664,
+      "actions": 6,
+      "hidden": [
+        64,
+        64
+      ],
+      "activation": "tanh"
+    },
+    "schedule": [
+      [
+        0,
+        0
+      ],
+      [
+        0.15,
+        0
+      ],
+      [
+        0.75,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "gamma_tick": 0.995,
+    "lambda_tick": 0.95,
+    "repeat": 2,
+    "horizon": 3600,
+    "n": 64,
+    "rollout": 64,
+    "epochs": 4,
+    "minibatch": 512,
+    "learning_rate": 0.0003,
+    "entropy": 0.01,
+    "ppo_clip": 0.2,
+    "value_loss_coef": 0.5,
+    "gradient_clip": 0.5,
+    "adam_eps": 1e-05,
+    "budget": 2000000,
+    "checkpoint_interval": 500000,
+    "screen_n": 10
+  },
+  "bc": {
+    "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+    "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+    "purpose": "bc",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "fixture": false,
+    "selected_seed": 0,
+    "level": 1
+  },
+  "hproxy_for_evaluation_only": {
+    "file_sha256": "06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c",
+    "weight_sha256": "58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6",
+    "purpose": "hproxy",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "fixture": false,
+    "selected_seed": 0,
+    "level": 1
+  },
+  "ticks": 2000106,
+  "decisions": 1002368,
+  "updates": 245,
+  "ppo_samples": 1423751,
+  "bc_samples": 580985,
+  "elapsed_seconds": 814.054371594,
+  "outcomes": {
+    "death": 9015,
+    "success": 1162,
+    "timeout": 25
+  },
+  "checkpoint_sha256": "f5158c7ab3b20fe8084d172febb23cbe839c4766173885253bec280ac9255524",
+  "model_sha256": "7fdc66899eba6168eee57fe7d315b2c7cfe2e7a34023f473e13216d151717406",
+  "checks": {
+    "frozen_bc": true,
+    "finite_updates": true,
+    "trainable_sample_counts": true,
+    "fixed_budget": true,
+    "checkpoint_reload": true
+  },
+  "screens": [
+    {
+      "update": 62,
+      "ticks": 506499,
+      "pairing": "ppo_ppo",
+      "episodes": 10,
+      "seed_base": 501000,
+      "mode": "stochastic",
+      "level": 1,
+      "ppo_role": null,
+      "success": 4,
+      "death": 5,
+      "timeout": 1,
+      "success_rate": 0.4,
+      "death_rate": 0.5,
+      "timeout_rate": 0.1,
+      "mean_ticks": 492.3,
+      "mean_raw_return": 12.083791228070154,
+      "mean_discounted_return": 8.40849405601536,
+      "crossings": 12,
+      "takeoffs": 213,
+      "controls": {},
+      "action_counts": [
+        [
+          115,
+          130,
+          591,
+          165,
+          630,
+          833
+        ],
+        [
+          217,
+          205,
+          671,
+          208,
+          455,
+          708
+        ]
+      ]
+    },
+    {
+      "update": 123,
+      "ticks": 1005320,
+      "pairing": "ppo_ppo",
+      "episodes": 10,
+      "seed_base": 501000,
+      "mode": "stochastic",
+      "level": 1,
+      "ppo_role": null,
+      "success": 2,
+      "death": 8,
+      "timeout": 0,
+      "success_rate": 0.2,
+      "death_rate": 0.8,
+      "timeout_rate": 0.0,
+      "mean_ticks": 147.7,
+      "mean_raw_return": 9.357891228070173,
+      "mean_discounted_return": 3.4287223826796427,
+      "crossings": 5,
+      "takeoffs": 60,
+      "controls": {},
+      "action_counts": [
+        [
+          134,
+          21,
+          317,
+          53,
+          37,
+          179
+        ],
+        [
+          180,
+          32,
+          297,
+          55,
+          11,
+          166
+        ]
+      ]
+    },
+    {
+      "update": 184,
+      "ticks": 1503906,
+      "pairing": "ppo_ppo",
+      "episodes": 10,
+      "seed_base": 501000,
+      "mode": "stochastic",
+      "level": 1,
+      "ppo_role": null,
+      "success": 7,
+      "death": 3,
+      "timeout": 0,
+      "success_rate": 0.7,
+      "death_rate": 0.3,
+      "timeout_rate": 0.0,
+      "mean_ticks": 200.9,
+      "mean_raw_return": 30.433254385964908,
+      "mean_discounted_return": 12.426704161648178,
+      "crossings": 16,
+      "takeoffs": 86,
+      "controls": {},
+      "action_counts": [
+        [
+          10,
+          23,
+          364,
+          69,
+          32,
+          510
+        ],
+        [
+          25,
+          13,
+          303,
+          69,
+          35,
+          563
+        ]
+      ]
+    },
+    {
+      "update": 245,
+      "ticks": 2000106,
+      "pairing": "ppo_ppo",
+      "episodes": 10,
+      "seed_base": 501000,
+      "mode": "stochastic",
+      "level": 1,
+      "ppo_role": null,
+      "success": 3,
+      "death": 7,
+      "timeout": 0,
+      "success_rate": 0.3,
+      "death_rate": 0.7,
+      "timeout_rate": 0.0,
+      "mean_ticks": 137.6,
+      "mean_raw_return": 13.877659649122805,
+      "mean_discounted_return": 5.851250309392451,
+      "crossings": 8,
+      "takeoffs": 59,
+      "controls": {},
+      "action_counts": [
+        [
+          18,
+          15,
+          221,
+          37,
+          29,
+          370
+        ],
+        [
+          19,
+          10,
+          229,
+          37,
+          22,
+          373
+        ]
+      ]
+    }
+  ],
+  "formal_release_allowed": false
+}

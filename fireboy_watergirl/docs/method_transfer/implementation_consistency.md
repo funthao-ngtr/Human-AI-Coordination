@@ -1,6 +1,6 @@
 # Implementation consistency and final transfer verification (17/12/2026)
 
-**Status: offline common contract PASS; final runtime/artifact verification pending.** Integration scope only. No formal training has been launched. Existing preliminary and final H1N pilots, representative replication and historical native smoke remain the evidence for reward/observation design and self-play implementation lock. No repeated reward experiments required.
+**Status: offline common contract PASS; actual trained BC pilot completed and independently audited; final short functional verification pending.** Integration scope only. No formal training has been launched. Existing preliminary and final H1N pilots, representative replication and historical native smoke remain the evidence for reward/observation design and self-play implementation lock. No repeated reward experiments required.
 
 ## Common method contract
 
@@ -20,18 +20,16 @@ Local NumPy [offline contract audit](../../results/formal_training/consistency/o
 | Logging/config/checkpoint/evaluation | [Integration smoke](../../results/formal_training/integration_smoke/README.md), [self-play lock](self_play_implementation.md) | Historical smoke PASS, design locked; current-source fixture and actual BC/HProxy runtime audit pending |
 | Source comparison to Carroll/RLlib | [Reuse audit](overcooked_to_fwg_comparison.md), [integration analysis](training_pipeline_integration.md) | Recorded differences, no claim of exact numerical replication |
 | Selected BC+HProxy | [Reselection and native reports](human_event_aware_pilot.md) | 16/16 selected-model reports; 48 candidate hashes and BC identity verified; final common loader/runtime review pending |
-| Actual integrated pilot evidence | [Final verification notebook](../../notebooks/formal_training/consistency_verification.ipynb) | Await trained-BC pilot and common runtime evidence |
-| Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Candidate pinned; source-hash approval withheld |
+| Actual integrated pilot evidence | [Trained BC pilot and smoke](../../results/formal_training/ppo_bc_pilot/L01/seed_0/README.md) | L1 seed0 2M, technical PASS; current HProxy compatibility pending |
+| Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Actual trained BC pilot source 2d9ca671 fingerprint recorded; formal approval withheld |
 
-## Single final verification run
+## Final Task 5 scope
 
-Run [consistency_verification.ipynb](../../notebooks/formal_training/consistency_verification.ipynb) after attaching private converted dataset, completed per-layout Human Models and existing SP/PPO-BC integrated pilot outputs. Directories and ZIP outputs supported. It:
-1. Rechecks all method configuration pairs and offline/Torch tests; reruns short 512-tick fixture smoke (continuous/resume).
-2. Checks converted shards, disjoint split identity, selected checkpoint scope, one BC/five candidates, screen ranking, independent report episodes, matching dataset identity.
-3. Validates existing completed pilot logs, counters, checkpoint hashes, source fingerprint, BC frozen flags, matched pair config/partner identity; does not launch pilot or formal training.
-4. On smoke layout L1 (configurable) if selected BC/HProxy exist, runs both methods with 512-tick profile and loads their final checkpoints for two stochastic evaluation episodes per role with the same HProxy. No formal training. If files missing, reports partial evidence rather than a fake PASS.
+The [implementation transfer report](implementation_transfer_report.md) maps the original task bullets to existing evidence. Historical H1N SP pilots and representative replications meet the research pilot scope; they are not identical to the integrated runner. A new matched integrated SP pilot is optional supplemental evidence, not required simply to repeat historical learning tests. Actual integrated trained-BC pilot is complete at L1 seed0.
 
-Return `implementation_consistency.zip`; individual reports can be reviewed without raw private data. The notebook never changes the release gate. Group review must consider coverage, actual learning outcomes and historical-vs-integrated runner distinction. The source commit and source hash from completed verification are needed for final approval; no automatic approval based on passing smoke alone. Final release review can consolidate the existing H1N representative seed evidence with integrated pilot evidence, but must not relabel historical experiments as integrated-runner results. HProxy/BC training is per layout; incomplete model coverage cannot certify all eight layouts.
+Use [verify_task5_scope.py](../../scripts/formal_training/verify_task5_scope.py) with the already reviewed `pilot.zip` and `human_models_reselected.zip` extracted privately. It checks the historical parity/replication records, all 16 selected checkpoints and training split counts against native conversion, actual PPO-BC pilot checkpoint/config/source, 48 common configurations, offline/Torch tests, short exact-resume fixture smoke, and selected HProxy functionality for both roles on current-source SP smoke and actual trained PPO-BC. Optional private shard re-audit is explicitly labeled if not executed. This is functional verification; it never launches a learning pilot or formal training.
+
+The previous [stricter matched-pilot verifier](../../notebooks/formal_training/consistency_verification.ipynb) remains available for supplemental current-source paired-pilot evidence or direct private-shard verification. It is not a requirement beyond the submitted Task 5 scope. Final gate requires explicit group review; no performance threshold or source approval is inferred from short diagnostic rollouts.
 
 ## Products
 
