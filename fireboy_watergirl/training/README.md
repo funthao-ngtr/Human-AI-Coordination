@@ -13,8 +13,8 @@
 
 Run commands from fireboy_watergirl/ with native dependencies plus PyTorch. Design preparation only; see [integration report](../docs/method_transfer/training_pipeline_integration.md). Do not substitute fixture BC for a trained BC.
 
-Human Models are written to `human_models/L01/{bc,hproxy}/selected.pt` (and L02–L08). HProxy candidate selection uses native stochastic task success, then death rate, validation NLL and seed. See integration report. Revised pipeline source requires repeat native smoke; no trained results yet.
+Use the [event-aware Human Model notebook](../notebooks/formal_training/human_models_event_aware.ipynb) or `python -m training.behavior_cloning.train_event_aware` for the active candidate. Full outputs are written to `human_models_event_aware/L01/{bc,hproxy}/selected.pt` (and L02–L08). HProxy selection uses native stochastic success, raw return, death rate, ordinary validation NLL and seed. The 30-epoch baseline was trained previously; `training.train_bc` and `training.train_hproxy` with `human_baseline.json` reproduce its objective. The active event-aware candidate still requires Kaggle verification and review.
 
 [PPO Self-play implementation lock](../docs/method_transfer/self_play_implementation.md): role organization and shared training/logging/checkpoint/evaluation contract frozen for integration; no duplicate preliminary experiment required. Formal release is separate.
 
-- [Final implementation consistency](../docs/method_transfer/implementation_consistency.md): 48 matched common configurations offline PASS. [05 verification notebook](../notebooks/formal_training/consistency_verification.ipynb) audits existing results and exercises short smoke; no formal training.
+- [Final implementation consistency](../docs/method_transfer/implementation_consistency.md): 48 matched common configurations offline PASS. [Consistency verification notebook](../notebooks/formal_training/consistency_verification.ipynb) audits existing results and exercises short smoke; no formal training.

@@ -31,7 +31,7 @@ def unique_files(roots,name,predicate):
 def audit_human(roots):
     from training.common.checkpoint import load_human
     from training.behavior_cloning.human_train import rank_proxy,verify_candidate
-    settings=read_json(ROOT/'configs/formal_training/human.json')
+    settings=read_json(ROOT/'configs/formal_training/human_event_aware.json')
     table={};paths={}
     for p in unique_files(roots,'selected.pt',lambda p:p.parent.name in ('bc','hproxy') and p.parent.parent.name in [f'L{i:02}' for i in range(1,9)]):
         purpose=p.parent.name;l=int(p.parent.parent.name[1:]);key=(l,purpose)
@@ -54,7 +54,7 @@ def audit_human(roots):
         if ev.is_file():
             e=read_json(ev);assert e['identity']==identity
             assert len(e['results'])==1 and e['results'][0]['level']==l
-            assert e['results'][0]['seed_base']!=chosen['screen']['seed_base']
+            assert e['results'][0]['seed_base']==830000+l*1000
             assert e['results'][0]['mode']=='stochastic' and e['results'][0]['episodes']==settings['report_episodes']
             ev_status='PASS'
         table[key]=dict(level=l,purpose=purpose,identity=identity,candidate_count=len(c),screen_success_rate=chosen['screen']['success_rate'],screen_mean_raw_return=chosen['screen']['mean_raw_return'],trained_epochs=chosen.get('trained_epochs'),independent_rollout=ev_status)

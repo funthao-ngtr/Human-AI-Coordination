@@ -172,11 +172,12 @@ def train_layout(purpose,level,seeds,train,val,settings,dataset,folder,device,sm
 def main(purpose):
     p=argparse.ArgumentParser();p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
     p.add_argument('--levels',type=int,nargs='+',default=list(range(1,9)));p.add_argument('--smoke',action='store_true');p.add_argument('--threads',type=int,default=2)
-    p.add_argument('--config',type=Path,default=ROOT/'configs/formal_training/human.json')
+    p.add_argument('--config',type=Path,default=ROOT/'configs/formal_training/human_baseline.json')
     a=p.parse_args();torch.set_num_threads(a.threads)
     if a.device=='cuda' and not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
     if not a.levels or len(set(a.levels))!=len(a.levels) or not set(a.levels)<=set(range(1,9)):p.error('Unique levels 1–8 required')
     device=torch.device(a.device);settings=read_json(a.config)
+    if 'event_weighting' in settings:raise ValueError('Use training.behavior_cloning.train_event_aware with --source for this candidate')
     if type(settings['max_epochs']) is not int or settings['max_epochs']<=0 or (settings['patience'] is not None and (type(settings['patience']) is not int or settings['patience']<=0)):raise ValueError('Invalid epoch budget or patience')
     if settings['interface']!=INTERFACE:raise ValueError('Wrong config')
     seeds=[0] if a.smoke else settings['seeds_by_purpose'][purpose]
@@ -185,7 +186,7 @@ def main(purpose):
     # Preflight every requested split before any training.
     for level in a.levels:
         if not np.any(train[3]==level) or not np.any(val[3]==level):raise ValueError(f'Missing {purpose} train or validation data for L{level:02}')
-    root=a.out or ROOT/'runs'/('human_smoke' if a.smoke else ('human_models_extended' if settings.get('selection_criterion') else 'human_models'))
+    root=a.out or ROOT/'runs'/('human_smoke' if a.smoke else 'human_models')
     for level in a.levels:
         folder=root/f'L{level:02}'/purpose
         if (folder/'selection.json').is_file():
