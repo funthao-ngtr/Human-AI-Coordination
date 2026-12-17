@@ -1,5 +1,11 @@
 # Kết quả chuyển giao và tích hợp FWG
 
+## Phiên bản cố định ngày 17/12/2026
+
+Mã huấn luyện [f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl) dùng chung cho PPO-SP và PPO-BC. SHA-256 của tập file theo runner là `64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30`. [Notebook SP](../../notebooks/formal_training/self_play_5m.ipynb) ghim commit này. Các tệp tài liệu, script chuẩn bị dữ liệu và notebook bàn giao nằm ngoài tập file tính fingerprint. Nguồn dữ liệu và phân chia theo [Task 4](../human_data_collection/human_data_collection.md).
+
+Ngân sách formal là 5.000.000 physics tick cho từng phương pháp, từng level L1–L8 và từng seed 0, 1, 2. H1N, repeat 2, horizon 3.600 và trọng số BC/HProxy đã chọn được giữ cố định. Dùng checkpoint cuối ngân sách. Lưu log và fingerprint theo từng run. Không trộn checkpoint pilot hoặc checkpoint của phiên bản khác khi resume.
+
 Nguồn [pilot PPO-BC 2d9ca67](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/2d9ca671fbec195f27752b3b975dc31f64dcf906/fireboy_watergirl) và [bản tổng hợp trước dọn dẹp c8ba434](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/c8ba434d9b7bcc743717267ec7470577212d5cd5/fireboy_watergirl). Các số đo dưới đây đến từ lần chạy ghi trong từng báo cáo. Chưa có kết quả formal trong phần này.
 
 | Mục | Bằng chứng và phạm vi |

@@ -1,5 +1,9 @@
 # Fireboy & Watergirl
 
+**Implementation đã chốt ngày 17/12/2026** · [Source f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl) · [Notebook Kaggle Self-play 5M](notebooks/formal_training/self_play_5m.ipynb)
+
+[Thu thập và tiền xử lý Human–Human](docs/human_data_collection/human_data_collection.md) · [Phạm vi xác minh](docs/method_transfer/implementation_transfer_report.md)
+
 ## Bốn phase chuyển giao
 
 | Phase | Nội dung |

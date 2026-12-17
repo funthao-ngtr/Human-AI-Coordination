@@ -1,0 +1,12 @@
+dataset: fw-hm-prep-v1
+assignment: preserve_existing_manifests
+group_by: pair_key
+disjoint: [episode_id, pair_key, participant]
+levels: [1, 2, 3, 4, 5, 6, 7, 8]
+excluded_levels: [9, 10]
+tie_break_seed: 2026
+splits:
+  bc_train: {manifest: bc/train_manifest.csv, pairs: 7, episodes: 161}
+  bc_val: {manifest: bc/val_manifest.csv, pairs: 1, episodes: 28}
+  hproxy_train: {manifest: hproxy/train_manifest.csv, pairs: 6, episodes: 156}
+  hproxy_val: {manifest: hproxy/val_manifest.csv, pairs: 1, episodes: 27}
