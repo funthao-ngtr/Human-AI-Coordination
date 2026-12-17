@@ -1,0 +1,22 @@
+{
+  "status": "PASS_OFFLINE_COMPARISON",
+  "note": "Offline oracle previous recorded role action at t-1, with idle at reset, same stable repeat-2 anchors in held-out validation. Not an executable policy performance comparison.",
+  "purposes": {
+    "bc": {
+      "stable_support": 26705,
+      "copy_previous_correct": 25722,
+      "copy_previous_accuracy": 0.963190413780191,
+      "model_correct": 25660,
+      "model_accuracy": 0.9608687511701929,
+      "even_tick_jump_onsets": 124
+    },
+    "hproxy": {
+      "stable_support": 29315,
+      "copy_previous_correct": 28296,
+      "copy_previous_accuracy": 0.9652396384103701,
+      "model_correct": 28271,
+      "model_accuracy": 0.9643868326795156,
+      "even_tick_jump_onsets": 164
+    }
+  }
+}

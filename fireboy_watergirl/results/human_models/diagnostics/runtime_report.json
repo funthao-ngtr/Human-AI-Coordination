@@ -1,0 +1,5230 @@
+{
+  "status": "COMPLETE_DIAGNOSTIC",
+  "source_commit": "333033bfbae9d69f70b2380d3546ea119263cbfe",
+  "resume_key": "c932e0097d8ca9d3ddb3e7f43078ebad6e00d854d68942a3778a654016776cd2",
+  "converted_dataset_audit": null,
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "greedy_episodes": 10,
+  "replay": {
+    "L01/bc": {
+      "original": {
+        "episodes": 4,
+        "success": 2,
+        "death": 2,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.5,
+        "death_rate": 0.5,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 777.5,
+        "crossings": 4,
+        "takeoffs": 13
+      },
+      "repeat2": {
+        "episodes": 4,
+        "success": 1,
+        "death": 2,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.25,
+        "death_rate": 0.5,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.25,
+        "mean_ticks": 701.5,
+        "crossings": 2,
+        "takeoffs": 8
+      },
+      "outcome_transitions": {
+        "death_to_death": 1,
+        "death_to_recording_exhausted": 1,
+        "success_to_death": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 3040,
+          "accuracy": 0.9759868421052632,
+          "jump": {
+            "support": 81,
+            "predicted_jump": 78,
+            "jump_detected": 74,
+            "exact_jump_action": 73,
+            "binary_jump_recall": 0.9135802469135802,
+            "binary_jump_precision": 0.9487179487179487,
+            "exact_jump_action_recall": 0.9012345679012346,
+            "per_action": {
+              "JUMP": {
+                "support": 27,
+                "recall": 0.8148148148148148,
+                "precision": 0.8461538461538461
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 54,
+                "recall": 0.9444444444444444,
+                "precision": 0.9807692307692307
+              }
+            }
+          },
+          "confusion": [
+            [
+              2381,
+              6,
+              19,
+              3,
+              0,
+              0
+            ],
+            [
+              9,
+              75,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              27,
+              0,
+              438,
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              1,
+              0,
+              51
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 70,
+          "accuracy": 0.9714285714285714,
+          "jump": {
+            "support": 13,
+            "predicted_jump": 11,
+            "jump_detected": 11,
+            "exact_jump_action": 11,
+            "binary_jump_recall": 0.8461538461538461,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 0.8461538461538461,
+            "per_action": {
+              "JUMP": {
+                "support": 6,
+                "recall": 0.6666666666666666,
+                "precision": 1.0
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 7,
+                "recall": 1.0,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              26,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              25,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              7
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 6,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 6,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L01/hproxy": {
+      "original": {
+        "episodes": 3,
+        "success": 2,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.6666666666666666,
+        "death_rate": 0.3333333333333333,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 407.0,
+        "crossings": 4,
+        "takeoffs": 10
+      },
+      "repeat2": {
+        "episodes": 3,
+        "success": 1,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.3333333333333333,
+        "death_rate": 0.3333333333333333,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.3333333333333333,
+        "mean_ticks": 343.6666666666667,
+        "crossings": 2,
+        "takeoffs": 9
+      },
+      "outcome_transitions": {
+        "death_to_recording_exhausted": 1,
+        "success_to_death": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1182,
+          "accuracy": 0.9653130287648054,
+          "jump": {
+            "support": 120,
+            "predicted_jump": 119,
+            "jump_detected": 115,
+            "exact_jump_action": 113,
+            "binary_jump_recall": 0.9583333333333334,
+            "binary_jump_precision": 0.9663865546218487,
+            "exact_jump_action_recall": 0.9416666666666667,
+            "per_action": {
+              "JUMP": {
+                "support": 32,
+                "recall": 0.875,
+                "precision": 0.875
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 88,
+                "recall": 0.9659090909090909,
+                "precision": 0.9770114942528736
+              }
+            }
+          },
+          "confusion": [
+            [
+              653,
+              3,
+              11,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              1,
+              349,
+              0,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              28,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              0,
+              85
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 40,
+          "accuracy": 1.0,
+          "jump": {
+            "support": 7,
+            "predicted_jump": 7,
+            "jump_detected": 7,
+            "exact_jump_action": 7,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 1.0,
+            "per_action": {
+              "JUMP": {
+                "support": 2,
+                "recall": 1.0,
+                "precision": 1.0
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 5,
+                "recall": 1.0,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 5,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 5,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L02/bc": {
+      "original": {
+        "episodes": 3,
+        "success": 2,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.6666666666666666,
+        "death_rate": 0.3333333333333333,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 392.0,
+        "crossings": 0,
+        "takeoffs": 24
+      },
+      "repeat2": {
+        "episodes": 3,
+        "success": 0,
+        "death": 2,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.0,
+        "death_rate": 0.6666666666666666,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.3333333333333333,
+        "mean_ticks": 273.6666666666667,
+        "crossings": 0,
+        "takeoffs": 16
+      },
+      "outcome_transitions": {
+        "success_to_death": 1,
+        "death_to_death": 1,
+        "success_to_recording_exhausted": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1117,
+          "accuracy": 0.9265890778871978,
+          "jump": {
+            "support": 176,
+            "predicted_jump": 174,
+            "jump_detected": 161,
+            "exact_jump_action": 151,
+            "binary_jump_recall": 0.9147727272727273,
+            "binary_jump_precision": 0.9252873563218391,
+            "exact_jump_action_recall": 0.8579545454545454,
+            "per_action": {
+              "JUMP": {
+                "support": 59,
+                "recall": 0.7796610169491526,
+                "precision": 0.8214285714285714
+              },
+              "LEFT_JUMP": {
+                "support": 53,
+                "recall": 0.8867924528301887,
+                "precision": 0.9038461538461539
+              },
+              "RIGHT_JUMP": {
+                "support": 64,
+                "recall": 0.90625,
+                "precision": 0.8787878787878788
+              }
+            }
+          },
+          "confusion": [
+            [
+              624,
+              9,
+              8,
+              4,
+              0,
+              0
+            ],
+            [
+              10,
+              125,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              17,
+              0,
+              135,
+              0,
+              0,
+              4
+            ],
+            [
+              8,
+              0,
+              1,
+              46,
+              0,
+              4
+            ],
+            [
+              0,
+              2,
+              0,
+              4,
+              47,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              2,
+              0,
+              58
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 61,
+          "accuracy": 0.9180327868852459,
+          "jump": {
+            "support": 22,
+            "predicted_jump": 22,
+            "jump_detected": 21,
+            "exact_jump_action": 19,
+            "binary_jump_recall": 0.9545454545454546,
+            "binary_jump_precision": 0.9545454545454546,
+            "exact_jump_action_recall": 0.8636363636363636,
+            "per_action": {
+              "JUMP": {
+                "support": 8,
+                "recall": 0.75,
+                "precision": 0.8571428571428571
+              },
+              "LEFT_JUMP": {
+                "support": 7,
+                "recall": 1.0,
+                "precision": 0.7777777777777778
+              },
+              "RIGHT_JUMP": {
+                "support": 7,
+                "recall": 0.8571428571428571,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              16,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 10,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 10,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 2,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L02/hproxy": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 336.0,
+        "crossings": 0,
+        "takeoffs": 12
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 336.0,
+        "crossings": 0,
+        "takeoffs": 12
+      },
+      "outcome_transitions": {
+        "success_to_success": 1,
+        "success_to_recording_exhausted": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 649,
+          "accuracy": 0.9522342064714946,
+          "jump": {
+            "support": 95,
+            "predicted_jump": 94,
+            "jump_detected": 88,
+            "exact_jump_action": 87,
+            "binary_jump_recall": 0.9263157894736842,
+            "binary_jump_precision": 0.9361702127659575,
+            "exact_jump_action_recall": 0.9157894736842105,
+            "per_action": {
+              "JUMP": {
+                "support": 30,
+                "recall": 0.8666666666666667,
+                "precision": 0.9629629629629629
+              },
+              "LEFT_JUMP": {
+                "support": 26,
+                "recall": 0.9230769230769231,
+                "precision": 0.8275862068965517
+              },
+              "RIGHT_JUMP": {
+                "support": 39,
+                "recall": 0.9487179487179487,
+                "precision": 0.9736842105263158
+              }
+            }
+          },
+          "confusion": [
+            [
+              417,
+              5,
+              5,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              55,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              5,
+              0,
+              59,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              26,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              24,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              37
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 23,
+          "accuracy": 0.9130434782608695,
+          "jump": {
+            "support": 11,
+            "predicted_jump": 11,
+            "jump_detected": 11,
+            "exact_jump_action": 10,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 0.9090909090909091,
+            "per_action": {
+              "JUMP": {
+                "support": 5,
+                "recall": 1.0,
+                "precision": 0.8333333333333334
+              },
+              "LEFT_JUMP": {
+                "support": 4,
+                "recall": 0.75,
+                "precision": 1.0
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 1.0,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 7,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 7,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L03/bc": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 287.0,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 286.5,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 559,
+          "accuracy": 0.9481216457960644,
+          "jump": {
+            "support": 11,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 7,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 4,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              357,
+              1,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              88,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              85,
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 17,
+          "accuracy": 0.8823529411764706,
+          "jump": {
+            "support": 2,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 2,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 2,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L03/hproxy": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 300.5,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 300.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "outcome_transitions": {
+        "success_to_success": 1,
+        "success_to_recording_exhausted": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 586,
+          "accuracy": 0.9744027303754266,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              426,
+              4,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              69,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              76,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 16,
+          "accuracy": 1.0,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 0,
+          "accuracy": null,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L04/bc": {
+      "original": {
+        "episodes": 4,
+        "success": 2,
+        "death": 2,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.5,
+        "death_rate": 0.5,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 316.5,
+        "crossings": 5,
+        "takeoffs": 7
+      },
+      "repeat2": {
+        "episodes": 4,
+        "success": 0,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 3,
+        "success_rate": 0.0,
+        "death_rate": 0.25,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.75,
+        "mean_ticks": 316.5,
+        "crossings": 5,
+        "takeoffs": 7
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 2,
+        "death_to_death": 1,
+        "death_to_recording_exhausted": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1231,
+          "accuracy": 0.9569455727051178,
+          "jump": {
+            "support": 82,
+            "predicted_jump": 85,
+            "jump_detected": 79,
+            "exact_jump_action": 74,
+            "binary_jump_recall": 0.9634146341463414,
+            "binary_jump_precision": 0.9294117647058824,
+            "exact_jump_action_recall": 0.9024390243902439,
+            "per_action": {
+              "JUMP": {
+                "support": 5,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 77,
+                "recall": 0.961038961038961,
+                "precision": 0.8705882352941177
+              }
+            }
+          },
+          "confusion": [
+            [
+              645,
+              2,
+              14,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              23,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              436,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0,
+              74
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 37,
+          "accuracy": 0.9459459459459459,
+          "jump": {
+            "support": 2,
+            "predicted_jump": 3,
+            "jump_detected": 2,
+            "exact_jump_action": 2,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 0.6666666666666666,
+            "exact_jump_action_recall": 1.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 1.0,
+                "precision": 0.6666666666666666
+              }
+            }
+          },
+          "confusion": [
+            [
+              18,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 3,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 3,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 3,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L04/hproxy": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 473.0,
+        "crossings": 4,
+        "takeoffs": 6
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 0,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 2,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 1.0,
+        "mean_ticks": 473.0,
+        "crossings": 4,
+        "takeoffs": 6
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 2
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 918,
+          "accuracy": 0.9705882352941176,
+          "jump": {
+            "support": 71,
+            "predicted_jump": 73,
+            "jump_detected": 70,
+            "exact_jump_action": 70,
+            "binary_jump_recall": 0.9859154929577465,
+            "binary_jump_precision": 0.958904109589041,
+            "exact_jump_action_recall": 0.9859154929577465,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 71,
+                "recall": 0.9859154929577465,
+                "precision": 0.958904109589041
+              }
+            }
+          },
+          "confusion": [
+            [
+              472,
+              4,
+              9,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              37,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              312,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              70
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 28,
+          "accuracy": 1.0,
+          "jump": {
+            "support": 3,
+            "predicted_jump": 3,
+            "jump_detected": 3,
+            "exact_jump_action": 3,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 1.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 3,
+                "recall": 1.0,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 1,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 1,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L05/bc": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 523.5,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 0,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 2,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 1.0,
+        "mean_ticks": 523.5,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 2
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1019,
+          "accuracy": 0.9244357212953876,
+          "jump": {
+            "support": 8,
+            "predicted_jump": 8,
+            "jump_detected": 6,
+            "exact_jump_action": 6,
+            "binary_jump_recall": 0.75,
+            "binary_jump_precision": 0.75,
+            "exact_jump_action_recall": 0.75,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 8,
+                "recall": 0.75,
+                "precision": 0.75
+              }
+            }
+          },
+          "confusion": [
+            [
+              512,
+              2,
+              15,
+              0,
+              0,
+              1
+            ],
+            [
+              43,
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              415,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              6
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 29,
+          "accuracy": 0.8275862068965517,
+          "jump": {
+            "support": 1,
+            "predicted_jump": 1,
+            "jump_detected": 1,
+            "exact_jump_action": 1,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 1.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 1.0,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              17,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 2,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 2,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L05/hproxy": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 456.5,
+        "crossings": 0,
+        "takeoffs": 7
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 456.5,
+        "crossings": 0,
+        "takeoffs": 7
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 888,
+          "accuracy": 0.9313063063063063,
+          "jump": {
+            "support": 62,
+            "predicted_jump": 73,
+            "jump_detected": 54,
+            "exact_jump_action": 52,
+            "binary_jump_recall": 0.8709677419354839,
+            "binary_jump_precision": 0.7397260273972602,
+            "exact_jump_action_recall": 0.8387096774193549,
+            "per_action": {
+              "JUMP": {
+                "support": 3,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 59,
+                "recall": 0.8813559322033898,
+                "precision": 0.7123287671232876
+              }
+            }
+          },
+          "confusion": [
+            [
+              483,
+              1,
+              10,
+              0,
+              0,
+              3
+            ],
+            [
+              2,
+              12,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              19,
+              0,
+              280,
+              0,
+              0,
+              16
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              52
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 26,
+          "accuracy": 0.9615384615384616,
+          "jump": {
+            "support": 4,
+            "predicted_jump": 4,
+            "jump_detected": 4,
+            "exact_jump_action": 3,
+            "binary_jump_recall": 1.0,
+            "binary_jump_precision": 1.0,
+            "exact_jump_action_recall": 0.75,
+            "per_action": {
+              "JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 3,
+                "recall": 1.0,
+                "precision": 0.75
+              }
+            }
+          },
+          "confusion": [
+            [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 3,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 3,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 2,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L06/bc": {
+      "original": {
+        "episodes": 3,
+        "success": 2,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.6666666666666666,
+        "death_rate": 0.3333333333333333,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1599.6666666666667,
+        "crossings": 8,
+        "takeoffs": 69
+      },
+      "repeat2": {
+        "episodes": 3,
+        "success": 0,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 2,
+        "success_rate": 0.0,
+        "death_rate": 0.3333333333333333,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.6666666666666666,
+        "mean_ticks": 1585.6666666666667,
+        "crossings": 5,
+        "takeoffs": 69
+      },
+      "outcome_transitions": {
+        "death_to_recording_exhausted": 1,
+        "success_to_recording_exhausted": 1,
+        "success_to_death": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 4620,
+          "accuracy": 0.9636363636363636,
+          "jump": {
+            "support": 756,
+            "predicted_jump": 766,
+            "jump_detected": 724,
+            "exact_jump_action": 702,
+            "binary_jump_recall": 0.9576719576719577,
+            "binary_jump_precision": 0.9451697127937336,
+            "exact_jump_action_recall": 0.9285714285714286,
+            "per_action": {
+              "JUMP": {
+                "support": 189,
+                "recall": 0.8994708994708994,
+                "precision": 0.8762886597938144
+              },
+              "LEFT_JUMP": {
+                "support": 320,
+                "recall": 0.953125,
+                "precision": 0.9501557632398754
+              },
+              "RIGHT_JUMP": {
+                "support": 247,
+                "recall": 0.9190283400809717,
+                "precision": 0.9043824701195219
+              }
+            }
+          },
+          "confusion": [
+            [
+              1467,
+              18,
+              15,
+              10,
+              1,
+              1
+            ],
+            [
+              19,
+              935,
+              1,
+              1,
+              9,
+              0
+            ],
+            [
+              19,
+              0,
+              1348,
+              0,
+              0,
+              20
+            ],
+            [
+              9,
+              0,
+              1,
+              170,
+              6,
+              3
+            ],
+            [
+              0,
+              7,
+              0,
+              8,
+              305,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              5,
+              0,
+              227
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 182,
+          "accuracy": 0.9835164835164835,
+          "jump": {
+            "support": 53,
+            "predicted_jump": 53,
+            "jump_detected": 52,
+            "exact_jump_action": 52,
+            "binary_jump_recall": 0.9811320754716981,
+            "binary_jump_precision": 0.9811320754716981,
+            "exact_jump_action_recall": 0.9811320754716981,
+            "per_action": {
+              "JUMP": {
+                "support": 25,
+                "recall": 1.0,
+                "precision": 1.0
+              },
+              "LEFT_JUMP": {
+                "support": 12,
+                "recall": 1.0,
+                "precision": 0.9230769230769231
+              },
+              "RIGHT_JUMP": {
+                "support": 16,
+                "recall": 0.9375,
+                "precision": 1.0
+              }
+            }
+          },
+          "confusion": [
+            [
+              60,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              28,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              39,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              25,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              15
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 33,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 33,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 10,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 7,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 16,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L06/hproxy": {
+      "original": {
+        "episodes": 5,
+        "success": 2,
+        "death": 3,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.4,
+        "death_rate": 0.6,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1769.0,
+        "crossings": 16,
+        "takeoffs": 116
+      },
+      "repeat2": {
+        "episodes": 5,
+        "success": 1,
+        "death": 3,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.2,
+        "death_rate": 0.6,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.2,
+        "mean_ticks": 1582.2,
+        "crossings": 12,
+        "takeoffs": 103
+      },
+      "outcome_transitions": {
+        "death_to_death": 2,
+        "success_to_success": 1,
+        "death_to_recording_exhausted": 1,
+        "success_to_death": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 8568,
+          "accuracy": 0.9666199813258637,
+          "jump": {
+            "support": 1242,
+            "predicted_jump": 1234,
+            "jump_detected": 1175,
+            "exact_jump_action": 1157,
+            "binary_jump_recall": 0.9460547504025765,
+            "binary_jump_precision": 0.9521880064829822,
+            "exact_jump_action_recall": 0.9315619967793881,
+            "per_action": {
+              "JUMP": {
+                "support": 125,
+                "recall": 0.888,
+                "precision": 0.8538461538461538
+              },
+              "LEFT_JUMP": {
+                "support": 543,
+                "recall": 0.9539594843462247,
+                "precision": 0.9539594843462247
+              },
+              "RIGHT_JUMP": {
+                "support": 574,
+                "recall": 0.9198606271777003,
+                "precision": 0.9411764705882353
+              }
+            }
+          },
+          "confusion": [
+            [
+              3125,
+              40,
+              35,
+              2,
+              2,
+              0
+            ],
+            [
+              36,
+              1656,
+              0,
+              1,
+              21,
+              0
+            ],
+            [
+              31,
+              0,
+              2344,
+              0,
+              0,
+              33
+            ],
+            [
+              12,
+              0,
+              0,
+              111,
+              2,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              11,
+              518,
+              0
+            ],
+            [
+              0,
+              0,
+              41,
+              5,
+              0,
+              528
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 278,
+          "accuracy": 0.9676258992805755,
+          "jump": {
+            "support": 91,
+            "predicted_jump": 95,
+            "jump_detected": 89,
+            "exact_jump_action": 88,
+            "binary_jump_recall": 0.978021978021978,
+            "binary_jump_precision": 0.9368421052631579,
+            "exact_jump_action_recall": 0.967032967032967,
+            "per_action": {
+              "JUMP": {
+                "support": 19,
+                "recall": 0.8421052631578947,
+                "precision": 1.0
+              },
+              "LEFT_JUMP": {
+                "support": 24,
+                "recall": 1.0,
+                "precision": 0.9230769230769231
+              },
+              "RIGHT_JUMP": {
+                "support": 48,
+                "recall": 1.0,
+                "precision": 0.9056603773584906
+              }
+            }
+          },
+          "confusion": [
+            [
+              72,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              48,
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              61,
+              0,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              0,
+              16,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              24,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              48
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 69,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 69,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 14,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 14,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 41,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              41,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L07/bc": {
+      "original": {
+        "episodes": 8,
+        "success": 2,
+        "death": 6,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.25,
+        "death_rate": 0.75,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1834.0,
+        "crossings": 9,
+        "takeoffs": 146
+      },
+      "repeat2": {
+        "episodes": 8,
+        "success": 0,
+        "death": 2,
+        "timeout": 0,
+        "recording_exhausted": 6,
+        "success_rate": 0.0,
+        "death_rate": 0.25,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.75,
+        "mean_ticks": 1609.75,
+        "crossings": 4,
+        "takeoffs": 127
+      },
+      "outcome_transitions": {
+        "death_to_recording_exhausted": 4,
+        "death_to_death": 2,
+        "success_to_recording_exhausted": 2
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 14109,
+          "accuracy": 0.962151817988518,
+          "jump": {
+            "support": 1437,
+            "predicted_jump": 1434,
+            "jump_detected": 1371,
+            "exact_jump_action": 1342,
+            "binary_jump_recall": 0.954070981210856,
+            "binary_jump_precision": 0.9560669456066946,
+            "exact_jump_action_recall": 0.9338900487125957,
+            "per_action": {
+              "JUMP": {
+                "support": 188,
+                "recall": 0.824468085106383,
+                "precision": 0.8469945355191257
+              },
+              "LEFT_JUMP": {
+                "support": 595,
+                "recall": 0.946218487394958,
+                "precision": 0.9336650082918739
+              },
+              "RIGHT_JUMP": {
+                "support": 654,
+                "recall": 0.9541284403669725,
+                "precision": 0.9629629629629629
+              }
+            }
+          },
+          "confusion": [
+            [
+              8934,
+              96,
+              96,
+              8,
+              5,
+              2
+            ],
+            [
+              80,
+              1197,
+              1,
+              0,
+              27,
+              0
+            ],
+            [
+              103,
+              0,
+              2102,
+              0,
+              0,
+              21
+            ],
+            [
+              25,
+              0,
+              0,
+              155,
+              7,
+              1
+            ],
+            [
+              0,
+              18,
+              0,
+              14,
+              563,
+              0
+            ],
+            [
+              1,
+              0,
+              22,
+              6,
+              1,
+              624
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 567,
+          "accuracy": 0.9506172839506173,
+          "jump": {
+            "support": 113,
+            "predicted_jump": 120,
+            "jump_detected": 110,
+            "exact_jump_action": 98,
+            "binary_jump_recall": 0.9734513274336283,
+            "binary_jump_precision": 0.9166666666666666,
+            "exact_jump_action_recall": 0.8672566371681416,
+            "per_action": {
+              "JUMP": {
+                "support": 45,
+                "recall": 0.7777777777777778,
+                "precision": 0.8536585365853658
+              },
+              "LEFT_JUMP": {
+                "support": 33,
+                "recall": 0.9393939393939394,
+                "precision": 0.8857142857142857
+              },
+              "RIGHT_JUMP": {
+                "support": 35,
+                "recall": 0.9142857142857143,
+                "precision": 0.7272727272727273
+              }
+            }
+          },
+          "confusion": [
+            [
+              212,
+              0,
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              113,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              116,
+              0,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              35,
+              1,
+              7
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              31,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              0,
+              32
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 68,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 68,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 26,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 18,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 24,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              26,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              23,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L07/hproxy": {
+      "original": {
+        "episodes": 9,
+        "success": 2,
+        "death": 7,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.2222222222222222,
+        "death_rate": 0.7777777777777778,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1745.2222222222222,
+        "crossings": 11,
+        "takeoffs": 142
+      },
+      "repeat2": {
+        "episodes": 9,
+        "success": 0,
+        "death": 1,
+        "timeout": 0,
+        "recording_exhausted": 8,
+        "success_rate": 0.0,
+        "death_rate": 0.1111111111111111,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.8888888888888888,
+        "mean_ticks": 1670.2222222222222,
+        "crossings": 8,
+        "takeoffs": 136
+      },
+      "outcome_transitions": {
+        "death_to_recording_exhausted": 7,
+        "success_to_recording_exhausted": 1,
+        "success_to_death": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 15203,
+          "accuracy": 0.9642175886338222,
+          "jump": {
+            "support": 1402,
+            "predicted_jump": 1402,
+            "jump_detected": 1331,
+            "exact_jump_action": 1303,
+            "binary_jump_recall": 0.949358059914408,
+            "binary_jump_precision": 0.949358059914408,
+            "exact_jump_action_recall": 0.9293865905848787,
+            "per_action": {
+              "JUMP": {
+                "support": 140,
+                "recall": 0.7642857142857142,
+                "precision": 0.7867647058823529
+              },
+              "LEFT_JUMP": {
+                "support": 462,
+                "recall": 0.948051948051948,
+                "precision": 0.9605263157894737
+              },
+              "RIGHT_JUMP": {
+                "support": 800,
+                "recall": 0.9475,
+                "precision": 0.9358024691358025
+              }
+            }
+          },
+          "confusion": [
+            [
+              10117,
+              101,
+              98,
+              2,
+              0,
+              4
+            ],
+            [
+              84,
+              1227,
+              0,
+              0,
+              18,
+              0
+            ],
+            [
+              91,
+              0,
+              2012,
+              0,
+              0,
+              47
+            ],
+            [
+              32,
+              0,
+              0,
+              107,
+              0,
+              1
+            ],
+            [
+              0,
+              16,
+              0,
+              8,
+              438,
+              0
+            ],
+            [
+              1,
+              0,
+              22,
+              19,
+              0,
+              758
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 509,
+          "accuracy": 0.9705304518664047,
+          "jump": {
+            "support": 95,
+            "predicted_jump": 91,
+            "jump_detected": 88,
+            "exact_jump_action": 85,
+            "binary_jump_recall": 0.9263157894736842,
+            "binary_jump_precision": 0.967032967032967,
+            "exact_jump_action_recall": 0.8947368421052632,
+            "per_action": {
+              "JUMP": {
+                "support": 28,
+                "recall": 0.7857142857142857,
+                "precision": 0.88
+              },
+              "LEFT_JUMP": {
+                "support": 28,
+                "recall": 0.9285714285714286,
+                "precision": 0.9629629629629629
+              },
+              "RIGHT_JUMP": {
+                "support": 39,
+                "recall": 0.9487179487179487,
+                "precision": 0.9487179487179487
+              }
+            }
+          },
+          "confusion": [
+            [
+              187,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              95,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              127,
+              0,
+              0,
+              2
+            ],
+            [
+              6,
+              0,
+              0,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              37
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 78,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 78,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 38,
+                "recall": 0.0,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 17,
+                "recall": 0.0,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 23,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              38,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              22,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L08/bc": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 518.5,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 517.5,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1010,
+          "accuracy": 0.9712871287128713,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              408,
+              3,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              43,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              530,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 28,
+          "accuracy": 1.0,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 0,
+          "accuracy": null,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    },
+    "L08/hproxy": {
+      "original": {
+        "episodes": 2,
+        "success": 2,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 675.0,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "repeat2": {
+        "episodes": 2,
+        "success": 1,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 1,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.5,
+        "mean_ticks": 675.0,
+        "crossings": 0,
+        "takeoffs": 3
+      },
+      "outcome_transitions": {
+        "success_to_recording_exhausted": 1,
+        "success_to_success": 1
+      },
+      "exact_replay_verified": true,
+      "replay_anchor_predictions": {
+        "stable": {
+          "n": 1321,
+          "accuracy": 0.9704769114307343,
+          "jump": {
+            "support": 44,
+            "predicted_jump": 46,
+            "jump_detected": 43,
+            "exact_jump_action": 43,
+            "binary_jump_recall": 0.9772727272727273,
+            "binary_jump_precision": 0.9347826086956522,
+            "exact_jump_action_recall": 0.9772727272727273,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 44,
+                "recall": 0.9772727272727273,
+                "precision": 0.9347826086956522
+              }
+            }
+          },
+          "confusion": [
+            [
+              723,
+              5,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              43,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              473,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              43
+            ]
+          ]
+        },
+        "unstable": {
+          "n": 31,
+          "accuracy": 1.0,
+          "jump": {
+            "support": 0,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": null,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": null,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              15,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "even_tick_jump_onset": {
+          "n": 1,
+          "accuracy": 0.0,
+          "jump": {
+            "support": 1,
+            "predicted_jump": 0,
+            "jump_detected": 0,
+            "exact_jump_action": 0,
+            "binary_jump_recall": 0.0,
+            "binary_jump_precision": null,
+            "exact_jump_action_recall": 0.0,
+            "per_action": {
+              "JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "LEFT_JUMP": {
+                "support": 0,
+                "recall": null,
+                "precision": null
+              },
+              "RIGHT_JUMP": {
+                "support": 1,
+                "recall": 0.0,
+                "precision": null
+              }
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "stable_confusion_matches_archived": true,
+      "prediction_note": "Unstable anchor and even-tick jump onset predictions are diagnostics on human states, not valid extra repeat-2 training targets."
+    }
+  },
+  "greedy": {
+    "L01/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 285.8,
+        "crossings": 3,
+        "takeoffs": 7
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 2,
+        "death": 48,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.04,
+        "death_rate": 0.96,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 373.08,
+        "crossings": 7,
+        "takeoffs": 37
+      },
+      "seed_base": 821000,
+      "checkpoint_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada"
+    },
+    "L01/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 297.3,
+        "crossings": 3,
+        "takeoffs": 10
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 1,
+        "death": 49,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.02,
+        "death_rate": 0.98,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 363.6,
+        "crossings": 7,
+        "takeoffs": 38
+      },
+      "seed_base": 821000,
+      "checkpoint_sha256": "ad9842ca5b0a8d5f55603459fa93932aa0a2d6b8c7fc1e5be1bca26d106fd052"
+    },
+    "L02/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 287.4,
+        "crossings": 0,
+        "takeoffs": 19
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 50,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 317.76,
+        "crossings": 0,
+        "takeoffs": 80
+      },
+      "seed_base": 822000,
+      "checkpoint_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66"
+    },
+    "L02/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 263.8,
+        "crossings": 0,
+        "takeoffs": 27
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 50,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 276.32,
+        "crossings": 0,
+        "takeoffs": 133
+      },
+      "seed_base": 822000,
+      "checkpoint_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63"
+    },
+    "L03/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 8,
+        "death": 0,
+        "timeout": 2,
+        "recording_exhausted": 0,
+        "success_rate": 0.8,
+        "death_rate": 0.0,
+        "timeout_rate": 0.2,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1109.7,
+        "crossings": 0,
+        "takeoffs": 4
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 44,
+        "death": 0,
+        "timeout": 6,
+        "recording_exhausted": 0,
+        "success_rate": 0.88,
+        "death_rate": 0.0,
+        "timeout_rate": 0.12,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1135.26,
+        "crossings": 0,
+        "takeoffs": 27
+      },
+      "seed_base": 823000,
+      "checkpoint_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549"
+    },
+    "L03/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 9,
+        "death": 0,
+        "timeout": 1,
+        "recording_exhausted": 0,
+        "success_rate": 0.9,
+        "death_rate": 0.0,
+        "timeout_rate": 0.1,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1176.5,
+        "crossings": 0,
+        "takeoffs": 24
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 45,
+        "death": 0,
+        "timeout": 5,
+        "recording_exhausted": 0,
+        "success_rate": 0.9,
+        "death_rate": 0.0,
+        "timeout_rate": 0.1,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1250.46,
+        "crossings": 0,
+        "takeoffs": 144
+      },
+      "seed_base": 823000,
+      "checkpoint_sha256": "50be86d4b634a8057650b615f90c5f7ab13873446273f073ef879cd069439ebf"
+    },
+    "L04/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 161.5,
+        "crossings": 1,
+        "takeoffs": 4
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 2,
+        "death": 48,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.04,
+        "death_rate": 0.96,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 211.88,
+        "crossings": 11,
+        "takeoffs": 36
+      },
+      "seed_base": 824000,
+      "checkpoint_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978"
+    },
+    "L04/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 10,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 130.3,
+        "crossings": 0,
+        "takeoffs": 2
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 50,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 1.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 153.48,
+        "crossings": 2,
+        "takeoffs": 14
+      },
+      "seed_base": 824000,
+      "checkpoint_sha256": "673424f5040c6c35cfbceb30e3a805c214db367cadda9369e46ad387ea2287aa"
+    },
+    "L05/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 4,
+        "death": 0,
+        "timeout": 6,
+        "recording_exhausted": 0,
+        "success_rate": 0.4,
+        "death_rate": 0.0,
+        "timeout_rate": 0.6,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2765.7,
+        "crossings": 0,
+        "takeoffs": 121
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 24,
+        "death": 0,
+        "timeout": 26,
+        "recording_exhausted": 0,
+        "success_rate": 0.48,
+        "death_rate": 0.0,
+        "timeout_rate": 0.52,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2507.94,
+        "crossings": 0,
+        "takeoffs": 578
+      },
+      "seed_base": 825000,
+      "checkpoint_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a"
+    },
+    "L05/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 10,
+        "death": 0,
+        "timeout": 0,
+        "recording_exhausted": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1173.2,
+        "crossings": 0,
+        "takeoffs": 64
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 45,
+        "death": 0,
+        "timeout": 5,
+        "recording_exhausted": 0,
+        "success_rate": 0.9,
+        "death_rate": 0.0,
+        "timeout_rate": 0.1,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 1559.2,
+        "crossings": 0,
+        "takeoffs": 323
+      },
+      "seed_base": 825000,
+      "checkpoint_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437"
+    },
+    "L06/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 1,
+        "timeout": 9,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.1,
+        "timeout_rate": 0.9,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3358.3,
+        "crossings": 0,
+        "takeoffs": 247
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 9,
+        "timeout": 41,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.18,
+        "timeout_rate": 0.82,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3323.36,
+        "crossings": 0,
+        "takeoffs": 1288
+      },
+      "seed_base": 826000,
+      "checkpoint_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913"
+    },
+    "L06/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 1,
+        "timeout": 9,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.1,
+        "timeout_rate": 0.9,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3326.8,
+        "crossings": 0,
+        "takeoffs": 196
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 4,
+        "timeout": 46,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.08,
+        "timeout_rate": 0.92,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3473.12,
+        "crossings": 0,
+        "takeoffs": 1050
+      },
+      "seed_base": 826000,
+      "checkpoint_sha256": "86f2d4473c2beeef60a0112e5e873a503eea33f44a35a7347beed072589b4222"
+    },
+    "L07/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 97
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 1,
+        "timeout": 49,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.02,
+        "timeout_rate": 0.98,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3556.32,
+        "crossings": 0,
+        "takeoffs": 580
+      },
+      "seed_base": 827000,
+      "checkpoint_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f"
+    },
+    "L07/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 44
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 0,
+        "death": 0,
+        "timeout": 50,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 255
+      },
+      "seed_base": 827000,
+      "checkpoint_sha256": "e9c8bba00accf661abcdf73fd79e18af49972b0d243c7fa163c5f04ca8750145"
+    },
+    "L08/bc": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 4,
+        "death": 0,
+        "timeout": 6,
+        "recording_exhausted": 0,
+        "success_rate": 0.4,
+        "death_rate": 0.0,
+        "timeout_rate": 0.6,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2773.9,
+        "crossings": 0,
+        "takeoffs": 71
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 20,
+        "death": 0,
+        "timeout": 30,
+        "recording_exhausted": 0,
+        "success_rate": 0.4,
+        "death_rate": 0.0,
+        "timeout_rate": 0.6,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2920.7,
+        "crossings": 0,
+        "takeoffs": 380
+      },
+      "seed_base": 828000,
+      "checkpoint_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87"
+    },
+    "L08/hproxy": {
+      "greedy": {
+        "episodes": 10,
+        "success": 0,
+        "death": 0,
+        "timeout": 10,
+        "recording_exhausted": 0,
+        "success_rate": 0.0,
+        "death_rate": 0.0,
+        "timeout_rate": 1.0,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 3600.0,
+        "crossings": 0,
+        "takeoffs": 0
+      },
+      "stochastic_matched": {
+        "episodes": 10,
+        "success": 5,
+        "death": 0,
+        "timeout": 5,
+        "recording_exhausted": 0,
+        "success_rate": 0.5,
+        "death_rate": 0.0,
+        "timeout_rate": 0.5,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2492.2,
+        "crossings": 0,
+        "takeoffs": 74
+      },
+      "stochastic_all": {
+        "episodes": 50,
+        "success": 16,
+        "death": 0,
+        "timeout": 34,
+        "recording_exhausted": 0,
+        "success_rate": 0.32,
+        "death_rate": 0.0,
+        "timeout_rate": 0.68,
+        "recording_exhausted_rate": 0.0,
+        "mean_ticks": 2993.42,
+        "crossings": 0,
+        "takeoffs": 433
+      },
+      "seed_base": 828000,
+      "checkpoint_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9"
+    }
+  },
+  "note": "Greedy and recorded stochastic metrics use identical initial reset seeds. Greedy is an inference diagnostic, not new model selection. Cadence replay is open-loop recorded actions; recording exhaustion is not native timeout."
+}

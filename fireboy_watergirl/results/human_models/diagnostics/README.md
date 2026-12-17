@@ -1,6 +1,6 @@
 # Human Model behavior diagnostics
 
-**Offline evidence, 17 Dec 2026. Native replay and greedy evaluation pending.** Existing trained checkpoints and original source demonstrations were inspected; no training, reward, observation, checkpoint selection or release-gate changes.
+**Offline and native diagnostic evidence, 17 Dec 2026. Complete 16/16 replay and greedy jobs on the 30-epoch baseline.** Existing trained checkpoints and original source demonstrations were inspected; no training, reward, observation, checkpoint selection or release-gate changes.
 
 ## Recorded human behavior vs existing stochastic policies
 
@@ -27,8 +27,36 @@ Of 346,104 role decision-anchor labels, 336,306 (97.17%) are stable; among 41,62
 
 The audit verified selected checkpoint file hashes, exact per-layout train/validation sample counts and the six validation class supports against the source action arrays. Converted shard byte identity still requires the original converted dataset for the optional full audit.
 
-## Native checks still required
+## Native diagnostic protocol
 
 Run [human_model_diagnostics.ipynb](../../../notebooks/formal_training/human_model_diagnostics.ipynb) with the two private input ZIPs. The script compares recorded native outcome to forced repeat-2 open-loop actions over the original recording length. It also measures stable/unstable anchor and even-tick jump-onset predictions from exact native replay, reports agreement with archived confusion matrices, and evaluates greedy vs matched independent stochastic seeds (10 per model by default, configurable to 50). A recording that finishes before the alternative trajectory does is counted as recording_exhausted, not timeout. The replay intervention isolates action-hold mismatch; it does not measure a retrained repeat-1 policy. No raw demonstration, personal identifiers, checkpoint tensors or individual source trajectory outputs committed.
 
-The offline audit passed on the uploaded source archive and Human Model output. Runtime dependencies (PyTorch, Gymnasium, Pygame) were not installed in the local audit environment; native results are not yet available. Code and notebook syntax were checked. No official training approval.
+The offline audit passed on the uploaded source archive and Human Model output. Kaggle runtime on commit 333033bfbae9d69f70b2380d3546ea119263cbfe subsequently completed all 16 replay and 16 greedy jobs; see below. The optional converted-shard byte audit was not run. No official training approval.
+
+## Native results (30-epoch baseline)
+
+[Runtime aggregate report](runtime_report.json), [offline persistence baseline](persistence_baseline.json). ZIP integrity and per-job cache/result consistency verified, selected checkpoint hashes match offline report, exact native replay outcomes and original stable confusion matrices match in all 16 jobs. The optional converted shard byte audit is not included.
+
+| Level | Recorded success / episodes (both validation splits) | Forced repeat-2 success / recordings | Forced repeat-2 death | Recording exhausted | Greedy success (BC + HProxy, n=20) | Matched stochastic success (n=20) |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 | 4/7 | 2/7 | 3 | 2 | 0/20 | 0/20 |
+| L2 | 4/5 | 1/5 | 2 | 2 | 0/20 | 0/20 |
+| L3 | 4/4 | 2/4 | 0 | 2 | 0/20 | 17/20 |
+| L4 | 4/6 | 0/6 | 1 | 5 | 0/20 | 0/20 |
+| L5 | 4/4 | 1/4 | 0 | 3 | 0/20 | 14/20 |
+| L6 | 4/8 | 1/8 | 4 | 3 | 0/20 | 0/20 |
+| L7 | 4/17 | 0/17 | 3 | 14 | 0/20 | 0/20 |
+| L8 | 4/4 | 2/4 | 0 | 2 | 0/20 | 9/20 |
+| Total | 32/55 | 9/55 | 13 | 33 | 0/160 | 40/160 |
+
+Under greedy decoding all 160 episodes timeout, with zero takeoffs and zero hazard crossings. Matched stochastic decoding: 40 successes, 62 deaths, 58 timeouts. Full previous stochastic report: 199/800 successes. Replay intervention: 9/32 successful recordings retain success, 6/32 change to death, 17/32 finish recording without terminating; 16/23 original deaths exhaust the recording, 7 remain deaths. Recording exhaustion is a censored open-loop result, not a native timeout. Forced repeat-2 open-loop replay cannot establish that a closed-loop repeat-2 policy cannot solve the task; the existing PPO H1N pilots provide counterexamples. Use cadence findings to interpret imitation-data alignment rather than unilaterally alter the shared PPO interface.
+
+| Held-out stable-anchor metric | BC | HProxy |
+|---|---:|---:|
+| Stable role labels | 26,705 | 29,315 |
+| Model micro accuracy | 96.09% | 96.44% |
+| Copy preceding recorded human action (oracle offline baseline) | 96.32% | 96.52% |
+| Binary jump recall on stable labels | 94.67% | 94.73% |
+| Binary jump recall at even-tick jump-command onsets | 0/124 | 0/164 |
+
+All 288 even-tick recorded jump-command onsets are classified as non-jump. The H1N observation contains current velocity, grounded and jump-held information, which can support persistence prediction without learning transitions; this is a plausible explanation, not proof of feature causality. High aggregate accuracy is no evidence of correct onset timing. A copy-previous-action baseline uses the preceding *recorded* human action and is not an autonomous policy evaluation. Recommendation: train-only event-aware transition/onset balancing and report onset-specific metrics, keeping official H1N observation/reward/repeat unchanged unless separately justified. Fixed 100 epochs without early stopping and success → reward → death screening is a proposed candidate, not yet evidence of resolving the onset failure; lengthening training alone may reinforce the persistence shortcut. Keep the 30-epoch baseline and the proposed extended results separate. No checkpoint reselection using independent results.
