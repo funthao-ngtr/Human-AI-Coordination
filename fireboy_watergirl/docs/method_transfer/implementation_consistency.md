@@ -19,7 +19,8 @@ Local NumPy [offline contract audit](../../results/formal_training/consistency/o
 | Preliminary/final pilot and cooperation behavior | [Four experiment phases](../../experiments/method_transfer/README.md), [final pilot](../../experiments/method_transfer/04_integrated_final_pilot/README.md) | Recorded; retain L4/L6/L7 fail, weak L5, variable L8 |
 | Logging/config/checkpoint/evaluation | [Integration smoke](../../results/formal_training/integration_smoke/README.md), [self-play lock](self_play_implementation.md) | Historical smoke PASS, design locked; current-source fixture and actual BC/HProxy runtime audit pending |
 | Source comparison to Carroll/RLlib | [Reuse audit](overcooked_to_fwg_comparison.md), [integration analysis](training_pipeline_integration.md) | Recorded differences, no claim of exact numerical replication |
-| Selected BC+HProxy, actual integrated pilot evidence | [Final verification notebook](../../notebooks/formal_training/consistency_verification.ipynb) | Pending actual submitted results |
+| Selected BC+HProxy | [Reselection and native reports](human_event_aware_pilot.md) | 16/16 selected-model reports; 48 candidate hashes and BC identity verified; final common loader/runtime review pending |
+| Actual integrated pilot evidence | [Final verification notebook](../../notebooks/formal_training/consistency_verification.ipynb) | Await trained-BC pilot and common runtime evidence |
 | Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Candidate pinned; source-hash approval withheld |
 
 ## Single final verification run

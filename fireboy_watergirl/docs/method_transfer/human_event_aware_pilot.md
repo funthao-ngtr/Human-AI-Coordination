@@ -44,13 +44,13 @@ Reuse the completed original 30-epoch/early-stopping baseline. Preserve all BC w
 | 7 | 1 | 3 | 0% | -78.762 → -75.796 | 0% → 2% |
 | 8 | 4 | 4 | 32% | -94.411 → -94.411 | 0% → 0% |
 
-The five changed checkpoints must receive new 50-episode native reports (same report seeds as the baseline, independent of screening). Report results cannot change selection. Original baseline checkpoint selection is archived and untouched. The selection criterion changed after inspecting prior results; this is a documented methodological decision, not a preregistered comparison. No claim of improved task success when candidates tie at zero.
+The five changed checkpoints received new 50-episode native reports (same report seeds as the baseline, independent of screening). Report results cannot change selection. Original baseline checkpoint selection is archived and untouched. The selection criterion changed after inspecting prior results; this is a documented methodological decision, not a preregistered comparison. No claim of improved task success when candidates tie at zero.
 
-[Kaggle selection notebook](../../notebooks/formal_training/human_model_selection.ipynb) — no training. Output `human_models_reselected.zip` with original BCs, all candidates, selected HProxy weights and independent reports; status COMPLETE_REVIEW_REQUIRED only after audit and reporting. The full runtime re-export and native evaluation remain pending. The consistency verifier checks this output rather than the failed event-aware pilot. The official release gate remains closed.
+[Kaggle selection notebook](../../notebooks/formal_training/human_model_selection.ipynb) — no training. Output `human_models_reselected.zip` with original BCs, all candidates, selected HProxy weights and independent reports; status COMPLETE_REVIEW_REQUIRED only after audit and reporting. Runtime re-export and native evaluation completed; artifact integrity reviewed below. The consistency verifier checks this output rather than the failed event-aware pilot. The official release gate remains closed.
 
 ## Aggregate results and provenance
 
-- [Candidate screening and proposed reselection](../../results/human_models/candidate_screening.csv): 8 BC and 40 HProxy candidates; original vs proposed selection, all screening scores, epoch counts and candidate fingerprints. Report columns belong only to the original selected seed; five newly proposed HProxy reports are pending.
+- [Candidate screening and proposed reselection](../../results/human_models/candidate_screening.csv): 8 BC and 40 HProxy candidates; original vs proposed selection, all screening scores, epoch counts and candidate fingerprints. Report columns belong only to the original selected seed; the selected report columns record the new or hash-matched reused independent reports.
 - [Event-aware pilot metrics](../../results/human_models/event_aware_pilot.csv): all six completed candidates, 10 episodes per inference mode, onset support/recall, losses and observed behavior. The pilot was not adopted.
 - [Learning curves](../../results/human_models/learning_curves.csv): 1,287 original baseline epochs and 600 event-aware pilot epochs; no training-episode duplication. Missing event metrics in the baseline rows mean not measured, not zero.
 
@@ -58,4 +58,23 @@ Source user-provided archives, retained outside Git:
 - `human_models.zip`: SHA-256 `6b45af2456beb3a50f8456f2029381c6c60ae23ef38db3a692c18a69e9ef2145`.
 - `human_models_event_aware.zip`: SHA-256 `af811438353491f2fa2a83977585a64023c2fbeb8b480b73d5b9d2fc933a6f25`.
 
-The aggregate CSVs were extracted and checkpoint hashes checked against the submitted archives. Rankings are computed from archived screening, not from the old independent report. No model binaries, player identifiers or individual human trajectories are published. Reselected checkpoint export and native reports remain pending.
+The aggregate CSVs were extracted and checkpoint hashes checked against the submitted archives. Rankings are computed from archived screening, not from the old independent report. No model binaries, player identifiers or individual human trajectories are published. Reselected checkpoint export and native reports completed; see the final results below.
+
+## Reselection completed (17/12/2026)
+
+Submitted archive `human_models_reselected.zip` (SHA-256 `02dcba0ef88bfe54418b601592b4f509597f33e58418edcbb78605fc8bfbd425`) reports COMPLETE_REVIEW_REQUIRED with 16/16 results. Offline inspection verified original 48 candidate checkpoint hashes, all 16 selected model tensor-storage entries byte-for-byte against their chosen candidate, original eight BC files byte-for-byte, the five changed HProxy choices, and 800/800 recorded report episodes (outcome counts, return averages, seeds and selected checkpoint identities). This is an artifact audit; no local PyTorch/native rerun is claimed. Kaggle runtime produced the reports.
+
+| Layout | BC success | Reselected HProxy seed | HProxy success | HProxy mean raw return | HProxy death | HProxy timeout |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 | 4% | 0 | 2% | 1.632 | 98% | 0% |
+| L2 | 0% | 2 | 0% | -3.940 | 100% | 0% |
+| L3 | 88% | 3 | 90% | -35.091 | 0% | 10% |
+| L4 | 4% | 0 | 0% | -2.670 | 100% | 0% |
+| L5 | 48% | 3 | 90% | -35.160 | 0% | 10% |
+| L6 | 0% | 4 | 0% | -29.816 | 18% | 82% |
+| L7 | 0% | 3 | 0% | -76.094 | 0% | 100% |
+| L8 | 40% | 4 | 32% | -88.399 | 0% | 68% |
+
+Each report uses 50 stochastic native episodes of the same model controlling both roles. For five changed selections, report success was unchanged relative to the previous HProxy; raw return increased on all five (L1 +0.012, L3 +2.076, L4 +0.719, L6 +11.115, L7 +3.206). L6 death rose from 8% to 18%, consistent with prioritizing reward over death at tied zero task success. This is not evidence of improved task completion, general human-likeness, or PPO-BC performance. HProxy does not surpass BC on all layouts. Keep all selected models fixed for comparison and document weak-partner limitations; no reselection using report outcomes.
+
+The [candidate screening CSV](../../results/human_models/candidate_screening.csv) now includes completed selected reports and checkpoint hashes. Model selection and reporting are complete for integration review; common verification and formal release approval remain separate.

@@ -26,8 +26,9 @@
       "scope": "Native parity 8/8; 372-episode conversion report PASS; representative L1/L3/L5/L8 seeds1/2 8/8 completed, not all-level stability. Kaggle source commit not embedded; converted private shards still need loader audit; formal approval remains closed."
     },
     "human_layout_design": {
-      "status": "PREPARED_OFFLINE_ONLY",
-      "scope": "L1–L8 each 1 BC seed0 and 5 HProxy seeds0–4; native success screening and matched layout routing. Syntax and offline rank/filter tests pass; PyTorch runtime and real training not executed."
+      "status": "COMPLETE_REVIEW_REQUIRED",
+      "path": "results/human_models/candidate_screening.csv",
+      "scope": "Original 48 baseline candidates trained; all 16 selected checkpoint reports completed after HProxy reselection. Submitted artifacts verified for candidate checkpoint hashes, selected tensor-storage identities, all eight unchanged BC files, and 800 episode reports. Limited task success on several layouts; final common runtime and group approval still pending."
     },
     "selfplay_implementation_lock": {
       "status": "LOCKED_FOR_INTEGRATION",
@@ -41,9 +42,10 @@
       "path": "results/formal_training/consistency/offline_contract.json",
       "scope": "48 matched PPO-SP/PPO-BC config pairs, NumPy contract tests PASS; final current-source runtime, actual selected Human Model and integrated pilot evidence pending. Formal release remains blocked."
     },
-    "human_extended_candidate": {
-      "status": "PREPARED_NOT_RUN",
-      "scope": "30-epoch baseline completed, 100 fixed epochs per candidate without early stopping proposed after user review. Rank HProxy by success, raw return, death, NLL, seed. Identical converted dataset and report seeds; actual runtime evidence and group selection pending. Formal release remains blocked."
+    "human_model_reselection": {
+      "status": "COMPLETE_REVIEW_REQUIRED",
+      "path": "docs/method_transfer/human_event_aware_pilot.md",
+      "scope": "Six event-aware pilot runs completed but not adopted; baseline HProxy success/return/death ranking selected all eight candidates. New native reports completed for five changes; no retraining. Archive 02dcba0ef88bfe54418b601592b4f509597f33e58418edcbb78605fc8bfbd425. Task 5.5 artifacts ready; formal gate remains closed."
     }
   }
 }
