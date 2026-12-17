@@ -22,5 +22,7 @@ H1N repeat 2, 664-d, 3600 ticks horizon, 2M native ticks/layout, seed 0, indepen
 
 **Design lock**: [H1N shared config](../../../configs/method_transfer/h1n_locked.json). The original reward_candidate.json remains historical. Common recipe chosen for integration/verification, not a claim of full validation. Source under source/ matches the completed archive. Original archive/model binaries remain external.
 
-**Next gates:** [Task 5.2 interface](../../../docs/method_transfer/task_5_2_environment_interface.md), [Task 5.3 reward design](../../../docs/method_transfer/task_5_3_reward_design.md), [combined verification notebook](verify_and_replicate.ipynb) — native wrapper parity, Human Dataset conversion and independent H1N seeds 1/2. No official training claimed.
+**Verification completed (17/12/2026):** [native parity + human conversion + representative H1N replication](results/verification/README.md). Keep common H1N; L5 weak and L8 variable. Next: train actual BC/HProxy and integrated PPO pilots. 
+
+**Gate references:** [Task 5.2 interface](../../../docs/method_transfer/task_5_2_environment_interface.md), [Task 5.3 reward design](../../../docs/method_transfer/task_5_3_reward_design.md), [combined verification notebook](verify_and_replicate.ipynb) — native wrapper parity, Human Dataset conversion and independent H1N seeds 1/2. No official training claimed.
 

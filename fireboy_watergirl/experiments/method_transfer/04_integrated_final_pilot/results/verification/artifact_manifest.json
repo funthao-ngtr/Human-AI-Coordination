@@ -1,0 +1,13 @@
+{
+  "status": "PASS_REPORT_AUDIT",
+  "scope": "Native parity 8/8; human replay report 372 episodes; H1N representative replication 8/8 runs. No external source commit embedded in submitted reports; no independent native rerun or private shard inspection.",
+  "files": {
+    "native_parity.txt": "848eea31bf2ac98978dbd1874c103ae9cb572d15d270b010fe0c31b70f5b9f52",
+    "conversion_report.txt": "b065fa3b0a3354b9f0460704fe2be086052aed42e4379f317b2364543d55c334",
+    "replication.zip": "d31f19a3ba2583f42382038751f0300dc37821d474c9d9d2a632f2b35ca6cbee"
+  },
+  "replication_training_ticks": 16000552,
+  "replication_report_episodes": 800,
+  "human_retained_samples": 336306,
+  "human_role_label_retention": 0.9716905901116427
+}

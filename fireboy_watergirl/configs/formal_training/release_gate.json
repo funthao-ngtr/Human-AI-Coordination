@@ -2,9 +2,9 @@
   "status": "PENDING",
   "official_launch_allowed": false,
   "required": {
-    "task52_native_wrapper_parity": "PENDING",
-    "task52_human_conversion": "PENDING",
-    "task53_h1n_replication": "PENDING",
+    "task52_native_wrapper_parity": "PASS",
+    "task52_human_conversion": "PASS",
+    "task53_h1n_replication": "PASS",
     "task54_native_selfplay_smoke_pilot_replication": "PENDING",
     "task55_bc_hproxy_validation_and_rollout": "PENDING",
     "task56_frozen_bc_smoke_pilot": "PENDING",
@@ -19,6 +19,11 @@
       "path": "results/formal_training/integration_smoke/README.md",
       "source_commit": "58de20fdf1e5cca32f8961a54467d99bc8233580",
       "scope": "L1 seed0, random frozen BC fixture; both native pipelines, masked PPO, exact resume and checkpoint reload. No learning/replication or trained-BC approval."
+    },
+    "h1n_verification": {
+      "status": "PASS_REPORTS_AND_REPLICATION_COMPLETE",
+      "path": "experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md",
+      "scope": "Native parity 8/8; 372-episode conversion report PASS; representative L1/L3/L5/L8 seeds1/2 8/8 completed, not all-level stability. Kaggle source commit not embedded; converted private shards still need loader audit; formal approval remains closed."
     }
   }
 }

@@ -1,6 +1,6 @@
 # Task 5.3 — Thử nghiệm và hoàn thiện reward function
 
-**Trạng thái 16/12/2026: final pilot 8/8 hoàn thành; thiết kế recipe H1N đã khóa để tích hợp/kiểm chứng, nhưng multi-seed H1N và integration gate chưa PASS.** Không đồng nhất design lock với nghiệm thu full task hoặc official training.
+**Trạng thái 17/12/2026: final pilot 8/8 và representative replication 8/8 hoàn thành; giữ nguyên H1N dùng chung.** [Kết quả xác minh](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). Khả năng học đa seed có bằng chứng nhưng L5 yếu, L8 biến động; không khẳng định mọi layout ổn định. Không đồng nhất design lock với nghiệm thu full task hoặc official training.
 
 ## Mục tiêu và cấu hình khóa
 
@@ -61,4 +61,4 @@ Stochastic tổng 205/400 (51.25%); greedy 200/400 (50%). 4/8 layout đạt >=96
 
 Giữ **H1N common reward + 664-d + repeat 2 + horizon 3600**, không tối ưu reward riêng từng level. Khóa thiết kế này cho các bước tích hợp, giữ lại tất cả failure. 5M physics ticks/seed/method/layout, 3 seed và 100 eval episodes là budget formal đề xuất, **chưa chạy**. Cùng H1N/config cho PPO-SP và PPO-BC, chỉ khác partner policy; BC frozen, HProxy riêng, report native task success.
 
-Proxy 3-seed ở phase 2 không thay thế H1N replication. H1N currently seed0 only; [replication runner](../../scripts/method_transfer/replicate_h1n.py) chạy seed1/2 ở 2M ticks trên L1/L3/L5/L8 (hoặc --levels 1 2 3 4 5 6 7 8), cùng screen/report và independent starts; không extrapolate. Report mean/std theo seed và cả run thất bại; nếu L1/L3/L8 fail nhiều seed, review chung trước formal training; không tune test seeds. Native parity + conversion + end-to-end PPO-BC cũng pending. Task 5.3 chưa được nghiệm thu multi-seed; user cần chạy gate notebook và trao đổi kết quả. Không claim official training complete.
+Proxy 3-seed ở phase 2 không thay thế H1N replication. Đã hoàn thành [replication seed1/2](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md) trên L1/L3/L5/L8: stochastic mean ± sample SD 87,33±18,58; 100±0; 14±6; 81,33±30,62 điểm phần trăm (với historical seed0). L1 seed1 greedy fail; L8 seed2 stoch 46%; L5 8–20%. L4/L6/L7 vẫn fail seed0, chưa replicate; không ngoại suy. Replication xác nhận khả năng học hazard và lever trên nhiều seed, button chưa ổn định. Reward-risk audit cho thấy death L1 và một số timeout L5/L8 có discounted return dương; phải tiếp tục theo dõi outcome, không tuyên bố đã loại trừ reward hacking. Giữ nguyên H1N, hoàn thành Human Model và integrated pilot trước formal; không tune theo replication seeds. Native parity/conversion report PASS, fixture smoke PASS; actual BC và formal gate vẫn pending.

@@ -21,7 +21,7 @@ Offline verification is not native Gymnasium certification. Existing Task 1 and 
 - [Task 5.3 reward design and results](docs/method_transfer/task_5_3_reward_design.md)
 - [Kaggle verification and seed replication](experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb)
 
-The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. New runtime verification, multi-seed H1N replication and official SP/PPO-BC training remain pending. Legacy Task 3 environment remains intact.
+The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. [Native parity and conversion PASS; H1N representative replication complete](experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). H1N stability varies by layout; formal training remains pending. Legacy Task 3 environment remains intact.
 
 
 ## Task 5.4–5.7 — Integrated training preparation (17/12/2026)

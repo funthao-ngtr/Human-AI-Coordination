@@ -1,0 +1,17 @@
+level,seed,mode,selected_target,training_ticks,episodes,success,death,timeout,mean_ticks,mean_raw_return,cross,takeoff,controls,milestones
+1,1,stochastic,2000000,2000029,50,0.66,0.34,0.0,185.04,29.179849473684204,76,418,{},{}
+1,1,greedy,2000000,2000029,50,0.0,1.0,0.0,103.0,4.31208771929824,50,100,{},{}
+1,2,stochastic,2000000,2000119,50,0.96,0.04,0.0,190.24,41.663606315789465,97,292,{},{}
+1,2,greedy,2000000,2000119,50,1.0,0.0,0.0,187.0,43.33694736842105,100,150,{},{}
+3,1,stochastic,2000000,2000100,50,1.0,0.0,0.0,81.0,27.353746750730984,0,2,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 50, ""door:L6_RIGHT_GATE"": 50}"
+3,1,greedy,2000000,2000100,50,1.0,0.0,0.0,81.0,27.350904970760222,0,0,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 50, ""door:L6_RIGHT_GATE"": 50}"
+3,2,stochastic,2000000,2000021,50,1.0,0.0,0.0,81.0,27.34970497076022,0,0,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 50, ""door:L6_RIGHT_GATE"": 50}"
+3,2,greedy,2000000,2000021,50,1.0,0.0,0.0,81.0,27.350904970760222,0,0,"{""levers:L6_LEFT"": 50, ""levers:L6_RIGHT"": 50}","{""door:L6_LEFT_GATE"": 50, ""door:L6_RIGHT_GATE"": 50}"
+5,1,stochastic,1000000,2000113,50,0.08,0.0,0.92,3333.6,-117.6181175681065,0,74,"{""buttons:REF1_BACK_PLATE"": 6, ""buttons:REF1_FRONT_PLATE"": 50}","{""door:REF1_GATE"": 5}"
+5,1,greedy,1000000,2000113,50,0.0,0.0,1.0,3600.0,-129.03549239766286,0,0,"{""buttons:REF1_FRONT_PLATE"": 50}",{}
+5,2,stochastic,2000000,2000084,50,0.2,0.0,0.8,2959.22,-98.63239913828126,0,411,"{""buttons:REF1_BACK_PLATE"": 13, ""buttons:REF1_FRONT_PLATE"": 50}","{""door:REF1_GATE"": 10}"
+5,2,greedy,2000000,2000084,50,0.0,0.0,1.0,3600.0,-42.610526315791255,0,0,{},{}
+8,1,stochastic,2000000,2000061,50,0.98,0.0,0.02,322.06,31.443787481165685,0,29,"{""levers:L15_FIRE"": 50, ""levers:L15_TEAM"": 49, ""levers:L15_WATER"": 49}","{""door:L15_FINAL_GATE"": 49, ""door:L15_GATE2"": 49}"
+8,1,greedy,2000000,2000061,50,1.0,0.0,0.0,249.0,34.263047979797896,0,0,"{""levers:L15_FIRE"": 50, ""levers:L15_TEAM"": 50, ""levers:L15_WATER"": 50}","{""door:L15_FINAL_GATE"": 50, ""door:L15_GATE2"": 50}"
+8,2,stochastic,1500000,2000025,50,0.46,0.0,0.54,2168.32,-76.01695818191993,0,731,"{""levers:L15_FIRE"": 50, ""levers:L15_TEAM"": 23, ""levers:L15_WATER"": 49}","{""door:L15_FINAL_GATE"": 23, ""door:L15_GATE2"": 41}"
+8,2,greedy,1500000,2000025,50,1.0,0.0,0.0,249.0,34.667182028619465,0,100,"{""levers:L15_FIRE"": 50, ""levers:L15_TEAM"": 50, ""levers:L15_WATER"": 50}","{""door:L15_FINAL_GATE"": 50, ""door:L15_GATE2"": 50}"

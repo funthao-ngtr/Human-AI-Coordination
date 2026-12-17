@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "obs_dim": 664,
+  "repeat": 2,
+  "splits": {
+    "bc_train": {
+      "episodes": 161,
+      "ticks": 148475,
+      "anchors": 74274,
+      "retained": 144630,
+      "joint_compatible": 70415,
+      "max_obs_error": 0.0,
+      "max_reward_error": 1.9868214962137642e-08,
+      "class_counts": [
+        81980,
+        13425,
+        31649,
+        1493,
+        6641,
+        9442
+      ]
+    },
+    "bc_val": {
+      "episodes": 28,
+      "ticks": 27681,
+      "anchors": 13848,
+      "retained": 26705,
+      "joint_compatible": 12873,
+      "max_obs_error": 0.0,
+      "max_reward_error": 1.9868214962137642e-08,
+      "class_counts": [
+        15685,
+        2717,
+        5752,
+        475,
+        968,
+        1108
+      ]
+    },
+    "hproxy_train": {
+      "episodes": 156,
+      "ticks": 139514,
+      "anchors": 69797,
+      "retained": 135656,
+      "joint_compatible": 65920,
+      "max_obs_error": 0.0,
+      "max_reward_error": 9.536743172944284e-08,
+      "class_counts": [
+        76233,
+        12514,
+        30700,
+        1604,
+        6363,
+        8242
+      ]
+    },
+    "hproxy_val": {
+      "episodes": 27,
+      "ticks": 30255,
+      "anchors": 15133,
+      "retained": 29315,
+      "joint_compatible": 14196,
+      "max_obs_error": 0.0,
+      "max_reward_error": 1.9868214962137642e-08,
+      "class_counts": [
+        16777,
+        3308,
+        6194,
+        330,
+        1031,
+        1675
+      ]
+    }
+  },
+  "source": "fw-hm-prep-v1"
+}

@@ -1,6 +1,6 @@
 # Task 5.4–5.7 — Training integration preparation (17/12/2026)
 
-**Status: native smoke PASS, not certified for formal training.** NumPy and compilation PASS, followed by Kaggle PyTorch/native smoke on both methods (L1 seed0, 512 ticks/run, random BC fixture). [Reviewed evidence](../../results/formal_training/integration_smoke/README.md). Real BC/HProxy training, PPO pilots, Task 5.2/5.3 runtime/seed gates and formal approval remain pending. The official release gate is closed.
+**Status: native smoke PASS, not certified for formal training.** NumPy and compilation PASS, followed by Kaggle PyTorch/native smoke on both methods (L1 seed0, 512 ticks/run, random BC fixture). [Reviewed evidence](../../results/formal_training/integration_smoke/README.md). Native wrapper parity and human conversion reports PASS; representative H1N replication completed 8/8. [Verification evidence](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). Real BC/HProxy training, integrated PPO pilots and formal approval remain pending. The official release gate is closed.
 
 ## 1. Common interface and run configuration
 
@@ -40,8 +40,8 @@ Pin: [739950a079cdaed5a44fcc662efc40244c205d06](https://github.com/HumanCompatib
 | Source syntax | Compile PASS |
 | Torch PPO update ignores excluded BC samples | Kaggle PASS |
 | Native SP + fixture PPO-BC smoke, exact checkpoint replay resume, load evaluation | Kaggle PASS_SMOKE_ONLY |
-| Native adapter parity and 664 human replay | Task 5.2 notebook pending |
-| H1N independent seed replication | Task 5.3 notebook pending |
+| Native adapter parity and 664 human replay | Kaggle reports PASS (8 layouts, 372 episodes); private loader audit pending |
+| H1N independent seed replication | 8/8 representative runs complete; variable learning performance |
 | Human BC/HProxy selected checkpoint and validation, rollout | Prepared, NOT RUN |
 | Actual frozen trained BC smoke/pilot; SP representative pilot/replication | Prepared, NOT RUN |
 | Official matched-budget 3-seed training | Blocked |
@@ -52,6 +52,6 @@ Output directory: [results organization](../../results/formal_training/README.md
 
 ### Run order
 1. [01 Integration smoke](../../notebooks/formal_training/01_integration_smoke.ipynb) — completed; [reviewed PASS evidence](../../results/formal_training/integration_smoke/README.md) (CPU; no human data needed).
-2. [02 Human Models](../../notebooks/formal_training/02_human_models.ipynb) after Task 5.2 conversion PASS. BC and HProxy separately selected; source human comparison optional.
+2. [02 Human Models](../../notebooks/formal_training/02_human_models.ipynb) — conversion report PASS; ready to run with full private human_664 output as input, not just the report. BC and HProxy separately selected; source human comparison optional.
 3. [03 PPO Pilot](../../notebooks/formal_training/03_ppo_pilot.ipynb) after selected BC available; can run SP-only pilot earlier by setting methods. Default L1/L3 seed0 both methods; extend L5/L8 and seeds after smoke gates. Do not claim representative replication with default subset alone.
 4. Review actual outputs, verify source/config and approve release before formal training. Run matrix with profile formal only after all gates PASS; actual proposed 5M × 8 ×3 ×2 =240M target native ticks.

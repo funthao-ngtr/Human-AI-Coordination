@@ -17,7 +17,7 @@ Phần nghiên cứu thích nghi PPO trước formal training, tổ chức theo 
 - [Previous repository snapshot ](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/ca83d99728ed858bb57b45d25044384ac5aaa057/fireboy_watergirl): log chi tiết và các thư mục cũ được giữ trong lịch sử Git; không rewrite history. ID thực nghiệm/filename cũ có thể xuất hiện trong dữ liệu nguồn và embedded code để không phá khả năng tái lập.
 - Không chứa human demonstration data, model binaries, full ZIP, trùng raw trajectories hoặc optional smoke logs. Formal SP/PPO-BC training/results tách biệt tại training/ và results/.
 
-**H1N design locked for integration/verification; runtime and seed replication pending**; không đồng nhất pilot với official training hoặc human-AI evaluation. Level 9–10 được loại khỏi pilot training.
+**H1N design retained; native parity and conversion reports PASS, representative replication 8/8 completed** ([evidence](04_integrated_final_pilot/results/verification/README.md)); không đồng nhất pilot với official training hoặc human-AI evaluation. Level 9–10 được loại khỏi pilot training.
 
 - [Task 5.2 environment interface](../../docs/method_transfer/task_5_2_environment_interface.md)
 - [Task 5.3 reward design and evidence](../../docs/method_transfer/task_5_3_reward_design.md)

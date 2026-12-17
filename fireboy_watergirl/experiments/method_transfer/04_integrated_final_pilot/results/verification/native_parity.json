@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "levels": [
+    {
+      "level": 1,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 410,
+      "repeat2_decisions": 3865,
+      "episodes_ended": 3
+    },
+    {
+      "level": 2,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 320,
+      "repeat2_decisions": 5399,
+      "episodes_ended": 3
+    },
+    {
+      "level": 3,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 197,
+      "repeat2_decisions": 5400,
+      "episodes_ended": 3
+    },
+    {
+      "level": 4,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 406,
+      "repeat2_decisions": 3397,
+      "episodes_ended": 3
+    },
+    {
+      "level": 5,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 441,
+      "repeat2_decisions": 5400,
+      "episodes_ended": 3
+    },
+    {
+      "level": 6,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 2449,
+      "repeat2_decisions": 5400,
+      "episodes_ended": 3
+    },
+    {
+      "level": 7,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 1400,
+      "repeat2_decisions": 5400,
+      "episodes_ended": 3
+    },
+    {
+      "level": 8,
+      "status": "PASS",
+      "repeat1_scripted_ticks": 539,
+      "repeat2_decisions": 5400,
+      "episodes_ended": 3
+    }
+  ]
+}

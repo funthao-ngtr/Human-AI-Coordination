@@ -1,6 +1,6 @@
 # Task 5.2 — Điều chỉnh giao diện môi trường và cấu hình huấn luyện
 
-**Trạng thái 16/12/2026: khóa thiết kế và triển khai adapter; native/runtime verification của adapter mới và BC end-to-end chưa chạy.** Không thay thế module thu thập Human Data cũ. [Config khóa](../../configs/method_transfer/h1n_locked.json) · [Audit source](interface_source_audit.json) · [Audit cadence Human Data](human_cadence_audit.json).
+**Trạng thái 17/12/2026: native wrapper parity PASS 8/8, human replay conversion report PASS 372/372; BC/HProxy thật chưa huấn luyện.** [Bằng chứng xác minh](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). Không thay thế module thu thập Human Data cũ. [Config khóa](../../configs/method_transfer/h1n_locked.json) · [Audit source](interface_source_audit.json) · [Audit cadence Human Data](human_cadence_audit.json).
 
 ## Interface chung
 
@@ -52,7 +52,7 @@ Human dataset gốc fw-hm-prep-v1: 372 episodes, 15 pairs, 30 participants, 345.
 | HProxy train | 156 | 139594 | 135656 | 97.18% |
 | HProxy val | 27 | 30266 | 29315 | 96.86% |
 
-Các counts trên được tính trực tiếp từ joint action archive, **chưa phải kết quả replay conversion PASS**. Train/val giữ độc lập; HProxy không là đối tác train PPO-BC và không dùng chọn PPO checkpoint. [Converter](../../training/behavior_cloning/convert_h1n_dataset.py), [Dataset loader](../../training/behavior_cloning/h1n_dataset.py). H1NDataset chỉ chấp nhận conversion_report PASS. Train BC/HProxy mới trên dữ liệu chuyển đổi; không tái dùng checkpoint 1952-d.
+Các counts trên ban đầu tính từ action archive, nay được xác nhận bởi [conversion report PASS](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/conversion_report.json): 336.306/346.104 (97,17%) role labels, 0 max legacy observation error, max legacy reward error 9,537e-8. Private shards chưa được gửi để audit độc lập; loader sẽ kiểm tra trước training. Train/val giữ độc lập; HProxy không là đối tác train PPO-BC và không dùng chọn PPO checkpoint. [Converter](../../training/behavior_cloning/convert_h1n_dataset.py), [Dataset loader](../../training/behavior_cloning/h1n_dataset.py). H1NDataset chỉ chấp nhận conversion_report PASS. Train BC/HProxy mới trên dữ liệu chuyển đổi; không tái dùng checkpoint 1952-d.
 
 ## Evidence/gates
 
@@ -62,10 +62,10 @@ Các counts trên được tính trực tiếp từ joint action archive, **chư
 | Reset, step, shared reward, simultaneous actions, termination | Pilot native chạy đủ 8 level, 16M ticks; scripted reward replay PASS 8/8, repeat-1 |
 | Egocentric/action repeat/proxy–native | Phase 2 diagnostic/parity đã có; phase 4 ablation chọn 664/r2 |
 | New module parity | Local NumPy-only 400 synthetic transitions, exact equality với source pilot + cadence unit check PASS |
-| Train/eval wrapper equivalence | Native verification script đã viết, **chưa chạy** do runtime thiếu dependencies |
+| Train/eval wrapper equivalence | Kaggle native verification PASS 8/8: 6.162 scripted repeat-1 ticks, 39.661 repeat-2 decisions, 24 episode boundaries |
 | Human source split/cadence | 372/372 action arrays audited; split disjoint PASS; original dataset report legacy replay parity 372/372 |
-| Human conversion + BC/HProxy rollout | Converter + loader đã triển khai; native replay và model smoke **chưa chạy** |
-| PPO-BC integration | Interface hỗ trợ chung; frozen BC partner/mixing schedule và PPO-only update phải verify trong task tích hợp, không tuyên bố hoàn thành end-to-end |
+| Human conversion + BC/HProxy rollout | Native replay conversion report PASS; actual BC/HProxy training and rollout pending |
+| PPO-BC integration | [Native fixture integration smoke PASS](../../results/formal_training/integration_smoke/README.md); real trained BC integration pending |
 
 ### Chạy gate
 Từ root fireboy_watergirl, cài gymnasium, pygame, PyYAML, numpy, torch rồi:
@@ -76,4 +76,4 @@ python scripts/method_transfer/verify_h1n.py --output /tmp/h1n-native-parity.jso
 python -m training.behavior_cloning.convert_h1n_dataset --data /path/FireWater_Human_Model_Data --output /private/h1n-data
 ```
 
-Kaggle: [verification notebook](../../experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb). Native parity so sánh wrapper mới với pilot chính xác trên scripted repeat-1 và stochastic/idle repeat-2; check_env, reset/end và equality observation, state, reward. Không đánh dấu Task 5.2 end-to-end PASS trước khi có output thực tế.
+Kaggle: [verification notebook](../../experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb). Native parity so sánh wrapper mới với pilot chính xác trên scripted repeat-1 và stochastic/idle repeat-2; check_env, reset/end và equality observation, state, reward. Native wrapper parity và conversion report đã PASS; BC/HProxy loader, training/rollout và PPO-BC thật vẫn cần thực hiện. Không claim full end-to-end certification.
