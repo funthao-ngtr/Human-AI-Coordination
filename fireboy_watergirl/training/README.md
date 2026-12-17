@@ -11,10 +11,10 @@
 - ../scripts/formal_training/: native smoke and matrix runner.
 - ../notebooks/formal_training/: Kaggle launchers organized by dependency.
 
-Run commands from fireboy_watergirl/ with native dependencies plus PyTorch. Design preparation only; see [integration report](../docs/method_transfer/tasks_5_4_to_5_7_integration.md). Do not substitute fixture BC for a trained BC.
+Run commands from fireboy_watergirl/ with native dependencies plus PyTorch. Design preparation only; see [integration report](../docs/method_transfer/training_pipeline_integration.md). Do not substitute fixture BC for a trained BC.
 
 Human Models are written to `human_models/L01/{bc,hproxy}/selected.pt` (and L02–L08). HProxy candidate selection uses native stochastic task success, then death rate, validation NLL and seed. See integration report. Revised pipeline source requires repeat native smoke; no trained results yet.
 
 [PPO Self-play implementation lock](../docs/method_transfer/self_play_implementation.md): role organization and shared training/logging/checkpoint/evaluation contract frozen for integration; no duplicate preliminary experiment required. Formal release is separate.
 
-- [Final implementation consistency](../docs/method_transfer/implementation_consistency.md): 48 matched common configurations offline PASS. [05 verification notebook](../notebooks/formal_training/05_consistency_verification.ipynb) audits existing results and exercises short smoke; no formal training.
+- [Final implementation consistency](../docs/method_transfer/implementation_consistency.md): 48 matched common configurations offline PASS. [05 verification notebook](../notebooks/formal_training/consistency_verification.ipynb) audits existing results and exercises short smoke; no formal training.

@@ -19,7 +19,7 @@ Phần nghiên cứu thích nghi PPO trước formal training, tổ chức theo 
 
 **H1N design retained; native parity and conversion reports PASS, representative replication 8/8 completed** ([evidence](04_integrated_final_pilot/results/verification/README.md)); không đồng nhất pilot với official training hoặc human-AI evaluation. Level 9–10 được loại khỏi pilot training.
 
-- [Task 5.2 environment interface](../../docs/method_transfer/task_5_2_environment_interface.md)
-- [Task 5.3 reward design and evidence](../../docs/method_transfer/task_5_3_reward_design.md)
+- [Task 5.2 environment interface](../../docs/method_transfer/environment_interface.md)
+- [Task 5.3 reward design and evidence](../../docs/method_transfer/reward_design.md)
 - [Locked common H1N config](../../configs/method_transfer/h1n_locked.json)
 

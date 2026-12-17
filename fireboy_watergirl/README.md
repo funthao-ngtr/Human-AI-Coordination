@@ -17,8 +17,8 @@ Offline verification is not native Gymnasium certification. Existing Task 1 and 
 - [Transfer/reuse matrix](docs/method_transfer/overcooked_to_fwg_comparison.md)
 - [Final Pilot notebook](experiments/method_transfer/04_integrated_final_pilot/final_pilot.ipynb)
 - [Locked common H1N design](configs/method_transfer/h1n_locked.json)
-- [Task 5.2 environment interface](docs/method_transfer/task_5_2_environment_interface.md)
-- [Task 5.3 reward design and results](docs/method_transfer/task_5_3_reward_design.md)
+- [Task 5.2 environment interface](docs/method_transfer/environment_interface.md)
+- [Task 5.3 reward design and results](docs/method_transfer/reward_design.md)
 - [Kaggle verification and seed replication](experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb)
 
 The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. [Native parity and conversion PASS; H1N representative replication complete](experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). H1N stability varies by layout; formal training remains pending. Legacy Task 3 environment remains intact.
@@ -27,10 +27,10 @@ The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 
 ## Task 5.4–5.7 — Integrated training preparation (17/12/2026)
 
 - [Task 5 canonical method-transfer index](docs/method_transfer/method_transfer_analysis.md)
-- [SP, Human Model, PPO-BC and validation report](docs/method_transfer/tasks_5_4_to_5_7_integration.md)
+- [SP, Human Model, PPO-BC and validation report](docs/method_transfer/training_pipeline_integration.md)
 - [Training package](training/README.md), [common configuration](configs/formal_training/common.json), [Human Model configuration](configs/formal_training/human.json)
 - [Organized output schema](results/formal_training/README.md)
-- Kaggle: [01 native smoke](notebooks/formal_training/01_integration_smoke.ipynb), [02 human models](notebooks/formal_training/02_human_models.ipynb), [03 PPO pilots](notebooks/formal_training/03_ppo_pilot.ipynb), [04 evaluation](notebooks/formal_training/04_evaluation.ipynb).
+- Kaggle: [Native integration smoke](notebooks/formal_training/integration_smoke.ipynb), [Human Model training](notebooks/formal_training/human_models.ipynb), [PPO pilots](notebooks/formal_training/ppo_pilot.ipynb), [Evaluation](notebooks/formal_training/evaluation.ipynb), [Final implementation consistency](notebooks/formal_training/consistency_verification.ipynb).
 
 Source prepared; offline NumPy checks, compilation, and [native PyTorch integration smoke](results/formal_training/integration_smoke/README.md) PASS for both PPO methods with a random frozen BC fixture. Actual trained BC/HProxy, representative PPO pilots, replication and approval remain pending. Common H1N uses the same native interface and recipe in both methods; PPO-BC schedule is proposed; formal launch remains blocked by the review gate. Raw runs and converted human data are not committed.
 

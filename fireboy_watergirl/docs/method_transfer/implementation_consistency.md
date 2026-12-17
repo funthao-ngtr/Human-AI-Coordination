@@ -18,13 +18,13 @@ Local NumPy [offline contract audit](../../results/formal_training/consistency/o
 | Native wrapper parity and seed replication | [Verification evidence](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md) | Native parity 8/8; 8 representative replication runs complete |
 | Preliminary/final pilot and cooperation behavior | [Four experiment phases](../../experiments/method_transfer/README.md), [final pilot](../../experiments/method_transfer/04_integrated_final_pilot/README.md) | Recorded; retain L4/L6/L7 fail, weak L5, variable L8 |
 | Logging/config/checkpoint/evaluation | [Integration smoke](../../results/formal_training/integration_smoke/README.md), [self-play lock](self_play_implementation.md) | Historical smoke PASS, design locked; current-source fixture and actual BC/HProxy runtime audit pending |
-| Source comparison to Carroll/RLlib | [Reuse audit](overcooked_to_fwg_comparison.md), [integration analysis](tasks_5_4_to_5_7_integration.md) | Recorded differences, no claim of exact numerical replication |
-| Selected BC+HProxy, actual integrated pilot evidence | [Final verification notebook](../../notebooks/formal_training/05_consistency_verification.ipynb) | Pending actual submitted results |
+| Source comparison to Carroll/RLlib | [Reuse audit](overcooked_to_fwg_comparison.md), [integration analysis](training_pipeline_integration.md) | Recorded differences, no claim of exact numerical replication |
+| Selected BC+HProxy, actual integrated pilot evidence | [Final verification notebook](../../notebooks/formal_training/consistency_verification.ipynb) | Pending actual submitted results |
 | Reproducible source snapshot, configuration lock | [Source candidate 6edd36b](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/6edd36bbf27aa1436074189d8a93e4ded6394219/fireboy_watergirl) | Candidate pinned; source-hash approval withheld |
 
 ## Single final verification run
 
-Run [05_consistency_verification.ipynb](../../notebooks/formal_training/05_consistency_verification.ipynb) after attaching private converted dataset, completed per-layout Human Models and existing SP/PPO-BC integrated pilot outputs. Directories and ZIP outputs supported. It:
+Run [consistency_verification.ipynb](../../notebooks/formal_training/consistency_verification.ipynb) after attaching private converted dataset, completed per-layout Human Models and existing SP/PPO-BC integrated pilot outputs. Directories and ZIP outputs supported. It:
 1. Rechecks all method configuration pairs and offline/Torch tests; reruns short 512-tick fixture smoke (continuous/resume).
 2. Checks converted shards, disjoint split identity, selected checkpoint scope, one BC/five candidates, screen ranking, independent report episodes, matching dataset identity.
 3. Validates existing completed pilot logs, counters, checkpoint hashes, source fingerprint, BC frozen flags, matched pair config/partner identity; does not launch pilot or formal training.
