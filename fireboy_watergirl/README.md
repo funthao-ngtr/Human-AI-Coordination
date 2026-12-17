@@ -36,3 +36,5 @@ Source prepared; offline NumPy checks, compilation, and [native PyTorch integrat
 
 
 Human Model design revised per user instruction: one BC (seed 0) and five HProxy candidates (seeds 0–4) per layout, selected by native task success with report seeds kept separate. 48 prospective candidate training runs; no trained Human Models yet. Updated routing requires matching human checkpoint layout. Repeat integration smoke for changed source before final approval.
+
+[PPO Self-play implementation locked for integration](docs/method_transfer/self_play_implementation.md) using completed H1N pilot/replication and historical native smoke; revised-source final common verification remains pending. Official training not started or approved.

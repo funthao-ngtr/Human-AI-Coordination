@@ -28,6 +28,12 @@
     "human_layout_design": {
       "status": "PREPARED_OFFLINE_ONLY",
       "scope": "L1–L8 each 1 BC seed0 and 5 HProxy seeds0–4; native success screening and matched layout routing. Syntax and offline rank/filter tests pass; PyTorch runtime and real training not executed."
+    },
+    "selfplay_implementation_lock": {
+      "status": "LOCKED_FOR_INTEGRATION",
+      "source_commit": "dc5139c08a63a6c933017e45503ba5f71ce28492",
+      "path": "docs/method_transfer/self_play_implementation.md",
+      "scope": "User-directed integration design lock using existing H1N pilot/replication plus historical integrated smoke. No new integrated-runner multi-seed result or formal-source certification claimed; remaining runtime checks at common implementation validation."
     }
   }
 }

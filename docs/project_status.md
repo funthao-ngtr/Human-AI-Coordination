@@ -39,3 +39,5 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 
 
 - Human Model plan updated (17/12/2026): one BC and five HProxy candidates per L1–L8, select by native task success (not shaped reward), evaluate selected models on separate seeds; enforce matching layout in PPO-BC and HProxy evaluation. Source syntax and offline filtering/ranking checked; new Torch/native execution and training pending. Prior smoke applies to historical source.
+
+- Self-play integration design locked at dc5139c per user direction: [implementation lock](../fireboy_watergirl/docs/method_transfer/self_play_implementation.md). Existing H1N pilot/replication and historical smoke reused as evidence. No new integrated learning experiment claimed; remaining runtime validation deferred to common 5.7 gate, formal approval closed.
