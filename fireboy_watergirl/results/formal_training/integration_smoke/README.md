@@ -34,3 +34,5 @@ This supplies the native runtime and checkpoint portion of the integration gates
 - [PPO-BC](ppo_bc/): same evidence with fixture identity and frozen-partner metrics.
 
 The raw checkpoint files and source upload ZIP are intentionally not committed. The executed notebook is represented by its source and uploaded-file checksum; no model weights or participant data are stored here.
+
+**Subsequent verification:** native wrapper parity and human conversion reports have passed, and the representative H1N replication is complete. See [H1N verification](../../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). This does not change the original smoke-only scope.
