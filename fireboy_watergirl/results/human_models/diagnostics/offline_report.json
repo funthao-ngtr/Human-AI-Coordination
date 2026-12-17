@@ -1,0 +1,2733 @@
+{
+  "schema": "human-model-diagnostics-v1",
+  "status": "PASS_OFFLINE_ONLY",
+  "action_names": [
+    "IDLE",
+    "LEFT",
+    "RIGHT",
+    "JUMP",
+    "LEFT_JUMP",
+    "RIGHT_JUMP"
+  ],
+  "source_actions_manifest_sha256": "66df01af7e170999419e3645c9c667897771707265af8f153a31c53a963d5264",
+  "models": {
+    "L01/bc": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+    "L01/hproxy": "ad9842ca5b0a8d5f55603459fa93932aa0a2d6b8c7fc1e5be1bca26d106fd052",
+    "L02/bc": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+    "L02/hproxy": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+    "L03/bc": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+    "L03/hproxy": "50be86d4b634a8057650b615f90c5f7ab13873446273f073ef879cd069439ebf",
+    "L04/bc": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+    "L04/hproxy": "673424f5040c6c35cfbceb30e3a805c214db367cadda9369e46ad387ea2287aa",
+    "L05/bc": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+    "L05/hproxy": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+    "L06/bc": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+    "L06/hproxy": "86f2d4473c2beeef60a0112e5e873a503eea33f44a35a7347beed072589b4222",
+    "L07/bc": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+    "L07/hproxy": "e9c8bba00accf661abcdf73fd79e18af49972b0d243c7fa163c5f04ca8750145",
+    "L08/bc": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+    "L08/hproxy": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9"
+  },
+  "split_audit": {
+    "episodes": 372,
+    "pairs": 15,
+    "participants": 30,
+    "leakage": false
+  },
+  "source_all": {
+    "episodes": 372,
+    "success": 232,
+    "death": 140,
+    "timeout": 0,
+    "success_rate": 0.6236559139784946,
+    "death_rate": 0.3763440860215054,
+    "timeout_rate": 0.0
+  },
+  "cadence_all": {
+    "ticks_role": 691850,
+    "anchors": 346104,
+    "retained": 336306,
+    "joint_anchors": 173052,
+    "joint_retained": 163404,
+    "jump_anchors": 41626,
+    "retained_jump": 39372,
+    "jump_onsets": 3145,
+    "odd_jump_onsets": 1592,
+    "odd_single_tick_jump_onsets": 6,
+    "held_action_mismatches": 9798,
+    "held_jump_flag_mismatches": 3156,
+    "raw_action_counts": [
+      388098,
+      67190,
+      153318,
+      9276,
+      31264,
+      42704
+    ],
+    "anchor_action_counts": [
+      194193,
+      33600,
+      76685,
+      4633,
+      15649,
+      21344
+    ],
+    "stable_action_counts": [
+      190675,
+      31964,
+      74295,
+      3902,
+      15003,
+      20467
+    ]
+  },
+  "pooled_jump": {
+    "bc": {
+      "support": 2551,
+      "predicted_jump": 2545,
+      "jump_detected": 2415,
+      "exact_jump_action": 2348,
+      "binary_jump_recall": 0.946687573500588,
+      "binary_jump_precision": 0.9489194499017681,
+      "exact_jump_action_recall": 0.9204233633869071,
+      "per_action": {
+        "JUMP": {
+          "support": 475,
+          "recall": 0.8273684210526315,
+          "precision": 0.8562091503267973
+        },
+        "LEFT_JUMP": {
+          "support": 968,
+          "recall": 0.9452479338842975,
+          "precision": 0.9375
+        },
+        "RIGHT_JUMP": {
+          "support": 1108,
+          "recall": 0.9386281588447654,
+          "precision": 0.9369369369369369
+        }
+      }
+    },
+    "hproxy": {
+      "support": 3036,
+      "predicted_jump": 3041,
+      "jump_detected": 2876,
+      "exact_jump_action": 2825,
+      "binary_jump_recall": 0.9472990777338604,
+      "binary_jump_precision": 0.9457415323906609,
+      "exact_jump_action_recall": 0.9305006587615283,
+      "per_action": {
+        "JUMP": {
+          "support": 330,
+          "recall": 0.8242424242424242,
+          "precision": 0.8369230769230769
+        },
+        "LEFT_JUMP": {
+          "support": 1031,
+          "recall": 0.950533462657614,
+          "precision": 0.953307392996109
+        },
+        "RIGHT_JUMP": {
+          "support": 1675,
+          "recall": 0.9391044776119403,
+          "precision": 0.931872037914692
+        }
+      }
+    }
+  },
+  "levels": [
+    {
+      "level": 1,
+      "human_all": {
+        "episodes": 58,
+        "success": 30,
+        "death": 28,
+        "timeout": 0,
+        "success_rate": 0.5172413793103449,
+        "death_rate": 0.4827586206896552,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 53576,
+        "anchors": 26816,
+        "retained": 26215,
+        "joint_anchors": 13408,
+        "joint_retained": 12812,
+        "jump_anchors": 2303,
+        "retained_jump": 2174,
+        "jump_onsets": 169,
+        "odd_jump_onsets": 87,
+        "odd_single_tick_jump_onsets": 0,
+        "held_action_mismatches": 601,
+        "held_jump_flag_mismatches": 191,
+        "raw_action_counts": [
+          35126,
+          1012,
+          12852,
+          501,
+          57,
+          4028
+        ],
+        "anchor_action_counts": [
+          17581,
+          507,
+          6425,
+          255,
+          29,
+          2019
+        ],
+        "stable_action_counts": [
+          17359,
+          467,
+          6215,
+          214,
+          23,
+          1937
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 4,
+          "success": 2,
+          "death": 2,
+          "timeout": 0,
+          "success_rate": 0.5,
+          "death_rate": 0.5,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 6220,
+            "anchors": 3110,
+            "retained": 3040,
+            "joint_anchors": 1555,
+            "joint_retained": 1486,
+            "jump_anchors": 94,
+            "retained_jump": 81,
+            "jump_onsets": 16,
+            "odd_jump_onsets": 10,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 70,
+            "held_jump_flag_mismatches": 22,
+            "raw_action_counts": [
+              4875,
+              179,
+              980,
+              66,
+              0,
+              120
+            ],
+            "anchor_action_counts": [
+              2435,
+              90,
+              491,
+              33,
+              0,
+              61
+            ],
+            "stable_action_counts": [
+              2409,
+              84,
+              466,
+              27,
+              0,
+              54
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 26,
+          "success": 14,
+          "death": 12,
+          "timeout": 0,
+          "success_rate": 0.5384615384615384,
+          "death_rate": 0.46153846153846156,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 20968,
+            "anchors": 10496,
+            "retained": 10274,
+            "joint_anchors": 5248,
+            "joint_retained": 5028,
+            "jump_anchors": 1038,
+            "retained_jump": 1005,
+            "jump_onsets": 58,
+            "odd_jump_onsets": 25,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 222,
+            "held_jump_flag_mismatches": 55,
+            "raw_action_counts": [
+              12922,
+              357,
+              5619,
+              93,
+              0,
+              1977
+            ],
+            "anchor_action_counts": [
+              6471,
+              182,
+              2805,
+              48,
+              0,
+              990
+            ],
+            "stable_action_counts": [
+              6378,
+              167,
+              2724,
+              41,
+              0,
+              964
+            ]
+          }
+        },
+        "validation_accuracy": 0.9759868421052632,
+        "jump": {
+          "support": 81,
+          "predicted_jump": 78,
+          "jump_detected": 74,
+          "exact_jump_action": 73,
+          "binary_jump_recall": 0.9135802469135802,
+          "binary_jump_precision": 0.9487179487179487,
+          "exact_jump_action_recall": 0.9012345679012346,
+          "per_action": {
+            "JUMP": {
+              "support": 27,
+              "recall": 0.8148148148148148,
+              "precision": 0.8461538461538461
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 54,
+              "recall": 0.9444444444444444,
+              "precision": 0.9807692307692307
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 821000,
+          "success": 2,
+          "death": 48,
+          "timeout": 0,
+          "success_rate": 0.04,
+          "death_rate": 0.96,
+          "timeout_rate": 0.0,
+          "mean_ticks": 373.08
+        },
+        "checkpoint_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 3,
+        "human_validation": {
+          "episodes": 3,
+          "success": 2,
+          "death": 1,
+          "timeout": 0,
+          "success_rate": 0.6666666666666666,
+          "death_rate": 0.3333333333333333,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2442,
+            "anchors": 1222,
+            "retained": 1182,
+            "joint_anchors": 611,
+            "joint_retained": 572,
+            "jump_anchors": 127,
+            "retained_jump": 120,
+            "jump_onsets": 10,
+            "odd_jump_onsets": 5,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 40,
+            "held_jump_flag_mismatches": 11,
+            "raw_action_counts": [
+              1368,
+              62,
+              759,
+              68,
+              0,
+              185
+            ],
+            "anchor_action_counts": [
+              685,
+              30,
+              380,
+              34,
+              0,
+              93
+            ],
+            "stable_action_counts": [
+              669,
+              29,
+              364,
+              32,
+              0,
+              88
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 25,
+          "success": 12,
+          "death": 13,
+          "timeout": 0,
+          "success_rate": 0.48,
+          "death_rate": 0.52,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 23946,
+            "anchors": 11988,
+            "retained": 11719,
+            "joint_anchors": 5994,
+            "joint_retained": 5726,
+            "jump_anchors": 1044,
+            "retained_jump": 968,
+            "jump_onsets": 85,
+            "odd_jump_onsets": 47,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 269,
+            "held_jump_flag_mismatches": 103,
+            "raw_action_counts": [
+              15961,
+              414,
+              5494,
+              274,
+              57,
+              1746
+            ],
+            "anchor_action_counts": [
+              7990,
+              205,
+              2749,
+              140,
+              29,
+              875
+            ],
+            "stable_action_counts": [
+              7903,
+              187,
+              2661,
+              114,
+              23,
+              831
+            ]
+          }
+        },
+        "validation_accuracy": 0.9653130287648054,
+        "jump": {
+          "support": 120,
+          "predicted_jump": 119,
+          "jump_detected": 115,
+          "exact_jump_action": 113,
+          "binary_jump_recall": 0.9583333333333334,
+          "binary_jump_precision": 0.9663865546218487,
+          "exact_jump_action_recall": 0.9416666666666667,
+          "per_action": {
+            "JUMP": {
+              "support": 32,
+              "recall": 0.875,
+              "precision": 0.875
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 88,
+              "recall": 0.9659090909090909,
+              "precision": 0.9770114942528736
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 821000,
+          "success": 1,
+          "death": 49,
+          "timeout": 0,
+          "success_rate": 0.02,
+          "death_rate": 0.98,
+          "timeout_rate": 0.0,
+          "mean_ticks": 363.6
+        },
+        "checkpoint_sha256": "ad9842ca5b0a8d5f55603459fa93932aa0a2d6b8c7fc1e5be1bca26d106fd052",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 2,
+      "human_all": {
+        "episodes": 35,
+        "success": 29,
+        "death": 6,
+        "timeout": 0,
+        "success_rate": 0.8285714285714286,
+        "death_rate": 0.17142857142857143,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 25306,
+        "anchors": 12666,
+        "retained": 12186,
+        "joint_anchors": 6333,
+        "joint_retained": 5864,
+        "jump_anchors": 2094,
+        "retained_jump": 1946,
+        "jump_onsets": 205,
+        "odd_jump_onsets": 106,
+        "odd_single_tick_jump_onsets": 1,
+        "held_action_mismatches": 480,
+        "held_jump_flag_mismatches": 196,
+        "raw_action_counts": [
+          15984,
+          2424,
+          2704,
+          840,
+          1575,
+          1779
+        ],
+        "anchor_action_counts": [
+          8005,
+          1217,
+          1350,
+          422,
+          786,
+          886
+        ],
+        "stable_action_counts": [
+          7848,
+          1125,
+          1267,
+          359,
+          746,
+          841
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 3,
+          "success": 2,
+          "death": 1,
+          "timeout": 0,
+          "success_rate": 0.6666666666666666,
+          "death_rate": 0.3333333333333333,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2352,
+            "anchors": 1178,
+            "retained": 1117,
+            "joint_anchors": 589,
+            "joint_retained": 532,
+            "jump_anchors": 198,
+            "retained_jump": 176,
+            "jump_onsets": 24,
+            "odd_jump_onsets": 14,
+            "odd_single_tick_jump_onsets": 1,
+            "held_action_mismatches": 61,
+            "held_jump_flag_mismatches": 24,
+            "raw_action_counts": [
+              1322,
+              302,
+              330,
+              137,
+              118,
+              143
+            ],
+            "anchor_action_counts": [
+              662,
+              151,
+              167,
+              67,
+              60,
+              71
+            ],
+            "stable_action_counts": [
+              645,
+              140,
+              156,
+              59,
+              53,
+              64
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 14,
+          "success": 13,
+          "death": 1,
+          "timeout": 0,
+          "success_rate": 0.9285714285714286,
+          "death_rate": 0.07142857142857142,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 11256,
+            "anchors": 5632,
+            "retained": 5430,
+            "joint_anchors": 2816,
+            "joint_retained": 2615,
+            "jump_anchors": 905,
+            "retained_jump": 838,
+            "jump_onsets": 84,
+            "odd_jump_onsets": 46,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 202,
+            "held_jump_flag_mismatches": 83,
+            "raw_action_counts": [
+              7499,
+              953,
+              988,
+              427,
+              642,
+              747
+            ],
+            "anchor_action_counts": [
+              3748,
+              483,
+              496,
+              217,
+              319,
+              369
+            ],
+            "stable_action_counts": [
+              3689,
+              439,
+              464,
+              182,
+              301,
+              355
+            ]
+          }
+        },
+        "validation_accuracy": 0.9265890778871978,
+        "jump": {
+          "support": 176,
+          "predicted_jump": 174,
+          "jump_detected": 161,
+          "exact_jump_action": 151,
+          "binary_jump_recall": 0.9147727272727273,
+          "binary_jump_precision": 0.9252873563218391,
+          "exact_jump_action_recall": 0.8579545454545454,
+          "per_action": {
+            "JUMP": {
+              "support": 59,
+              "recall": 0.7796610169491526,
+              "precision": 0.8214285714285714
+            },
+            "LEFT_JUMP": {
+              "support": 53,
+              "recall": 0.8867924528301887,
+              "precision": 0.9038461538461539
+            },
+            "RIGHT_JUMP": {
+              "support": 64,
+              "recall": 0.90625,
+              "precision": 0.8787878787878788
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 822000,
+          "success": 0,
+          "death": 50,
+          "timeout": 0,
+          "success_rate": 0.0,
+          "death_rate": 1.0,
+          "timeout_rate": 0.0,
+          "mean_ticks": 317.76
+        },
+        "checkpoint_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 2,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 1344,
+            "anchors": 672,
+            "retained": 649,
+            "joint_anchors": 336,
+            "joint_retained": 313,
+            "jump_anchors": 106,
+            "retained_jump": 95,
+            "jump_onsets": 12,
+            "odd_jump_onsets": 5,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 23,
+            "held_jump_flag_mismatches": 14,
+            "raw_action_counts": [
+              868,
+              134,
+              134,
+              68,
+              58,
+              82
+            ],
+            "anchor_action_counts": [
+              435,
+              65,
+              66,
+              35,
+              30,
+              41
+            ],
+            "stable_action_counts": [
+              428,
+              62,
+              64,
+              30,
+              26,
+              39
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 16,
+          "success": 12,
+          "death": 4,
+          "timeout": 0,
+          "success_rate": 0.75,
+          "death_rate": 0.25,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 10354,
+            "anchors": 5184,
+            "retained": 4990,
+            "joint_anchors": 2592,
+            "joint_retained": 2404,
+            "jump_anchors": 885,
+            "retained_jump": 837,
+            "jump_onsets": 85,
+            "odd_jump_onsets": 41,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 194,
+            "held_jump_flag_mismatches": 75,
+            "raw_action_counts": [
+              6295,
+              1035,
+              1252,
+              208,
+              757,
+              807
+            ],
+            "anchor_action_counts": [
+              3160,
+              518,
+              621,
+              103,
+              377,
+              405
+            ],
+            "stable_action_counts": [
+              3086,
+              484,
+              583,
+              88,
+              366,
+              383
+            ]
+          }
+        },
+        "validation_accuracy": 0.9522342064714946,
+        "jump": {
+          "support": 95,
+          "predicted_jump": 94,
+          "jump_detected": 88,
+          "exact_jump_action": 87,
+          "binary_jump_recall": 0.9263157894736842,
+          "binary_jump_precision": 0.9361702127659575,
+          "exact_jump_action_recall": 0.9157894736842105,
+          "per_action": {
+            "JUMP": {
+              "support": 30,
+              "recall": 0.8666666666666667,
+              "precision": 0.9629629629629629
+            },
+            "LEFT_JUMP": {
+              "support": 26,
+              "recall": 0.9230769230769231,
+              "precision": 0.8275862068965517
+            },
+            "RIGHT_JUMP": {
+              "support": 39,
+              "recall": 0.9487179487179487,
+              "precision": 0.9736842105263158
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 822000,
+          "success": 0,
+          "death": 50,
+          "timeout": 0,
+          "success_rate": 0.0,
+          "death_rate": 1.0,
+          "timeout_rate": 0.0,
+          "mean_ticks": 276.32
+        },
+        "checkpoint_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 3,
+      "human_all": {
+        "episodes": 29,
+        "success": 29,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 18394,
+        "anchors": 9218,
+        "retained": 8996,
+        "joint_anchors": 4609,
+        "joint_retained": 4389,
+        "jump_anchors": 39,
+        "retained_jump": 36,
+        "jump_onsets": 5,
+        "odd_jump_onsets": 2,
+        "odd_single_tick_jump_onsets": 0,
+        "held_action_mismatches": 222,
+        "held_jump_flag_mismatches": 4,
+        "raw_action_counts": [
+          11727,
+          3140,
+          3449,
+          27,
+          1,
+          50
+        ],
+        "anchor_action_counts": [
+          5877,
+          1575,
+          1727,
+          13,
+          1,
+          25
+        ],
+        "stable_action_counts": [
+          5761,
+          1527,
+          1672,
+          12,
+          0,
+          24
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 1148,
+            "anchors": 576,
+            "retained": 559,
+            "joint_anchors": 288,
+            "joint_retained": 271,
+            "jump_anchors": 13,
+            "retained_jump": 11,
+            "jump_onsets": 3,
+            "odd_jump_onsets": 1,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 17,
+            "held_jump_flag_mismatches": 2,
+            "raw_action_counts": [
+              741,
+              193,
+              188,
+              15,
+              1,
+              10
+            ],
+            "anchor_action_counts": [
+              371,
+              98,
+              94,
+              7,
+              1,
+              5
+            ],
+            "stable_action_counts": [
+              364,
+              93,
+              91,
+              7,
+              0,
+              4
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 13,
+          "success": 13,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 7946,
+            "anchors": 3982,
+            "retained": 3890,
+            "joint_anchors": 1991,
+            "joint_retained": 1900,
+            "jump_anchors": 6,
+            "retained_jump": 5,
+            "jump_onsets": 1,
+            "odd_jump_onsets": 0,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 92,
+            "held_jump_flag_mismatches": 1,
+            "raw_action_counts": [
+              4969,
+              1441,
+              1525,
+              11,
+              0,
+              0
+            ],
+            "anchor_action_counts": [
+              2491,
+              721,
+              764,
+              6,
+              0,
+              0
+            ],
+            "stable_action_counts": [
+              2442,
+              702,
+              741,
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "validation_accuracy": 0.9481216457960644,
+        "jump": {
+          "support": 11,
+          "predicted_jump": 0,
+          "jump_detected": 0,
+          "exact_jump_action": 0,
+          "binary_jump_recall": 0.0,
+          "binary_jump_precision": null,
+          "exact_jump_action_recall": 0.0,
+          "per_action": {
+            "JUMP": {
+              "support": 7,
+              "recall": 0.0,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 4,
+              "recall": 0.0,
+              "precision": null
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 823000,
+          "success": 44,
+          "death": 0,
+          "timeout": 6,
+          "success_rate": 0.88,
+          "death_rate": 0.0,
+          "timeout_rate": 0.12,
+          "mean_ticks": 1135.26
+        },
+        "checkpoint_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 1,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 1202,
+            "anchors": 602,
+            "retained": 586,
+            "joint_anchors": 301,
+            "joint_retained": 286,
+            "jump_anchors": 0,
+            "retained_jump": 0,
+            "jump_onsets": 0,
+            "odd_jump_onsets": 0,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 16,
+            "held_jump_flag_mismatches": 0,
+            "raw_action_counts": [
+              879,
+              153,
+              170,
+              0,
+              0,
+              0
+            ],
+            "anchor_action_counts": [
+              440,
+              76,
+              86,
+              0,
+              0,
+              0
+            ],
+            "stable_action_counts": [
+              432,
+              73,
+              81,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 12,
+          "success": 12,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 8098,
+            "anchors": 4058,
+            "retained": 3961,
+            "joint_anchors": 2029,
+            "joint_retained": 1932,
+            "jump_anchors": 20,
+            "retained_jump": 20,
+            "jump_onsets": 1,
+            "odd_jump_onsets": 1,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 97,
+            "held_jump_flag_mismatches": 1,
+            "raw_action_counts": [
+              5138,
+              1353,
+              1566,
+              1,
+              0,
+              40
+            ],
+            "anchor_action_counts": [
+              2575,
+              680,
+              783,
+              0,
+              0,
+              20
+            ],
+            "stable_action_counts": [
+              2523,
+              659,
+              759,
+              0,
+              0,
+              20
+            ]
+          }
+        },
+        "validation_accuracy": 0.9744027303754266,
+        "jump": {
+          "support": 0,
+          "predicted_jump": 0,
+          "jump_detected": 0,
+          "exact_jump_action": 0,
+          "binary_jump_recall": null,
+          "binary_jump_precision": null,
+          "exact_jump_action_recall": null,
+          "per_action": {
+            "JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 823000,
+          "success": 45,
+          "death": 0,
+          "timeout": 5,
+          "success_rate": 0.9,
+          "death_rate": 0.0,
+          "timeout_rate": 0.1,
+          "mean_ticks": 1250.46
+        },
+        "checkpoint_sha256": "50be86d4b634a8057650b615f90c5f7ab13873446273f073ef879cd069439ebf",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 4,
+      "human_all": {
+        "episodes": 48,
+        "success": 29,
+        "death": 19,
+        "timeout": 0,
+        "success_rate": 0.6041666666666666,
+        "death_rate": 0.3958333333333333,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 37124,
+        "anchors": 18580,
+        "retained": 18126,
+        "joint_anchors": 9290,
+        "joint_retained": 8843,
+        "jump_anchors": 1837,
+        "retained_jump": 1771,
+        "jump_onsets": 121,
+        "odd_jump_onsets": 67,
+        "odd_single_tick_jump_onsets": 0,
+        "held_action_mismatches": 454,
+        "held_jump_flag_mismatches": 112,
+        "raw_action_counts": [
+          21730,
+          727,
+          10971,
+          358,
+          102,
+          3236
+        ],
+        "anchor_action_counts": [
+          10900,
+          361,
+          5482,
+          179,
+          50,
+          1608
+        ],
+        "stable_action_counts": [
+          10703,
+          339,
+          5313,
+          159,
+          47,
+          1565
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 4,
+          "success": 2,
+          "death": 2,
+          "timeout": 0,
+          "success_rate": 0.5,
+          "death_rate": 0.5,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2532,
+            "anchors": 1268,
+            "retained": 1231,
+            "joint_anchors": 634,
+            "joint_retained": 598,
+            "jump_anchors": 84,
+            "retained_jump": 82,
+            "jump_onsets": 8,
+            "odd_jump_onsets": 5,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 37,
+            "held_jump_flag_mismatches": 6,
+            "raw_action_counts": [
+              1349,
+              75,
+              936,
+              11,
+              0,
+              161
+            ],
+            "anchor_action_counts": [
+              679,
+              37,
+              468,
+              5,
+              0,
+              79
+            ],
+            "stable_action_counts": [
+              661,
+              33,
+              455,
+              5,
+              0,
+              77
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 21,
+          "success": 13,
+          "death": 8,
+          "timeout": 0,
+          "success_rate": 0.6190476190476191,
+          "death_rate": 0.38095238095238093,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 16884,
+            "anchors": 8450,
+            "retained": 8268,
+            "joint_anchors": 4225,
+            "joint_retained": 4045,
+            "jump_anchors": 880,
+            "retained_jump": 850,
+            "jump_onsets": 50,
+            "odd_jump_onsets": 23,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 182,
+            "held_jump_flag_mismatches": 44,
+            "raw_action_counts": [
+              9919,
+              264,
+              4939,
+              114,
+              29,
+              1619
+            ],
+            "anchor_action_counts": [
+              4976,
+              132,
+              2462,
+              57,
+              14,
+              809
+            ],
+            "stable_action_counts": [
+              4894,
+              128,
+              2396,
+              49,
+              14,
+              787
+            ]
+          }
+        },
+        "validation_accuracy": 0.9569455727051178,
+        "jump": {
+          "support": 82,
+          "predicted_jump": 85,
+          "jump_detected": 79,
+          "exact_jump_action": 74,
+          "binary_jump_recall": 0.9634146341463414,
+          "binary_jump_precision": 0.9294117647058824,
+          "exact_jump_action_recall": 0.9024390243902439,
+          "per_action": {
+            "JUMP": {
+              "support": 5,
+              "recall": 0.0,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 77,
+              "recall": 0.961038961038961,
+              "precision": 0.8705882352941177
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 824000,
+          "success": 2,
+          "death": 48,
+          "timeout": 0,
+          "success_rate": 0.04,
+          "death_rate": 0.96,
+          "timeout_rate": 0.0,
+          "mean_ticks": 211.88
+        },
+        "checkpoint_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 1,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 1892,
+            "anchors": 946,
+            "retained": 918,
+            "joint_anchors": 473,
+            "joint_retained": 445,
+            "jump_anchors": 74,
+            "retained_jump": 71,
+            "jump_onsets": 6,
+            "odd_jump_onsets": 5,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 28,
+            "held_jump_flag_mismatches": 8,
+            "raw_action_counts": [
+              990,
+              80,
+              672,
+              0,
+              0,
+              150
+            ],
+            "anchor_action_counts": [
+              498,
+              39,
+              335,
+              0,
+              0,
+              74
+            ],
+            "stable_action_counts": [
+              485,
+              39,
+              323,
+              0,
+              0,
+              71
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 21,
+          "success": 12,
+          "death": 9,
+          "timeout": 0,
+          "success_rate": 0.5714285714285714,
+          "death_rate": 0.42857142857142855,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 15816,
+            "anchors": 7916,
+            "retained": 7709,
+            "joint_anchors": 3958,
+            "joint_retained": 3755,
+            "jump_anchors": 799,
+            "retained_jump": 768,
+            "jump_onsets": 57,
+            "odd_jump_onsets": 34,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 207,
+            "held_jump_flag_mismatches": 54,
+            "raw_action_counts": [
+              9472,
+              308,
+              4424,
+              233,
+              73,
+              1306
+            ],
+            "anchor_action_counts": [
+              4747,
+              153,
+              2217,
+              117,
+              36,
+              646
+            ],
+            "stable_action_counts": [
+              4663,
+              139,
+              2139,
+              105,
+              33,
+              630
+            ]
+          }
+        },
+        "validation_accuracy": 0.9705882352941176,
+        "jump": {
+          "support": 71,
+          "predicted_jump": 73,
+          "jump_detected": 70,
+          "exact_jump_action": 70,
+          "binary_jump_recall": 0.9859154929577465,
+          "binary_jump_precision": 0.958904109589041,
+          "exact_jump_action_recall": 0.9859154929577465,
+          "per_action": {
+            "JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 71,
+              "recall": 0.9859154929577465,
+              "precision": 0.958904109589041
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 824000,
+          "success": 0,
+          "death": 50,
+          "timeout": 0,
+          "success_rate": 0.0,
+          "death_rate": 1.0,
+          "timeout_rate": 0.0,
+          "mean_ticks": 153.48
+        },
+        "checkpoint_sha256": "673424f5040c6c35cfbceb30e3a805c214db367cadda9369e46ad387ea2287aa",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 5,
+      "human_all": {
+        "episodes": 30,
+        "success": 30,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 27642,
+        "anchors": 13836,
+        "retained": 13564,
+        "joint_anchors": 6918,
+        "joint_retained": 6652,
+        "jump_anchors": 460,
+        "retained_jump": 439,
+        "jump_onsets": 35,
+        "odd_jump_onsets": 19,
+        "odd_single_tick_jump_onsets": 0,
+        "held_action_mismatches": 272,
+        "held_jump_flag_mismatches": 38,
+        "raw_action_counts": [
+          14411,
+          823,
+          11488,
+          42,
+          17,
+          861
+        ],
+        "anchor_action_counts": [
+          7216,
+          410,
+          5750,
+          22,
+          8,
+          430
+        ],
+        "stable_action_counts": [
+          7091,
+          391,
+          5643,
+          17,
+          8,
+          414
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2094,
+            "anchors": 1048,
+            "retained": 1019,
+            "joint_anchors": 524,
+            "joint_retained": 495,
+            "jump_anchors": 9,
+            "retained_jump": 8,
+            "jump_onsets": 3,
+            "odd_jump_onsets": 1,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 29,
+            "held_jump_flag_mismatches": 2,
+            "raw_action_counts": [
+              1086,
+              114,
+              876,
+              0,
+              0,
+              18
+            ],
+            "anchor_action_counts": [
+              548,
+              56,
+              435,
+              0,
+              0,
+              9
+            ],
+            "stable_action_counts": [
+              530,
+              52,
+              429,
+              0,
+              0,
+              8
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 13,
+          "success": 13,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 10870,
+            "anchors": 5442,
+            "retained": 5362,
+            "joint_anchors": 2721,
+            "joint_retained": 2644,
+            "jump_anchors": 131,
+            "retained_jump": 128,
+            "jump_onsets": 8,
+            "odd_jump_onsets": 5,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 80,
+            "held_jump_flag_mismatches": 8,
+            "raw_action_counts": [
+              5634,
+              201,
+              4771,
+              0,
+              0,
+              264
+            ],
+            "anchor_action_counts": [
+              2824,
+              99,
+              2388,
+              0,
+              0,
+              131
+            ],
+            "stable_action_counts": [
+              2782,
+              96,
+              2356,
+              0,
+              0,
+              128
+            ]
+          }
+        },
+        "validation_accuracy": 0.9244357212953876,
+        "jump": {
+          "support": 8,
+          "predicted_jump": 8,
+          "jump_detected": 6,
+          "exact_jump_action": 6,
+          "binary_jump_recall": 0.75,
+          "binary_jump_precision": 0.75,
+          "exact_jump_action_recall": 0.75,
+          "per_action": {
+            "JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 8,
+              "recall": 0.75,
+              "precision": 0.75
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 825000,
+          "success": 24,
+          "death": 0,
+          "timeout": 26,
+          "success_rate": 0.48,
+          "death_rate": 0.0,
+          "timeout_rate": 0.52,
+          "mean_ticks": 2507.94
+        },
+        "checkpoint_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 3,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 1826,
+            "anchors": 914,
+            "retained": 888,
+            "joint_anchors": 457,
+            "joint_retained": 431,
+            "jump_anchors": 66,
+            "retained_jump": 62,
+            "jump_onsets": 7,
+            "odd_jump_onsets": 4,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 26,
+            "held_jump_flag_mismatches": 8,
+            "raw_action_counts": [
+              1012,
+              29,
+              653,
+              7,
+              0,
+              125
+            ],
+            "anchor_action_counts": [
+              503,
+              15,
+              330,
+              4,
+              0,
+              62
+            ],
+            "stable_action_counts": [
+              497,
+              14,
+              315,
+              3,
+              0,
+              59
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 13,
+          "success": 13,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 12852,
+            "anchors": 6432,
+            "retained": 6295,
+            "joint_anchors": 3216,
+            "joint_retained": 3082,
+            "jump_anchors": 254,
+            "retained_jump": 241,
+            "jump_onsets": 17,
+            "odd_jump_onsets": 9,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 137,
+            "held_jump_flag_mismatches": 20,
+            "raw_action_counts": [
+              6679,
+              479,
+              5188,
+              35,
+              17,
+              454
+            ],
+            "anchor_action_counts": [
+              3341,
+              240,
+              2597,
+              18,
+              8,
+              228
+            ],
+            "stable_action_counts": [
+              3282,
+              229,
+              2543,
+              14,
+              8,
+              219
+            ]
+          }
+        },
+        "validation_accuracy": 0.9313063063063063,
+        "jump": {
+          "support": 62,
+          "predicted_jump": 73,
+          "jump_detected": 54,
+          "exact_jump_action": 52,
+          "binary_jump_recall": 0.8709677419354839,
+          "binary_jump_precision": 0.7397260273972602,
+          "exact_jump_action_recall": 0.8387096774193549,
+          "per_action": {
+            "JUMP": {
+              "support": 3,
+              "recall": 0.0,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 59,
+              "recall": 0.8813559322033898,
+              "precision": 0.7123287671232876
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 825000,
+          "success": 45,
+          "death": 0,
+          "timeout": 5,
+          "success_rate": 0.9,
+          "death_rate": 0.0,
+          "timeout_rate": 0.1,
+          "mean_ticks": 1559.2
+        },
+        "checkpoint_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 6,
+      "human_all": {
+        "episodes": 72,
+        "success": 29,
+        "death": 43,
+        "timeout": 0,
+        "success_rate": 0.4027777777777778,
+        "death_rate": 0.5972222222222222,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 247458,
+        "anchors": 123764,
+        "retained": 120236,
+        "joint_anchors": 61882,
+        "joint_retained": 58406,
+        "jump_anchors": 20377,
+        "retained_jump": 19290,
+        "jump_onsets": 1496,
+        "odd_jump_onsets": 741,
+        "odd_single_tick_jump_onsets": 3,
+        "held_action_mismatches": 3528,
+        "held_jump_flag_mismatches": 1492,
+        "raw_action_counts": [
+          107453,
+          37495,
+          61778,
+          4278,
+          19596,
+          16858
+        ],
+        "anchor_action_counts": [
+          53763,
+          18748,
+          30876,
+          2130,
+          9806,
+          8441
+        ],
+        "stable_action_counts": [
+          52686,
+          18116,
+          30144,
+          1806,
+          9440,
+          8044
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 3,
+          "success": 2,
+          "death": 1,
+          "timeout": 0,
+          "success_rate": 0.6666666666666666,
+          "death_rate": 0.3333333333333333,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 9598,
+            "anchors": 4802,
+            "retained": 4620,
+            "joint_anchors": 2401,
+            "joint_retained": 2221,
+            "jump_anchors": 809,
+            "retained_jump": 756,
+            "jump_onsets": 74,
+            "odd_jump_onsets": 41,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 182,
+            "held_jump_flag_mismatches": 71,
+            "raw_action_counts": [
+              3141,
+              1983,
+              2846,
+              433,
+              666,
+              529
+            ],
+            "anchor_action_counts": [
+              1573,
+              994,
+              1426,
+              214,
+              332,
+              263
+            ],
+            "stable_action_counts": [
+              1512,
+              965,
+              1387,
+              189,
+              320,
+              247
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 31,
+          "success": 13,
+          "death": 18,
+          "timeout": 0,
+          "success_rate": 0.41935483870967744,
+          "death_rate": 0.5806451612903226,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 111068,
+            "anchors": 55546,
+            "retained": 54140,
+            "joint_anchors": 27773,
+            "joint_retained": 26391,
+            "jump_anchors": 8990,
+            "retained_jump": 8572,
+            "jump_onsets": 576,
+            "odd_jump_onsets": 270,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 1406,
+            "held_jump_flag_mismatches": 558,
+            "raw_action_counts": [
+              49590,
+              17067,
+              26454,
+              1590,
+              8591,
+              7776
+            ],
+            "anchor_action_counts": [
+              24804,
+              8523,
+              13229,
+              794,
+              4304,
+              3892
+            ],
+            "stable_action_counts": [
+              24368,
+              8251,
+              12949,
+              674,
+              4145,
+              3753
+            ]
+          }
+        },
+        "validation_accuracy": 0.9636363636363636,
+        "jump": {
+          "support": 756,
+          "predicted_jump": 766,
+          "jump_detected": 724,
+          "exact_jump_action": 702,
+          "binary_jump_recall": 0.9576719576719577,
+          "binary_jump_precision": 0.9451697127937336,
+          "exact_jump_action_recall": 0.9285714285714286,
+          "per_action": {
+            "JUMP": {
+              "support": 189,
+              "recall": 0.8994708994708994,
+              "precision": 0.8762886597938144
+            },
+            "LEFT_JUMP": {
+              "support": 320,
+              "recall": 0.953125,
+              "precision": 0.9501557632398754
+            },
+            "RIGHT_JUMP": {
+              "support": 247,
+              "recall": 0.9190283400809717,
+              "precision": 0.9043824701195219
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 826000,
+          "success": 0,
+          "death": 9,
+          "timeout": 41,
+          "success_rate": 0.0,
+          "death_rate": 0.18,
+          "timeout_rate": 0.82,
+          "mean_ticks": 3323.36
+        },
+        "checkpoint_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 1,
+        "human_validation": {
+          "episodes": 5,
+          "success": 2,
+          "death": 3,
+          "timeout": 0,
+          "success_rate": 0.4,
+          "death_rate": 0.6,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 17690,
+            "anchors": 8846,
+            "retained": 8568,
+            "joint_anchors": 4423,
+            "joint_retained": 4148,
+            "jump_anchors": 1333,
+            "retained_jump": 1242,
+            "jump_onsets": 140,
+            "odd_jump_onsets": 71,
+            "odd_single_tick_jump_onsets": 1,
+            "held_action_mismatches": 278,
+            "held_jump_flag_mismatches": 144,
+            "raw_action_counts": [
+              6548,
+              3524,
+              4955,
+              290,
+              1136,
+              1237
+            ],
+            "anchor_action_counts": [
+              3276,
+              1764,
+              2473,
+              144,
+              567,
+              622
+            ],
+            "stable_action_counts": [
+              3204,
+              1714,
+              2408,
+              125,
+              543,
+              574
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 33,
+          "success": 12,
+          "death": 21,
+          "timeout": 0,
+          "success_rate": 0.36363636363636365,
+          "death_rate": 0.6363636363636364,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 109102,
+            "anchors": 54570,
+            "retained": 52908,
+            "joint_anchors": 27285,
+            "joint_retained": 25646,
+            "jump_anchors": 9245,
+            "retained_jump": 8720,
+            "jump_onsets": 706,
+            "odd_jump_onsets": 359,
+            "odd_single_tick_jump_onsets": 2,
+            "held_action_mismatches": 1662,
+            "held_jump_flag_mismatches": 719,
+            "raw_action_counts": [
+              48174,
+              14921,
+              27523,
+              1965,
+              9203,
+              7316
+            ],
+            "anchor_action_counts": [
+              24110,
+              7467,
+              13748,
+              978,
+              4603,
+              3664
+            ],
+            "stable_action_counts": [
+              23602,
+              7186,
+              13400,
+              818,
+              4432,
+              3470
+            ]
+          }
+        },
+        "validation_accuracy": 0.9666199813258637,
+        "jump": {
+          "support": 1242,
+          "predicted_jump": 1234,
+          "jump_detected": 1175,
+          "exact_jump_action": 1157,
+          "binary_jump_recall": 0.9460547504025765,
+          "binary_jump_precision": 0.9521880064829822,
+          "exact_jump_action_recall": 0.9315619967793881,
+          "per_action": {
+            "JUMP": {
+              "support": 125,
+              "recall": 0.888,
+              "precision": 0.8538461538461538
+            },
+            "LEFT_JUMP": {
+              "support": 543,
+              "recall": 0.9539594843462247,
+              "precision": 0.9539594843462247
+            },
+            "RIGHT_JUMP": {
+              "support": 574,
+              "recall": 0.9198606271777003,
+              "precision": 0.9411764705882353
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 826000,
+          "success": 0,
+          "death": 4,
+          "timeout": 46,
+          "success_rate": 0.0,
+          "death_rate": 0.08,
+          "timeout_rate": 0.92,
+          "mean_ticks": 3473.12
+        },
+        "checkpoint_sha256": "86f2d4473c2beeef60a0112e5e873a503eea33f44a35a7347beed072589b4222",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 7,
+      "human_all": {
+        "episodes": 72,
+        "success": 28,
+        "death": 44,
+        "timeout": 0,
+        "success_rate": 0.3888888888888889,
+        "death_rate": 0.6111111111111112,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 247090,
+        "anchors": 123582,
+        "retained": 119782,
+        "joint_anchors": 61791,
+        "joint_retained": 58046,
+        "jump_anchors": 13895,
+        "retained_jump": 13118,
+        "jump_onsets": 1076,
+        "odd_jump_onsets": 546,
+        "odd_single_tick_jump_onsets": 2,
+        "held_action_mismatches": 3800,
+        "held_jump_flag_mismatches": 1084,
+        "raw_action_counts": [
+          164878,
+          19626,
+          34799,
+          3116,
+          9847,
+          14824
+        ],
+        "anchor_action_counts": [
+          82453,
+          9808,
+          17426,
+          1559,
+          4934,
+          7402
+        ],
+        "stable_action_counts": [
+          81030,
+          9079,
+          16555,
+          1287,
+          4705,
+          7126
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 8,
+          "success": 2,
+          "death": 6,
+          "timeout": 0,
+          "success_rate": 0.25,
+          "death_rate": 0.75,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 29344,
+            "anchors": 14676,
+            "retained": 14109,
+            "joint_anchors": 7338,
+            "joint_retained": 6777,
+            "jump_anchors": 1550,
+            "retained_jump": 1437,
+            "jump_onsets": 157,
+            "odd_jump_onsets": 89,
+            "odd_single_tick_jump_onsets": 1,
+            "held_action_mismatches": 567,
+            "held_jump_flag_mismatches": 168,
+            "raw_action_counts": [
+              18698,
+              2848,
+              4689,
+              462,
+              1266,
+              1381
+            ],
+            "anchor_action_counts": [
+              9357,
+              1421,
+              2348,
+              233,
+              628,
+              689
+            ],
+            "stable_action_counts": [
+              9141,
+              1305,
+              2226,
+              188,
+              595,
+              654
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 30,
+          "success": 13,
+          "death": 17,
+          "timeout": 0,
+          "success_rate": 0.43333333333333335,
+          "death_rate": 0.5666666666666667,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 102316,
+            "anchors": 51174,
+            "retained": 49614,
+            "joint_anchors": 25587,
+            "joint_retained": 24051,
+            "jump_anchors": 6297,
+            "retained_jump": 5983,
+            "jump_onsets": 427,
+            "odd_jump_onsets": 215,
+            "odd_single_tick_jump_onsets": 1,
+            "held_action_mismatches": 1560,
+            "held_jump_flag_mismatches": 429,
+            "raw_action_counts": [
+              68525,
+              7278,
+              13923,
+              1266,
+              4491,
+              6833
+            ],
+            "anchor_action_counts": [
+              34265,
+              3650,
+              6962,
+              631,
+              2254,
+              3412
+            ],
+            "stable_action_counts": [
+              33674,
+              3348,
+              6609,
+              521,
+              2156,
+              3306
+            ]
+          }
+        },
+        "validation_accuracy": 0.962151817988518,
+        "jump": {
+          "support": 1437,
+          "predicted_jump": 1434,
+          "jump_detected": 1371,
+          "exact_jump_action": 1342,
+          "binary_jump_recall": 0.954070981210856,
+          "binary_jump_precision": 0.9560669456066946,
+          "exact_jump_action_recall": 0.9338900487125957,
+          "per_action": {
+            "JUMP": {
+              "support": 188,
+              "recall": 0.824468085106383,
+              "precision": 0.8469945355191257
+            },
+            "LEFT_JUMP": {
+              "support": 595,
+              "recall": 0.946218487394958,
+              "precision": 0.9336650082918739
+            },
+            "RIGHT_JUMP": {
+              "support": 654,
+              "recall": 0.9541284403669725,
+              "precision": 0.9629629629629629
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 827000,
+          "success": 0,
+          "death": 1,
+          "timeout": 49,
+          "success_rate": 0.0,
+          "death_rate": 0.02,
+          "timeout_rate": 0.98,
+          "mean_ticks": 3556.32
+        },
+        "checkpoint_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 1,
+        "human_validation": {
+          "episodes": 9,
+          "success": 2,
+          "death": 7,
+          "timeout": 0,
+          "success_rate": 0.2222222222222222,
+          "death_rate": 0.7777777777777778,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 31414,
+            "anchors": 15712,
+            "retained": 15203,
+            "joint_anchors": 7856,
+            "joint_retained": 7355,
+            "jump_anchors": 1497,
+            "retained_jump": 1402,
+            "jump_onsets": 148,
+            "odd_jump_onsets": 70,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 509,
+            "held_jump_flag_mismatches": 140,
+            "raw_action_counts": [
+              21014,
+              2868,
+              4539,
+              329,
+              975,
+              1689
+            ],
+            "anchor_action_counts": [
+              10509,
+              1426,
+              2280,
+              168,
+              490,
+              839
+            ],
+            "stable_action_counts": [
+              10322,
+              1329,
+              2150,
+              140,
+              462,
+              800
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 25,
+          "success": 11,
+          "death": 14,
+          "timeout": 0,
+          "success_rate": 0.44,
+          "death_rate": 0.56,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 84016,
+            "anchors": 42020,
+            "retained": 40856,
+            "joint_anchors": 21010,
+            "joint_retained": 19863,
+            "jump_anchors": 4551,
+            "retained_jump": 4296,
+            "jump_onsets": 344,
+            "odd_jump_onsets": 172,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 1164,
+            "held_jump_flag_mismatches": 347,
+            "raw_action_counts": [
+              56641,
+              6632,
+              11648,
+              1059,
+              3115,
+              4921
+            ],
+            "anchor_action_counts": [
+              28322,
+              3311,
+              5836,
+              527,
+              1562,
+              2462
+            ],
+            "stable_action_counts": [
+              27893,
+              3097,
+              5570,
+              438,
+              1492,
+              2366
+            ]
+          }
+        },
+        "validation_accuracy": 0.9642175886338222,
+        "jump": {
+          "support": 1402,
+          "predicted_jump": 1402,
+          "jump_detected": 1331,
+          "exact_jump_action": 1303,
+          "binary_jump_recall": 0.949358059914408,
+          "binary_jump_precision": 0.949358059914408,
+          "exact_jump_action_recall": 0.9293865905848787,
+          "per_action": {
+            "JUMP": {
+              "support": 140,
+              "recall": 0.7642857142857142,
+              "precision": 0.7867647058823529
+            },
+            "LEFT_JUMP": {
+              "support": 462,
+              "recall": 0.948051948051948,
+              "precision": 0.9605263157894737
+            },
+            "RIGHT_JUMP": {
+              "support": 800,
+              "recall": 0.9475,
+              "precision": 0.9358024691358025
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 827000,
+          "success": 0,
+          "death": 0,
+          "timeout": 50,
+          "success_rate": 0.0,
+          "death_rate": 0.0,
+          "timeout_rate": 1.0,
+          "mean_ticks": 3600.0
+        },
+        "checkpoint_sha256": "e9c8bba00accf661abcdf73fd79e18af49972b0d243c7fa163c5f04ca8750145",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    },
+    {
+      "level": 8,
+      "human_all": {
+        "episodes": 28,
+        "success": 28,
+        "death": 0,
+        "timeout": 0,
+        "success_rate": 1.0,
+        "death_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      "cadence_all": {
+        "ticks_role": 35260,
+        "anchors": 17642,
+        "retained": 17201,
+        "joint_anchors": 8821,
+        "joint_retained": 8392,
+        "jump_anchors": 621,
+        "retained_jump": 598,
+        "jump_onsets": 38,
+        "odd_jump_onsets": 24,
+        "odd_single_tick_jump_onsets": 0,
+        "held_action_mismatches": 441,
+        "held_jump_flag_mismatches": 39,
+        "raw_action_counts": [
+          16789,
+          1943,
+          15277,
+          114,
+          69,
+          1068
+        ],
+        "anchor_action_counts": [
+          8398,
+          974,
+          7649,
+          53,
+          35,
+          533
+        ],
+        "stable_action_counts": [
+          8197,
+          920,
+          7486,
+          48,
+          34,
+          516
+        ]
+      },
+      "bc": {
+        "seed": 0,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2074,
+            "anchors": 1038,
+            "retained": 1010,
+            "joint_anchors": 519,
+            "joint_retained": 493,
+            "jump_anchors": 0,
+            "retained_jump": 0,
+            "jump_onsets": 0,
+            "odd_jump_onsets": 0,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 28,
+            "held_jump_flag_mismatches": 0,
+            "raw_action_counts": [
+              874,
+              95,
+              1105,
+              0,
+              0,
+              0
+            ],
+            "anchor_action_counts": [
+              439,
+              47,
+              552,
+              0,
+              0,
+              0
+            ],
+            "stable_action_counts": [
+              423,
+              45,
+              542,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 13,
+          "success": 13,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 15642,
+            "anchors": 7826,
+            "retained": 7652,
+            "joint_anchors": 3913,
+            "joint_retained": 3741,
+            "jump_anchors": 200,
+            "retained_jump": 195,
+            "jump_onsets": 13,
+            "odd_jump_onsets": 8,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 174,
+            "held_jump_flag_mismatches": 12,
+            "raw_action_counts": [
+              7667,
+              626,
+              6945,
+              45,
+              51,
+              308
+            ],
+            "anchor_action_counts": [
+              3837,
+              311,
+              3478,
+              22,
+              26,
+              152
+            ],
+            "stable_action_counts": [
+              3753,
+              294,
+              3410,
+              21,
+              25,
+              149
+            ]
+          }
+        },
+        "validation_accuracy": 0.9712871287128713,
+        "jump": {
+          "support": 0,
+          "predicted_jump": 0,
+          "jump_detected": 0,
+          "exact_jump_action": 0,
+          "binary_jump_recall": null,
+          "binary_jump_precision": null,
+          "exact_jump_action_recall": null,
+          "per_action": {
+            "JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 828000,
+          "success": 20,
+          "death": 0,
+          "timeout": 30,
+          "success_rate": 0.4,
+          "death_rate": 0.0,
+          "timeout_rate": 0.6,
+          "mean_ticks": 2920.7
+        },
+        "checkpoint_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      },
+      "hproxy": {
+        "seed": 4,
+        "human_validation": {
+          "episodes": 2,
+          "success": 2,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 2700,
+            "anchors": 1352,
+            "retained": 1321,
+            "joint_anchors": 676,
+            "joint_retained": 646,
+            "jump_anchors": 44,
+            "retained_jump": 44,
+            "jump_onsets": 3,
+            "odd_jump_onsets": 2,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 31,
+            "held_jump_flag_mismatches": 2,
+            "raw_action_counts": [
+              1507,
+              98,
+              1005,
+              0,
+              0,
+              90
+            ],
+            "anchor_action_counts": [
+              755,
+              49,
+              504,
+              0,
+              0,
+              44
+            ],
+            "stable_action_counts": [
+              740,
+              48,
+              489,
+              0,
+              0,
+              44
+            ]
+          }
+        },
+        "human_training": {
+          "episodes": 11,
+          "success": 11,
+          "death": 0,
+          "timeout": 0,
+          "success_rate": 1.0,
+          "death_rate": 0.0,
+          "timeout_rate": 0.0,
+          "cadence": {
+            "ticks_role": 14844,
+            "anchors": 7426,
+            "retained": 7218,
+            "joint_anchors": 3713,
+            "joint_retained": 3512,
+            "jump_anchors": 377,
+            "retained_jump": 359,
+            "jump_onsets": 22,
+            "odd_jump_onsets": 14,
+            "odd_single_tick_jump_onsets": 0,
+            "held_action_mismatches": 208,
+            "held_jump_flag_mismatches": 25,
+            "raw_action_counts": [
+              6741,
+              1124,
+              6222,
+              69,
+              18,
+              670
+            ],
+            "anchor_action_counts": [
+              3367,
+              567,
+              3115,
+              31,
+              9,
+              337
+            ],
+            "stable_action_counts": [
+              3281,
+              533,
+              3045,
+              27,
+              9,
+              323
+            ]
+          }
+        },
+        "validation_accuracy": 0.9704769114307343,
+        "jump": {
+          "support": 44,
+          "predicted_jump": 46,
+          "jump_detected": 43,
+          "exact_jump_action": 43,
+          "binary_jump_recall": 0.9772727272727273,
+          "binary_jump_precision": 0.9347826086956522,
+          "exact_jump_action_recall": 0.9772727272727273,
+          "per_action": {
+            "JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "LEFT_JUMP": {
+              "support": 0,
+              "recall": null,
+              "precision": null
+            },
+            "RIGHT_JUMP": {
+              "support": 44,
+              "recall": 0.9772727272727273,
+              "precision": 0.9347826086956522
+            }
+          }
+        },
+        "stochastic": {
+          "episodes": 50,
+          "seed_base": 828000,
+          "success": 16,
+          "death": 0,
+          "timeout": 34,
+          "success_rate": 0.32,
+          "death_rate": 0.0,
+          "timeout_rate": 0.68,
+          "mean_ticks": 2993.42
+        },
+        "checkpoint_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+      }
+    }
+  ],
+  "note": "Source baseline uses observed recorded outcomes. Stable anchor counts and validation class supports cross-checked, but original bytes are not the converted shard fingerprint. Jump means a command, not confirmed physical takeoff. No new policy training."
+}
