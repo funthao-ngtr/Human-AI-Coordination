@@ -152,3 +152,5 @@ The environment is ready for subsequent RL integration, subject to the documente
 ## Bổ sung — Native Linux verification (02/12/2026)
 
 Kết quả lưu trong `results/environment_validation/native_summary.json` và `native_test_log.txt`: Python 3.10.22 (đường dẫn log Linux), Gymnasium 1.4.0, Pygame 2.6.1, NumPy 1.26.4, pytest 9.2.0, PyYAML 6.0.4. 67 tests PASS, 2 warnings về observation bounds, 0.43 giây; pytest exit code 0; checker 10/10, replay 10/10, smoke 30/30. Đây là lần chạy native bổ sung, không xóa báo cáo Windows trước đó. Trạng thái vẫn PASS WITH LIMITATIONS; các giới hạn reward không thay đổi.
+
+Historical reorganization and repository regression logs were byte-identical; the canonical copy is [repository_regression_log.txt](../../results/environment_validation/repository_regression_log.txt). The duplicate was removed from main; no test evidence was discarded.

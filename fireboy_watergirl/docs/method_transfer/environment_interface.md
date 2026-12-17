@@ -1,6 +1,6 @@
 # Task 5.2 — Điều chỉnh giao diện môi trường và cấu hình huấn luyện
 
-**Trạng thái 17/12/2026: native wrapper parity PASS 8/8, human replay conversion report PASS 372/372; BC/HProxy thật chưa huấn luyện.** [Bằng chứng xác minh](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). Không thay thế module thu thập Human Data cũ. [Config khóa](../../configs/method_transfer/h1n_locked.json) · [Audit source](interface_source_audit.json) · [Audit cadence Human Data](human_cadence_audit.json).
+**Trạng thái 17/12/2026: native wrapper parity PASS 8/8, human replay conversion report PASS 372/372; baseline BC/HProxy 30 epoch đã huấn luyện và diagnostic đã chạy; event-aware candidate mới chưa nghiệm thu.** [Bằng chứng xác minh](../../experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). Không thay thế module thu thập Human Data cũ. [Config khóa](../../configs/method_transfer/h1n_locked.json) · [Audit source](interface_source_audit.json) · [Audit cadence Human Data](human_cadence_audit.json).
 
 ## Interface chung
 
@@ -64,7 +64,7 @@ Các counts trên ban đầu tính từ action archive, nay được xác nhận
 | New module parity | Local NumPy-only 400 synthetic transitions, exact equality với source pilot + cadence unit check PASS |
 | Train/eval wrapper equivalence | Kaggle native verification PASS 8/8: 6.162 scripted repeat-1 ticks, 39.661 repeat-2 decisions, 24 episode boundaries |
 | Human source split/cadence | 372/372 action arrays audited; split disjoint PASS; original dataset report legacy replay parity 372/372 |
-| Human conversion + BC/HProxy rollout | Native replay conversion report PASS; actual BC/HProxy training and rollout pending |
+| Human conversion + BC/HProxy rollout | Native replay conversion report PASS; 30-epoch baseline and [diagnostics](../../results/human_models/diagnostics/README.md) complete; event-aware candidate pending |
 | PPO-BC integration | [Native fixture integration smoke PASS](../../results/formal_training/integration_smoke/README.md); real trained BC integration pending |
 
 ### Chạy gate
@@ -76,4 +76,4 @@ python scripts/method_transfer/verify_h1n.py --output /tmp/h1n-native-parity.jso
 python -m training.behavior_cloning.convert_h1n_dataset --data /path/FireWater_Human_Model_Data --output /private/h1n-data
 ```
 
-Kaggle: [verification notebook](../../experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb). Native parity so sánh wrapper mới với pilot chính xác trên scripted repeat-1 và stochastic/idle repeat-2; check_env, reset/end và equality observation, state, reward. Native wrapper parity và conversion report đã PASS; BC/HProxy loader, training/rollout và PPO-BC thật vẫn cần thực hiện. Không claim full end-to-end certification.
+Kaggle: [verification notebook](../../experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb). Native parity so sánh wrapper mới với pilot chính xác trên scripted repeat-1 và stochastic/idle repeat-2; check_env, reset/end và equality observation, state, reward. Native wrapper parity và conversion report đã PASS; baseline BC/HProxy loader, training/rollout đã có; event-aware candidate và PPO-BC thật vẫn cần nghiệm thu. Không claim full end-to-end certification.

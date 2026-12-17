@@ -32,7 +32,7 @@ Use the existing validated Python 3.10 / TensorFlow 2.12 / Ray 2.2 environment. 
 ```sh
 python overcooked/scripts/self_play/train_selfplay_session.py --repo-root /path/to/dedicated/overcooked_ai --output-root /path/to/smoke_results --profile paper_faithful --layout asymmetric_advantages --seed 0 --isolated-team-shaping --segment-iterations 2
 ```
-For a fresh pilot use a DIFFERENT output root and omit --segment-iterations. For a resume use the same project commit, upstream diff, output root and --resume. Old baseline checkpoints cannot be loaded as paper_faithful training resumes. Current repository notebooks pin the smoke-tested revision 8963b02; historical executed notebooks are archived. The independently supplied paper_faithful notebooks use the same intended recipe, but have their own project fingerprint.
+For a fresh pilot use a DIFFERENT output root and omit --segment-iterations. For a resume use the same project commit, upstream diff, output root and --resume. Old baseline checkpoints cannot be loaded as paper_faithful training resumes. The [retired paper-faithful notebook snapshot](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/3760c67ab98c422e5064a41d63f9484b4145833b/overcooked/notebooks/self_play) pins smoke-tested revision 8963b02; current main notebooks use RLlib Reference 5M. The independently supplied paper_faithful notebooks use the same intended recipe, but have their own project fingerprint.
 
 ## Task 1–4 disposition
 1. Retain PPO, shared-policy rollout and algorithm implementation. Test team shaping and smoke run.

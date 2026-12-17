@@ -1,4 +1,6 @@
-# Task 5.2 — Environment interface and integration status
+# Original 1952-dimensional collector environment — historical integration evidence
+
+For current PPO training, see [H1N interface (664 dimensions, repeat 2)](../method_transfer/environment_interface.md). This historical document describes the collector/native interface before method-transfer adaptation and is retained to explain data conversion.
 
 Cập nhật 12/12/2026. **Native environment và collector–BC contract tests PASS; formal training/evaluation integration partial.**
 
