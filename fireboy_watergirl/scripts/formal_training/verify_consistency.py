@@ -31,10 +31,14 @@ def unique_files(roots,name,predicate):
 def audit_human(roots):
     from training.common.checkpoint import load_human
     from training.behavior_cloning.human_train import rank_proxy,verify_candidate
-    settings=read_json(ROOT/'configs/formal_training/human_event_aware.json')
+    settings=read_json(ROOT/'configs/formal_training/human_baseline.json')
     table={};paths={}
-    for p in unique_files(roots,'selected.pt',lambda p:p.parent.name in ('bc','hproxy') and p.parent.parent.name in [f'L{i:02}' for i in range(1,9)]):
+    for p in unique_files(roots,'selected.pt',lambda p:p.parent.name in ('bc','hproxy') and p.parent.parent.name in [f'L{i:02}' for i in range(1,9)] and (p.parent.parent.parent/'reselection_report.json').is_file()):
         purpose=p.parent.name;l=int(p.parent.parent.name[1:]);key=(l,purpose)
+        reselection=read_json(p.parent.parent.parent/'reselection_report.json')
+        assert reselection['status']=='COMPLETE_REVIEW_REQUIRED'
+        assert reselection['plan']['selection_policy']=='success_reward_death_nll_seed' and reselection['plan']['training_configuration']==settings
+        plan_row=next(x[purpose] for x in reselection['plan']['levels'] if x['level']==l)
         if key in table:raise ValueError(f'Multiple different selected checkpoints for {key}')
         _,identity=load_human(p,purpose,expected_level=l)
         sel=read_json(p.parent/'selection.json');c=read_json(p.parent/'candidates.json');meta=read_json(p.parent/'config.json')
@@ -46,7 +50,10 @@ def audit_human(roots):
         for row in c:
             verify_candidate(row,p.parent/f"seed_{row['seed']}",settings,False)
             if settings['patience'] is None:assert row.get('trained_epochs')==settings['max_epochs']
-        chosen=c[0] if purpose=='bc' else min(c,key=lambda row:rank_proxy(row,settings))
+        chosen=c[0] if purpose=='bc' else min(c,key=rank_proxy)
+        if purpose=='hproxy':assert sel['selection_policy']=='success_reward_death_nll_seed'
+        assert plan_row['new_seed']==chosen['seed'] and plan_row['new_candidate_sha256']==chosen['checkpoint_sha256']
+        if purpose=='bc':assert plan_row['old_selected_sha256']==identity['file_sha256']
         assert chosen['seed']==identity['selected_seed']==sel['chosen']['seed']
         assert chosen['rank']==sel['chosen']['rank']
         ev=p.parent.parent/'evaluation'/purpose/'summary.json'
@@ -54,10 +61,10 @@ def audit_human(roots):
         if ev.is_file():
             e=read_json(ev);assert e['identity']==identity
             assert len(e['results'])==1 and e['results'][0]['level']==l
-            assert e['results'][0]['seed_base']==830000+l*1000
+            assert e['results'][0]['seed_base']==820000+l*1000
             assert e['results'][0]['mode']=='stochastic' and e['results'][0]['episodes']==settings['report_episodes']
             ev_status='PASS'
-        table[key]=dict(level=l,purpose=purpose,identity=identity,candidate_count=len(c),screen_success_rate=chosen['screen']['success_rate'],screen_mean_raw_return=chosen['screen']['mean_raw_return'],trained_epochs=chosen.get('trained_epochs'),independent_rollout=ev_status)
+        table[key]=dict(level=l,purpose=purpose,identity=identity,candidate_count=len(c),screen_success_rate=chosen['screen']['success_rate'],screen_mean_raw_return=chosen['screen']['mean_raw_return'],trained_epochs=next(x['trained_epochs'] for x in plan_row['candidates'] if x['seed']==chosen['seed']),independent_rollout=ev_status)
         paths[key]=p
     for l in range(1,9):
         if (l,'bc') in table and (l,'hproxy') in table:
