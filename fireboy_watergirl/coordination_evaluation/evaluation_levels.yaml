@@ -1,0 +1,228 @@
+interface: fwg-h1n-664-r2-v1
+environment: environment.transfer_env.TransferEnv
+physics_hz: 60
+repeat: 2
+horizon_ticks: 3600
+lives: 1
+start: full_spawn
+success: both_at_own_exit_alive
+death: any_fatal_hazard
+timeout: horizon_without_terminal
+stall_ticks: 300
+train:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+holdout:
+- 9
+- 10
+levels:
+  1:
+    name: Basic Navigation
+    split: train
+    difficulty: EASY
+    dependency: 0
+    mechanism: independent
+    description: Vượt hồ theo thuộc tính; hai nhân vật tự đến đích
+    spawns:
+      fire:
+      - 80
+      - 578
+      water:
+      - 140
+      - 578
+    hazards:
+    - water
+    - lava
+    targets: []
+    sha256: 9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d
+  2:
+    name: Independent Routes
+    split: train
+    difficulty: EASY
+    dependency: 0
+    mechanism: independent_routes
+    description: Xuất phát đối diện, dùng bậc trung tâm để hội tụ
+    spawns:
+      fire:
+      - 1030
+      - 578
+      water:
+      - 100
+      - 578
+    hazards:
+    - water
+    - lava
+    - acid
+    targets: []
+    sha256: 739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97
+  3:
+    name: Mirror Chambers
+    split: train
+    difficulty: NORMAL
+    dependency: 2
+    mechanism: cross_assistance
+    description: Fireboy mở cửa bên phải cho Watergirl; Watergirl mở cửa bên trái cho Fireboy
+    spawns:
+      fire:
+      - 80
+      - 578
+      water:
+      - 1080
+      - 578
+    hazards: []
+    targets:
+    - door:L6_LEFT_GATE
+    - door:L6_RIGHT_GATE
+    sha256: aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e
+  4:
+    name: Reservoir Split
+    split: train
+    difficulty: NORMAL
+    dependency: 2
+    mechanism: complementary
+    description: Mỗi nhân vật kích hoạt cần gạt đúng màu; cửa AND mở khi cả hai active
+    spawns:
+      fire:
+      - 80
+      - 578
+      water:
+      - 140
+      - 578
+    hazards:
+    - lava
+    - water
+    targets:
+    - door:L8_GATE
+    sha256: 670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab
+  5:
+    name: Reference Temple I - Relay
+    split: train
+    difficulty: HARD
+    dependency: 3
+    mechanism: reciprocal_relay
+    description: Giữ nút trước cửa, đối tác qua cửa giữ nút sau, rồi người thứ nhất qua
+    spawns:
+      fire:
+      - 80
+      - 578
+      water:
+      - 140
+      - 578
+    hazards: []
+    targets:
+    - door:REF1_GATE
+    sha256: b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150
+  6:
+    name: Loopback Temple
+    split: train
+    difficulty: HARD
+    dependency: 3
+    mechanism: sequential_relay
+    description: Leo nhiều tầng; relay ở tầng giữa; cần gạt mở cửa cuối
+    spawns:
+      fire:
+      - 90
+      - 1093
+      water:
+      - 145
+      - 1093
+    hazards:
+    - water
+    - lava
+    - acid
+    targets:
+    - door:L7_MID_GATE
+    - door:L7_FINAL
+    sha256: 2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb
+  7:
+    name: Central Lift
+    split: train
+    difficulty: HARD
+    dependency: 3
+    mechanism: lift_relay
+    description: Điều khiển thang nâng và tiếp cận tầng trên; relay qua cửa cuối
+    spawns:
+      fire:
+      - 260
+      - 1043
+      water:
+      - 330
+      - 1043
+    hazards:
+    - water
+    - lava
+    targets:
+    - door:L11_TOP_GATE
+    - lift:L11_ELEVATOR
+    sha256: b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf
+  8:
+    name: Team Synchronization
+    split: train
+    difficulty: HARD
+    dependency: 4
+    mechanism: synchronous
+    description: Hai cần gạt riêng mở cửa AND; hai nhân vật cùng kích hoạt team lever theo hướng yêu cầu
+    spawns:
+      fire:
+      - 80
+      - 578
+      water:
+      - 140
+      - 578
+    hazards: []
+    targets:
+    - door:L15_GATE2
+    - door:L15_FINAL_GATE
+    sha256: a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877
+  9:
+    name: Color Network
+    split: test
+    difficulty: HARD
+    dependency: 3
+    mechanism: sequential_transfer
+    description: Hai cần gạt mở hai cửa; relay ở tầng trên theo hướng từ phải sang trái
+    spawns:
+      fire:
+      - 90
+      - 1143
+      water:
+      - 145
+      - 1143
+    hazards:
+    - water
+    - lava
+    - acid
+    targets:
+    - door:L12_GREEN_GATE
+    - door:L12_PURPLE_GATE
+    - door:L12_ORANGE_GATE
+    sha256: bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608
+  10:
+    name: Supreme Cross Temple
+    split: test
+    difficulty: SUPREME
+    dependency: 4
+    mechanism: multi_stage_transfer
+    description: Cửa AND, thang nâng, relay tầng trên; hai đích riêng
+    spawns:
+      fire:
+      - 90
+      - 1143
+      water:
+      - 145
+      - 1143
+    hazards:
+    - lava
+    - water
+    - acid
+    targets:
+    - door:L14_CENTER_GATE
+    - door:L14_TOP_GATE
+    - lift:L14_ELEVATOR
+    sha256: 4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af

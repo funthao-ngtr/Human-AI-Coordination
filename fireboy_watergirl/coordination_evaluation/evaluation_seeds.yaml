@@ -1,0 +1,22 @@
+mode: stochastic
+rng: reset_per_episode
+formal:
+  levels: [1, 2, 3, 4, 5, 6, 7, 8]
+  train_seeds: [0, 1, 2]
+  eval_base: 810000
+  episodes: 100
+  pairs: [sp_hp, pbc_hp, sp_sp, pbc_bc, hp_hp]
+  budget_ticks: 5000000
+# Kiểm tra kỹ thuật trước khi dùng seed đánh giá chính thức.
+smoke:
+  levels: [1]
+  train_seeds: [0]
+  eval_base: 930000
+  episodes: 3
+  pairs: [sp_hp, pbc_hp, sp_sp, pbc_bc, hp_hp]
+human_smoke:
+  levels: [1, 2, 3, 4, 5, 6, 7, 8]
+  train_seeds: [0]  # Không dùng với hp_hp
+  eval_base: 940000
+  episodes: 2
+  pairs: [hp_hp]

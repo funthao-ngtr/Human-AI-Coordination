@@ -17,6 +17,7 @@
 
 ## Tích hợp và kết quả
 
+- [Quy trình đánh giá phối hợp](coordination_evaluation/evaluation_protocol.md) · [Chỉ số](coordination_evaluation/evaluation_metrics.md) · [Kiểm tra pipeline](coordination_evaluation/evaluation_validation_report.md)
 - [Huấn luyện Self-play, PPO-BC và Human Model](training/README.md) · [Cấu hình PPO](configs/formal_training/common.json) · [H1N](configs/method_transfer/h1n_locked.json)
 - [Kết quả pilot và đường học](results/pilot_results/README.md) · [Báo cáo tổng hợp](docs/method_transfer/implementation_transfer_report.md) · [Cấu trúc lưu kết quả formal](results/formal_training/README.md)
 - [Reward baseline](game/rewards/reward_design.md) · [Level](game/levels/level_design.md) · [Gymnasium](docs/gymnasium_environment/environment_test_report.md) · [Human data](human-data/README.md)
