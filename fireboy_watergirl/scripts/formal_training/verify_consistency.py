@@ -30,7 +30,7 @@ def unique_files(roots,name,predicate):
 
 def audit_human(roots):
     from training.common.checkpoint import load_human
-    from training.behavior_cloning.human_train import rank_proxy
+    from training.behavior_cloning.human_train import rank_proxy,verify_candidate
     settings=read_json(ROOT/'configs/formal_training/human.json')
     table={};paths={}
     for p in unique_files(roots,'selected.pt',lambda p:p.parent.name in ('bc','hproxy') and p.parent.parent.name in [f'L{i:02}' for i in range(1,9)]):
@@ -43,7 +43,10 @@ def audit_human(roots):
         assert meta['dataset']['dataset_sha256']==identity['dataset_sha256'] and not meta['dataset']['leakage']
         assert sorted(x['seed'] for x in c)==settings['seeds_by_purpose'][purpose]
         assert all(x['screen']['episodes']==settings['selection_episodes'] and x['screen']['level']==l and x['screen']['mode']=='stochastic' and x['screen']['seed_base']==700000+l*1000 for x in c)
-        chosen=c[0] if purpose=='bc' else min(c,key=rank_proxy)
+        for row in c:
+            verify_candidate(row,p.parent/f"seed_{row['seed']}",settings,False)
+            if settings['patience'] is None:assert row.get('trained_epochs')==settings['max_epochs']
+        chosen=c[0] if purpose=='bc' else min(c,key=lambda row:rank_proxy(row,settings))
         assert chosen['seed']==identity['selected_seed']==sel['chosen']['seed']
         assert chosen['rank']==sel['chosen']['rank']
         ev=p.parent.parent/'evaluation'/purpose/'summary.json'
@@ -54,7 +57,7 @@ def audit_human(roots):
             assert e['results'][0]['seed_base']!=chosen['screen']['seed_base']
             assert e['results'][0]['mode']=='stochastic' and e['results'][0]['episodes']==settings['report_episodes']
             ev_status='PASS'
-        table[key]=dict(level=l,purpose=purpose,identity=identity,candidate_count=len(c),screen_success_rate=chosen['screen']['success_rate'],independent_rollout=ev_status)
+        table[key]=dict(level=l,purpose=purpose,identity=identity,candidate_count=len(c),screen_success_rate=chosen['screen']['success_rate'],screen_mean_raw_return=chosen['screen']['mean_raw_return'],trained_epochs=chosen.get('trained_epochs'),independent_rollout=ev_status)
         paths[key]=p
     for l in range(1,9):
         if (l,'bc') in table and (l,'hproxy') in table:

@@ -40,6 +40,10 @@
       "source_commit": "6edd36bbf27aa1436074189d8a93e4ded6394219",
       "path": "results/formal_training/consistency/offline_contract.json",
       "scope": "48 matched PPO-SP/PPO-BC config pairs, NumPy contract tests PASS; final current-source runtime, actual selected Human Model and integrated pilot evidence pending. Formal release remains blocked."
+    },
+    "human_extended_candidate": {
+      "status": "PREPARED_NOT_RUN",
+      "scope": "30-epoch baseline completed, 100 fixed epochs per candidate without early stopping proposed after user review. Rank HProxy by success, raw return, death, NLL, seed. Identical converted dataset and report seeds; actual runtime evidence and group selection pending. Formal release remains blocked."
     }
   }
 }
