@@ -1,6 +1,6 @@
 # Implementation consistency and final transfer verification (17/12/2026)
 
-**Status: offline common contract PASS; actual trained BC pilot completed and independently audited; final short functional verification pending.** Integration scope only. No formal training has been launched. Existing preliminary and final H1N pilots, representative replication and historical native smoke remain the evidence for reward/observation design and self-play implementation lock. No repeated reward experiments required.
+**Status: implementation locked on existing evidence, with explicit limits.** Offline common contract PASS; actual trained-BC pilot completed and independently audited. Fresh current-source SP smoke and selected HProxy mixed-role compatibility run not executed. No formal training has been launched and no further runs are requested for design lock.
 
 ## Common method contract
 
@@ -27,9 +27,7 @@ Local NumPy [offline contract audit](../../results/formal_training/consistency/o
 
 The [implementation transfer report](implementation_transfer_report.md) maps the original task bullets to existing evidence. Historical H1N SP pilots and representative replications meet the research pilot scope; they are not identical to the integrated runner. A new matched integrated SP pilot is optional supplemental evidence, not required simply to repeat historical learning tests. Actual integrated trained-BC pilot is complete at L1 seed0.
 
-Use [verify_task5_scope.py](../../scripts/formal_training/verify_task5_scope.py) with the already reviewed `pilot.zip` and `human_models_reselected.zip` extracted privately. It checks the historical parity/replication records, all 16 selected checkpoints and training split counts against native conversion, actual PPO-BC pilot checkpoint/config/source, 48 common configurations, offline/Torch tests, short exact-resume fixture smoke, and selected HProxy functionality for both roles on current-source SP smoke and actual trained PPO-BC. Optional private shard re-audit is explicitly labeled if not executed. This is functional verification; it never launches a learning pilot or formal training.
-
-The previous [stricter matched-pilot verifier](../../notebooks/formal_training/consistency_verification.ipynb) remains available for supplemental current-source paired-pilot evidence or direct private-shard verification. It is not a requirement beyond the submitted Task 5 scope. Final gate requires explicit group review; no performance threshold or source approval is inferred from short diagnostic rollouts.
+The [scoped verifier](../../scripts/formal_training/verify_task5_scope.py) and matched-pilot notebook are retained for traceability, but not requested as additional runs for this design lock. The fresh current-source SP resume smoke, actual PPO/HProxy evaluation in both roles, and direct private-shard re-audit are not newly executed. No PASS is inferred for these checks. The design is locked by user decision; [formal release approval](../../configs/formal_training/release_gate.json) is distinct and remains pending. See [final lock decision](implementation_lock.md).
 
 ## Products
 

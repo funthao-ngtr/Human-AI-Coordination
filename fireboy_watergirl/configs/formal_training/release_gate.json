@@ -11,19 +11,19 @@
     "task57_common_config_checkpoint_evaluation_audit": "PENDING"
   },
   "approved_source_commit": null,
-  "note": "Do not allow formal training without final current-source functional evidence and group review. Task 5 uses existing historical SP pilots/replication and actual trained-BC pilot; no duplicate learning experiments are required solely to lock implementation.",
+  "note": "Implementation design locked by user on existing evidence; no further runs requested for design lock. Formal release remains unapproved. Unexecuted current-source runtime checks are not assigned PASS.",
   "approved_source_sha256": null,
   "verified_evidence": {
     "native_integration_smoke": {
       "status": "PASS_SMOKE_ONLY",
       "path": "results/formal_training/integration_smoke/README.md",
       "source_commit": "58de20fdf1e5cca32f8961a54467d99bc8233580",
-      "scope": "L1 seed0, random frozen BC fixture; both native pipelines, masked PPO, exact resume and checkpoint reload. No learning/replication or trained-BC approval. Historical source; per-layout Human Model routing changed after this smoke, repeat revised-source smoke required."
+      "scope": "Historical L1 fixture smoke PASS; revised-source SP smoke NOT EXECUTED for this lock."
     },
     "h1n_verification": {
       "status": "PASS_REPORTS_AND_REPLICATION_COMPLETE",
       "path": "experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md",
-      "scope": "Native parity 8/8; 372-episode conversion report PASS; representative L1/L3/L5/L8 seeds1/2 8/8 completed, not all-level stability. Kaggle source commit not embedded; converted private shards still need loader audit; formal approval remains closed."
+      "scope": "Native parity 8/8; 372-episode conversion report PASS; representative replication 8/8 completed, not all-level stability. Private shard re-audit not executed."
     },
     "human_layout_design": {
       "status": "COMPLETE_REVIEW_REQUIRED",
@@ -40,7 +40,7 @@
       "status": "PASS_OFFLINE_ONLY",
       "source_commit": "6edd36bbf27aa1436074189d8a93e4ded6394219",
       "path": "results/formal_training/consistency/offline_contract.json",
-      "scope": "48 matched PPO-SP/PPO-BC config pairs, NumPy contract tests PASS; final current-source runtime, actual selected Human Model and integrated pilot evidence pending. Formal release remains blocked."
+      "scope": "48 matched PPO-SP/PPO-BC config pairs and NumPy contract tests PASS. Fresh current-source SP smoke and PPO/HProxy mixed-role evaluation not executed; actual trained BC pilot evidence separately recorded."
     },
     "human_model_reselection": {
       "status": "COMPLETE_REVIEW_REQUIRED",
@@ -52,12 +52,12 @@
       "path": "results/formal_training/ppo_bc_pilot/L01/seed_0/README.md",
       "source_commit": "2d9ca671fbec195f27752b3b975dc31f64dcf906",
       "source_sha256": "c58be86a75ba421eb6a4df29d7ce3b18da76e01a009e35356b9d538975adf5a2",
-      "scope": "Actual archived BC seed0 smoke plus completed 2M L1 seed0 PPO-BC pilot: 245 updates, 10202 episodes, recorded checkpoint reload, all frozen/sample/schedule checks passed. PPO/PPO screens variable, HProxy evaluation runtime still in final common check."
+      "scope": "Actual trained-BC smoke and 2M L1 seed0 PPO-BC pilot completed; 245 updates, 10202 episodes, recorded checkpoint reload, frozen/sample/schedule checks passed. PPO/PPO screens variable; PPO/HProxy mixed-role evaluation not executed."
     },
     "task5_scope": {
-      "status": "DESIGN_LOCKED_FINAL_FUNCTIONAL_REVIEW_PENDING",
-      "path": "docs/method_transfer/implementation_transfer_report.md",
-      "scope": "Use existing historical H1N SP multi-layout pilots and representative seed replication; new matched integrated SP 2M pilot is additional evidence, not a standalone Task 5 requirement. Current-source smoke and selected HProxy checkpoint compatibility remain required. Human dataset conversion and training-time loader audit retained; direct private shard re-audit optional and separately disclosed."
+      "status": "LOCKED_ON_EXISTING_EVIDENCE",
+      "path": "docs/method_transfer/implementation_lock.md",
+      "scope": "User-directed freeze on existing historical H1N SP pilots/replication, historical integrated smoke, actual trained-BC 2M pilot, Human Model selection and 48-pair offline contract audit. Fresh current-source SP smoke and selected HProxy mixed-role evaluation are NOT EXECUTED; direct private shard re-audit not performed. No further runs requested for implementation freeze. Formal release approval remains separate."
     }
   }
 }
