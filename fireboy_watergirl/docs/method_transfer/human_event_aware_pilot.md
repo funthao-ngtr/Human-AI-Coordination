@@ -47,3 +47,15 @@ Reuse the completed original 30-epoch/early-stopping baseline. Preserve all BC w
 The five changed checkpoints must receive new 50-episode native reports (same report seeds as the baseline, independent of screening). Report results cannot change selection. Original baseline checkpoint selection is archived and untouched. The selection criterion changed after inspecting prior results; this is a documented methodological decision, not a preregistered comparison. No claim of improved task success when candidates tie at zero.
 
 [Kaggle selection notebook](../../notebooks/formal_training/human_model_selection.ipynb) — no training. Output `human_models_reselected.zip` with original BCs, all candidates, selected HProxy weights and independent reports; status COMPLETE_REVIEW_REQUIRED only after audit and reporting. The full runtime re-export and native evaluation remain pending. The consistency verifier checks this output rather than the failed event-aware pilot. The official release gate remains closed.
+
+## Aggregate results and provenance
+
+- [Candidate screening and proposed reselection](../../results/human_models/candidate_screening.csv): 8 BC and 40 HProxy candidates; original vs proposed selection, all screening scores, epoch counts and candidate fingerprints. Report columns belong only to the original selected seed; five newly proposed HProxy reports are pending.
+- [Event-aware pilot metrics](../../results/human_models/event_aware_pilot.csv): all six completed candidates, 10 episodes per inference mode, onset support/recall, losses and observed behavior. The pilot was not adopted.
+- [Learning curves](../../results/human_models/learning_curves.csv): 1,287 original baseline epochs and 600 event-aware pilot epochs; no training-episode duplication. Missing event metrics in the baseline rows mean not measured, not zero.
+
+Source user-provided archives, retained outside Git:
+- `human_models.zip`: SHA-256 `6b45af2456beb3a50f8456f2029381c6c60ae23ef38db3a692c18a69e9ef2145`.
+- `human_models_event_aware.zip`: SHA-256 `af811438353491f2fa2a83977585a64023c2fbeb8b480b73d5b9d2fc933a6f25`.
+
+The aggregate CSVs were extracted and checkpoint hashes checked against the submitted archives. Rankings are computed from archived screening, not from the old independent report. No model binaries, player identifiers or individual human trajectories are published. Reselected checkpoint export and native reports remain pending.
