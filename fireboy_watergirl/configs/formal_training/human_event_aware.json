@@ -1,0 +1,42 @@
+{
+  "version": "fwg-human-664-event-aware-v1",
+  "interface": "fwg-h1n-664-r2-v1",
+  "architecture": {
+    "obs_dim": 664,
+    "actions": 6,
+    "hidden": [
+      64,
+      64
+    ],
+    "activation": "relu"
+  },
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 512,
+  "max_epochs": 100,
+  "patience": null,
+  "objective": "event-weighted categorical cross entropy",
+  "normalization": "none",
+  "selection": "Fixed 100 epochs, no early stopping. Per seed: lowest event-weighted validation NLL (weights from training only), ordinary NLL, higher macro-F1, earlier epoch. BC seed 0 fixed. Across HProxy seeds: success, raw undiscounted H1N return, lower death, ordinary validation NLL, seed. Independent report on disjoint seeds.",
+  "scope": "one role-conditioned BC and one independently selected HProxy per L1-L8",
+  "status": "experimental candidate; not approved for official PPO",
+  "seeds_by_purpose": {
+    "bc": [
+      0
+    ],
+    "hproxy": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "selection_episodes": 50,
+  "report_episodes": 50,
+  "selection_criterion": "success_reward_death_nll_seed",
+  "event_weighting": {
+    "transition_cap": 10,
+    "jump_onset_cap": 40
+  }
+}

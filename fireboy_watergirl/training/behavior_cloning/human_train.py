@@ -19,14 +19,29 @@ def metrics_from_predictions(y,p,loss,role,level):
         by_role={str(i):dict(n=int((role==i).sum()),accuracy=float((y[role==i]==p[role==i]).mean())) for i in (0,1) if np.any(role==i)},
         by_level={str(i):dict(n=int((level==i).sum()),accuracy=float((y[level==i]==p[level==i]).mean())) for i in range(1,9) if np.any(level==i)})
 
-def validate(model,data,device,batch_size):
-    x,y,role,level=data;model.eval();nll=0.;pred=[]
+def validate(model,data,device,batch_size,weights=None):
+    x,y,role,level=data[:4];model.eval();nll=0.;pred=[];weighted=0.;weight_sum=0.
     with torch.no_grad():
         for i in range(0,len(y),batch_size):
             xx=torch.from_numpy(x[i:i+batch_size]).to(device);yy=torch.from_numpy(y[i:i+batch_size]).to(device)
-            logits=model(xx);nll+=float(nn.functional.cross_entropy(logits,yy,reduction='sum'))
+            logits=model(xx);losses=nn.functional.cross_entropy(logits,yy,reduction='none');nll+=float(losses.sum())
+            if weights is not None:
+                w=torch.from_numpy(weights[data[4][i:i+batch_size]]).to(device)
+                weighted+=float((w*losses).sum());weight_sum+=float(w.sum())
             pred.append(logits.argmax(-1).cpu().numpy())
-    return metrics_from_predictions(y,np.concatenate(pred),nll/len(y),role,level)
+    p=np.concatenate(pred)
+    m=metrics_from_predictions(y,p,nll/len(y),role,level)
+    if weights is not None:
+        from .event_data import EVENTS
+        m['weighted_nll']=weighted/weight_sum
+        m['event_groups']={}
+        for i,name in enumerate(EVENTS):
+            group=data[4]==i
+            m['event_groups'][name]=dict(n=int(group.sum()),accuracy=float((p[group]==y[group]).mean()) if group.any() else None)
+        onset=data[4]==2
+        m['jump_onset_recall']=float((p[onset]>=3).mean()) if onset.any() else None
+        m['nonjump_false_positive_rate']=float((p[y<3]>=3).mean()) if np.any(y<3) else None
+    return m
 
 def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,level,smoke=False):
     folder.mkdir(parents=True,exist_ok=False);torch.manual_seed(seed)
@@ -36,20 +51,27 @@ def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,level,
     batch_size=settings['batch_size'];best=None;best_epoch=0;wait=0;start=time.monotonic()
     if smoke:
         train=tuple(a[:min(2048,len(train[1]))] for a in train);val=tuple(a[:min(1024,len(val[1]))] for a in val)
+    weights=None
+    if 'event_weighting' in settings:
+        from .event_data import event_weights
+        if len(train)!=5 or len(val)!=5:raise ValueError('Event groups are required')
+        weights,counts=event_weights(train[4],settings['event_weighting'])
+        write_json(folder/'event_weights.json',dict(groups=['hold','transition','jump_onset'],train_counts=counts.tolist(),weights=weights.tolist()))
     for epoch in range(1,(1 if smoke else settings['max_epochs'])+1):
-        model.train();loss_sum=0.;count=0
+        model.train();loss_sum=0.;objective_sum=0.;count=0
         perm=rng.permutation(len(train[1]))
         for i in range(0,len(perm),batch_size):
             ids=perm[i:i+batch_size];xx=torch.from_numpy(train[0][ids]).to(device);yy=torch.from_numpy(train[1][ids]).to(device)
-            loss=nn.functional.cross_entropy(model(xx),yy)
+            raw_loss=nn.functional.cross_entropy(model(xx),yy,reduction='none')
+            loss=raw_loss.mean() if weights is None else (raw_loss*torch.from_numpy(weights[train[4][ids]]).to(device)).mean()
             if not torch.isfinite(loss):raise FloatingPointError('Nonfinite human-model loss')
             opt.zero_grad(set_to_none=True);loss.backward()
             if any(p.grad is None or not torch.isfinite(p.grad).all() for p in model.parameters()):raise FloatingPointError('Nonfinite gradient')
-            opt.step();loss_sum+=float(loss)*len(ids);count+=len(ids)
-        v=validate(model,val,device,batch_size)
-        row=dict(epoch=epoch,train_nll=loss_sum/count,val=v,gap=v['nll']-loss_sum/count,seconds=time.monotonic()-start)
+            opt.step();loss_sum+=float(raw_loss.detach().sum());objective_sum+=float(loss.detach())*len(ids);count+=len(ids)
+        v=validate(model,val,device,batch_size,weights)
+        row=dict(epoch=epoch,train_nll=loss_sum/count,train_objective=objective_sum/count,val=v,gap=v['nll']-loss_sum/count,seconds=time.monotonic()-start)
         append(folder/'learning_curve.jsonl',[row]);print(purpose,level,seed,epoch,row['train_nll'],v['nll'],v['macro_f1'],flush=True)
-        rank=(v['nll'],-v['macro_f1'],epoch)
+        rank=(v['nll'],-v['macro_f1'],epoch) if weights is None else (v['weighted_nll'],v['nll'],-v['macro_f1'],epoch)
         if best is None or rank<best:
             best=rank;best_epoch=epoch;wait=0
             # Move tensors to CPU without changing optimizer/model training device.
@@ -59,7 +81,7 @@ def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,level,
             save(folder/'best.pt',payload);write_json(folder/'best_metrics.json',dict(epoch=epoch,train_nll=row['train_nll'],validation=v,gap=row['gap']))
         else:wait+=1
         if settings['patience'] is not None and wait>=settings['patience']:break
-    result=dict(seed=seed,epoch=best_epoch,trained_epochs=epoch,training_seconds=time.monotonic()-start,rank=list(best),checkpoint=str(folder/'best.pt'),checkpoint_sha256=sha_file(folder/'best.pt'))
+    result=dict(seed=seed,validation_nll=best[0] if weights is None else best[1],epoch=best_epoch,trained_epochs=epoch,training_seconds=time.monotonic()-start,rank=list(best),checkpoint=str(folder/'best.pt'),checkpoint_sha256=sha_file(folder/'best.pt'))
     write_json(folder/'candidate_training.json',result)
     return result
 
@@ -75,7 +97,7 @@ def rank_proxy(row,settings=None):
         return (-m['success_rate'],m['death_rate'],row['rank'][0],row['seed'])
     if settings is not None and settings.get('selection_criterion')!='success_reward_death_nll_seed':
         raise ValueError('Unknown HProxy selection criterion')
-    values=(m['success_rate'],m['mean_raw_return'],m['death_rate'],row['rank'][0])
+    values=(m['success_rate'],m['mean_raw_return'],m['death_rate'],row.get('validation_nll',row['rank'][0]))
     if not all(math.isfinite(x) for x in values):raise ValueError('Nonfinite HProxy selection metrics')
     return (-values[0],-values[1],values[2],values[3],row['seed'])
 
