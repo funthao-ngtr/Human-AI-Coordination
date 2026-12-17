@@ -18,12 +18,16 @@
       "status": "PASS_SMOKE_ONLY",
       "path": "results/formal_training/integration_smoke/README.md",
       "source_commit": "58de20fdf1e5cca32f8961a54467d99bc8233580",
-      "scope": "L1 seed0, random frozen BC fixture; both native pipelines, masked PPO, exact resume and checkpoint reload. No learning/replication or trained-BC approval."
+      "scope": "L1 seed0, random frozen BC fixture; both native pipelines, masked PPO, exact resume and checkpoint reload. No learning/replication or trained-BC approval. Historical source; per-layout Human Model routing changed after this smoke, repeat revised-source smoke required."
     },
     "h1n_verification": {
       "status": "PASS_REPORTS_AND_REPLICATION_COMPLETE",
       "path": "experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md",
       "scope": "Native parity 8/8; 372-episode conversion report PASS; representative L1/L3/L5/L8 seeds1/2 8/8 completed, not all-level stability. Kaggle source commit not embedded; converted private shards still need loader audit; formal approval remains closed."
+    },
+    "human_layout_design": {
+      "status": "PREPARED_OFFLINE_ONLY",
+      "scope": "L1–L8 each 1 BC seed0 and 5 HProxy seeds0–4; native success screening and matched layout routing. Syntax and offline rank/filter tests pass; PyTorch runtime and real training not executed."
     }
   }
 }

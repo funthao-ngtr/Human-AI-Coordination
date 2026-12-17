@@ -28,7 +28,7 @@ def validate(model,data,device,batch_size):
             pred.append(logits.argmax(-1).cpu().numpy())
     return metrics_from_predictions(y,np.concatenate(pred),nll/len(y),role,level)
 
-def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,smoke=False):
+def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,level,smoke=False):
     folder.mkdir(parents=True,exist_ok=False);torch.manual_seed(seed)
     if device.type=='cuda':torch.cuda.manual_seed_all(seed)
     rng=np.random.default_rng(seed);model=HumanPolicy().to(device)
@@ -48,41 +48,73 @@ def train_candidate(purpose,seed,train,val,settings,dataset,folder,device,smoke=
             opt.step();loss_sum+=float(loss)*len(ids);count+=len(ids)
         v=validate(model,val,device,batch_size)
         row=dict(epoch=epoch,train_nll=loss_sum/count,val=v,gap=v['nll']-loss_sum/count,seconds=time.monotonic()-start)
-        append(folder/'learning_curve.jsonl',[row]);print(purpose,seed,epoch,row['train_nll'],v['nll'],v['macro_f1'],flush=True)
+        append(folder/'learning_curve.jsonl',[row]);print(purpose,level,seed,epoch,row['train_nll'],v['nll'],v['macro_f1'],flush=True)
         rank=(v['nll'],-v['macro_f1'],epoch)
         if best is None or rank<best:
             best=rank;best_epoch=epoch;wait=0
             # Move tensors to CPU without changing optimizer/model training device.
             payload=human_payload(model,purpose,seed=seed,epoch=epoch,dataset_sha256=dataset['dataset_sha256'],
-                    validation=v,validated_checkpoint=not smoke,fixture=smoke,settings=settings)
+                    validation=v,validated_checkpoint=not smoke,fixture=smoke,settings=settings,level=level)
             payload['model']={k:t.detach().cpu() for k,t in payload['model'].items()}
             save(folder/'best.pt',payload);write_json(folder/'best_metrics.json',dict(epoch=epoch,train_nll=row['train_nll'],validation=v,gap=row['gap']))
         else:wait+=1
         if wait>=settings['patience']:break
     return dict(seed=seed,epoch=best_epoch,rank=list(best),checkpoint=str(folder/'best.pt'),checkpoint_sha256=sha_file(folder/'best.pt'))
 
-def main(purpose):
-    p=argparse.ArgumentParser();p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
-    p.add_argument('--seeds',type=int,nargs='+');p.add_argument('--smoke',action='store_true');p.add_argument('--threads',type=int,default=2)
-    a=p.parse_args();torch.set_num_threads(a.threads)
-    if a.device=='cuda' and not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
-    device=torch.device(a.device);settings=read_json(ROOT/'configs/formal_training/human.json')
-    if settings['interface']!=INTERFACE:raise ValueError('Wrong config')
-    seeds=a.seeds or ([0] if a.smoke else settings['seeds'])
-    if not seeds or len(set(seeds))!=len(seeds):raise ValueError('Unique seeds required')
-    report,groups,dataset=audit(a.data)
-    train=materialize(a.data,purpose,'train',report,groups);val=materialize(a.data,purpose,'val',report,groups)
-    folder=a.out or ROOT/'runs'/('human_smoke' if a.smoke else 'human')/purpose
+def subset_level(data,level):
+    mask=data[3]==level
+    if not np.any(mask):raise ValueError(f'No samples for level {level}')
+    return tuple(a[mask] for a in data)
+
+def rank_proxy(row):
+    m=row['screen']
+    return (-m['success_rate'],m['death_rate'],row['rank'][0],row['seed'])
+
+def train_layout(purpose,level,seeds,train,val,settings,dataset,folder,device,smoke=False):
     folder.mkdir(parents=True,exist_ok=False)
-    write_json(folder/'config.json',dict(settings=settings,purpose=purpose,seeds=seeds,dataset=dataset,
-        train_samples=len(train[1]),val_samples=len(val[1]),smoke=a.smoke))
+    write_json(folder/'config.json',dict(settings=settings,purpose=purpose,level=level,seeds=seeds,dataset=dataset,
+        train_samples=len(train[1]),val_samples=len(val[1]),smoke=smoke))
     results=[]
     for seed in seeds:
-        results.append(train_candidate(purpose,seed,train,val,settings,dataset,folder/f'seed_{seed}',device,a.smoke))
+        row=train_candidate(purpose,seed,train,val,settings,dataset,folder/f'seed_{seed}',device,level,smoke)
+        if not smoke:
+            from evaluation.native_eval import evaluate
+            payload=load(row['checkpoint'])
+            model=HumanPolicy();model.load_state_dict(payload['model'],strict=True)
+            metrics,episodes=evaluate(model,level,settings['selection_episodes'],700000+level*1000,'stochastic',human_only=True)
+            row['screen']=metrics
+            write_json(folder/f'seed_{seed}'/'selection_rollouts.json',dict(metrics=metrics,episodes=episodes))
+        results.append(row)
         write_json(folder/'candidates.json',results)
-    selected=min(results,key=lambda r:(r['rank'][0],r['rank'][1],r['seed'],r['epoch']))
-    payload=load(selected['checkpoint']);payload['selected_checkpoint']=not a.smoke;save(folder/'selected.pt',payload)
-    write_json(folder/'selection.json',dict(status='SMOKE_ONLY' if a.smoke else 'SELECTED_VALIDATION_ONLY',
-        purpose=purpose,chosen=selected,selected_sha256=sha_file(folder/'selected.pt'),dataset=dataset,
-        note='Independent native human-model rollout evaluation required; no PPO training with HProxy.'))
-    print('SELECTED',purpose,selected,flush=True)
+    selected=results[0] if purpose=='bc' or smoke else min(results,key=rank_proxy)
+    payload=load(selected['checkpoint']);payload['selected_checkpoint']=not smoke
+    save(folder/'selected.pt',payload)
+    write_json(folder/'selection.json',dict(status='SMOKE_ONLY' if smoke else 'SELECTED',
+        purpose=purpose,level=level,chosen=selected,selected_sha256=sha_file(folder/'selected.pt'),dataset=dataset,
+        note='Best epoch chosen on purpose-specific validation NLL; HProxy candidates ranked by native task success. Screening seeds are not report seeds.'))
+    print('SELECTED',purpose,level,selected,flush=True)
+
+def main(purpose):
+    p=argparse.ArgumentParser();p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
+    p.add_argument('--levels',type=int,nargs='+',default=list(range(1,9)));p.add_argument('--smoke',action='store_true');p.add_argument('--threads',type=int,default=2)
+    a=p.parse_args();torch.set_num_threads(a.threads)
+    if a.device=='cuda' and not torch.cuda.is_available():raise RuntimeError('CUDA unavailable')
+    if not a.levels or len(set(a.levels))!=len(a.levels) or not set(a.levels)<=set(range(1,9)):p.error('Unique levels 1–8 required')
+    device=torch.device(a.device);settings=read_json(ROOT/'configs/formal_training/human.json')
+    if settings['interface']!=INTERFACE:raise ValueError('Wrong config')
+    seeds=[0] if a.smoke else settings['seeds_by_purpose'][purpose]
+    report,groups,dataset=audit(a.data)
+    train=materialize(a.data,purpose,'train',report,groups);val=materialize(a.data,purpose,'val',report,groups)
+    # Preflight every requested split before any training.
+    for level in a.levels:
+        if not np.any(train[3]==level) or not np.any(val[3]==level):raise ValueError(f'Missing {purpose} train or validation data for L{level:02}')
+    root=a.out or ROOT/'runs'/('human_smoke' if a.smoke else 'human_models')
+    for level in a.levels:
+        folder=root/f'L{level:02}'/purpose
+        if folder.exists():
+            if not (folder/'selection.json').is_file():raise RuntimeError(f'Incomplete output {folder}; move incomplete folder before rerunning')
+            meta=read_json(folder/'config.json');selected=read_json(folder/'selection.json')
+            if meta['settings']!=settings or meta['dataset']!=dataset or meta['seeds']!=seeds or meta['level']!=level or meta['purpose']!=purpose or meta['smoke']!=a.smoke or selected['selected_sha256']!=sha_file(folder/'selected.pt') or selected['status']!=('SMOKE_ONLY' if a.smoke else 'SELECTED'):
+                raise RuntimeError(f'Incompatible completed output {folder}')
+            print('REUSE',folder,flush=True);continue
+        train_layout(purpose,level,seeds,subset_level(train,level),subset_level(val,level),settings,dataset,folder,device,a.smoke)

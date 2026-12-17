@@ -34,3 +34,5 @@ The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 
 
 Source prepared; offline NumPy checks, compilation, and [native PyTorch integration smoke](results/formal_training/integration_smoke/README.md) PASS for both PPO methods with a random frozen BC fixture. Actual trained BC/HProxy, representative PPO pilots, replication and approval remain pending. Common H1N uses the same native interface and recipe in both methods; PPO-BC schedule is proposed; formal launch remains blocked by the review gate. Raw runs and converted human data are not committed.
 
+
+Human Model design revised per user instruction: one BC (seed 0) and five HProxy candidates (seeds 0–4) per layout, selected by native task success with report seeds kept separate. 48 prospective candidate training runs; no trained Human Models yet. Updated routing requires matching human checkpoint layout. Repeat integration smoke for changed source before final approval.

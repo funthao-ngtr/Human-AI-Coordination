@@ -27,20 +27,21 @@ def main():
     import torch
     torch.set_num_threads(1)
     p=argparse.ArgumentParser();p.add_argument('--checkpoint',type=Path,required=True);p.add_argument('--purpose',choices=['bc','hproxy'],required=True)
-    p.add_argument('--out',type=Path,required=True);p.add_argument('--levels',type=int,nargs='+',default=list(range(1,9)))
+    p.add_argument('--out',type=Path,required=True);p.add_argument('--levels',type=int,nargs='+',default=None)
     p.add_argument('--episodes',type=int,default=50);p.add_argument('--seed',type=int,default=820000)
     p.add_argument('--mode',choices=['stochastic','greedy'],default='stochastic')
     p.add_argument('--converted-data',type=Path);p.add_argument('--source-data',type=Path)
     a=p.parse_args();model,identity=load_human(a.checkpoint,a.purpose)
-    if not set(a.levels)<=set(range(1,9)) or len(set(a.levels))!=len(a.levels):p.error('unique levels 1–8')
+    if a.levels is None:a.levels=[identity['level']]
+    if a.levels!=[identity['level']]:p.error('Evaluation must match the selected checkpoint layout')
     a.out.mkdir(parents=True,exist_ok=False);results=[];heldout=None
     if a.converted_data:
         from training.behavior_cloning.data import audit,materialize
-        from training.behavior_cloning.human_train import validate
+        from training.behavior_cloning.human_train import validate,subset_level
         rep,groups,provenance=audit(a.converted_data)
         if provenance['dataset_sha256']!=identity['dataset_sha256']:raise ValueError('Validation dataset hash mismatch')
         val=materialize(a.converted_data,a.purpose,'val',rep,groups)
-        heldout=validate(model,val,torch.device('cpu'),512)
+        heldout=validate(model,subset_level(val,identity['level']),torch.device('cpu'),512)
     base=human_baseline(a.source_data,a.purpose) if a.source_data else None
     for l in a.levels:
         m,rows=evaluate(model,l,a.episodes,a.seed+l*1000,a.mode,human_only=True)

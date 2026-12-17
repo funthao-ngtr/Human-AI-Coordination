@@ -11,7 +11,7 @@ def main():
     p.add_argument('--episodes',type=int,default=100);p.add_argument('--seed',type=int,default=810000);p.add_argument('--mode',choices=['stochastic','greedy'],default='stochastic')
     a=p.parse_args();model,d=load_ppo(a.checkpoint);cfg=d['config'];human=hid=None
     if (a.partner=='self')!=(a.human_checkpoint is None):p.error('human checkpoint required exactly for bc/hproxy')
-    if a.human_checkpoint:human,hid=load_human(a.human_checkpoint,a.partner)
+    if a.human_checkpoint:human,hid=load_human(a.human_checkpoint,a.partner,expected_level=cfg['level'])
     if a.partner=='hproxy' and d.get('partner') and d['partner']['dataset_sha256']!=hid['dataset_sha256']:raise ValueError('HProxy/BC dataset provenance differs')
     if cfg['profile']=='formal' and d['collector']['ticks']<cfg['budget']:raise ValueError('Formal evaluation requires final-budget checkpoint')
     a.out.mkdir(parents=True,exist_ok=False);results={}

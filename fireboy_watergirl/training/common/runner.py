@@ -38,7 +38,7 @@ def train(method,level,seed,profile,out,bc_path=None,resume=False,pause_after_up
     if allow_fixture and profile!='smoke':raise ValueError('A fixture is smoke-only')
     if (method=='ppo_bc')!=(bc_path is not None):raise ValueError('PPO-BC requires BC checkpoint; SP must not receive one')
     partner=partner_id=None
-    if bc_path is not None:partner,partner_id=load_human(bc_path,'bc',allow_fixture=allow_fixture)
+    if bc_path is not None:partner,partner_id=load_human(bc_path,'bc',allow_fixture=allow_fixture,expected_level=level)
     cid=hash_obj(dict(config=cfg,partner=partner_id,source_sha=prov['source_sha256'],torch=prov['torch'],numpy=prov['numpy']))
     out=Path(out)
     model=ActorCritic();opt=torch.optim.Adam(model.parameters(),lr=cfg['learning_rate'],eps=cfg['adam_eps'])

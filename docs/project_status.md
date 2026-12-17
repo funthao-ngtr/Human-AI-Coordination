@@ -37,3 +37,5 @@ Open evidence gaps: raw SP 5M logs; raw BC episodes; original 2019 exact environ
 [Report index](../overcooked/reports/README.md) is canonical entry point. 311 legacy files removed from main checkout only; [archive snapshot](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/564c9e59b0f2c7973462f22f9550010a1154630e/outdated_repo) and archive branch preserve all files. FWG pilot paths are consolidated under the four-phase index; old files remain accessible in the pre-cleanup commit.
 
 
+
+- Human Model plan updated (17/12/2026): one BC and five HProxy candidates per L1–L8, select by native task success (not shaped reward), evaluate selected models on separate seeds; enforce matching layout in PPO-BC and HProxy evaluation. Source syntax and offline filtering/ranking checked; new Torch/native execution and training pending. Prior smoke applies to historical source.

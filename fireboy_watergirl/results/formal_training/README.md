@@ -7,11 +7,15 @@ runs/
   smoke/
     self_play/continuous/...
     ppo_bc/resume/...
-  human/
-    bc/seed_0/best.pt
-    bc/selected.pt
-    hproxy/seed_0/best.pt
-    hproxy/selected.pt
+  human_models/
+    L01/
+      bc/seed_0/best.pt
+      bc/selected.pt
+      hproxy/seed_0/best.pt   # seeds 0–4
+      hproxy/selected.pt
+      evaluation/{bc,hproxy}/summary.json
+    L02/...                 # through L08
+    selection_summary.json
   pilot/
     self_play/L01/seed_0/
       config.json
