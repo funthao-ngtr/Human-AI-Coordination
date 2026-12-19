@@ -1,5 +1,7 @@
 # Fireboy & Watergirl
 
+**PPO Self-play · 19/12/2026** — [24 formal training runs and learning curves](results/formal_training/self_play/) · [Evaluation input manifest](results/formal_training/self_play/evaluation_inputs.csv). All eight levels and all three seeds are included. The runs used [f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl). The preparation and release notes below describe the earlier integration stage on this branch.
+
 Reusable game and environment code lives in game/, game_engine/, and environment/. Tests live in tests/. Method-transfer pilot experiments are organized in experiments/method_transfer/; official training and evaluation remain separate.
 
 ## Task 3
@@ -21,7 +23,7 @@ Offline verification is not native Gymnasium certification. Existing Task 1 and 
 - [Task 5.3 reward design and results](docs/method_transfer/reward_design.md)
 - [Kaggle verification and seed replication](experiments/method_transfer/04_integrated_final_pilot/verify_and_replicate.ipynb)
 
-The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. [Native parity and conversion PASS; H1N representative replication complete](experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). H1N stability varies by layout; formal training remains pending. Legacy Task 3 environment remains intact.
+The Final Pilot completed 8/8 layouts. H1N repeat 2 achieved stochastic success 100/96/100/0/14/0/0/100% (seed 0). New common TransferEnv and human data replay converter implemented. [Native parity and conversion PASS; H1N representative replication complete](experiments/method_transfer/04_integrated_final_pilot/results/verification/README.md). H1N stability varies by layout; formal training results are linked above. Legacy Task 3 environment remains intact.
 
 
 ## Task 5.4–5.7 — Integrated training preparation (17/12/2026)
@@ -37,7 +39,7 @@ Source prepared; offline NumPy checks, compilation, and [native PyTorch integrat
 
 Human Model design revised per user instruction: one BC (seed 0) and five HProxy candidates (seeds 0–4) per layout, selected by native task success with report seeds kept separate. All 48 candidate runs completed; 16 checkpoints selected. Offline artifact audit and native behavior diagnostics completed; common consistency verification remains pending. Updated routing requires matching human checkpoint layout. Repeat integration smoke for changed source before final approval.
 
-[PPO Self-play implementation locked for integration](docs/method_transfer/self_play_implementation.md) using completed H1N pilot/replication and historical native smoke; revised-source final common verification remains pending. Official training not started or approved.
+[PPO Self-play implementation locked for integration](docs/method_transfer/self_play_implementation.md) using completed H1N pilot/replication and historical native smoke; revised-source final common verification remains pending. See the separate training snapshot above for the completed SP runs.
 
 [Human Model behavior diagnostics](results/human_models/diagnostics/README.md) compare recorded human success, jump-command predictions and repeat-2 action alignment. [Kaggle diagnostic notebook](notebooks/formal_training/human_model_diagnostics.ipynb) runs native replay and matched greedy/stochastic evaluation without retraining or changing selected checkpoints.
 

@@ -1,5 +1,7 @@
 # Formal training outputs
 
+[**PPO Self-play · 24/24 runs**](self_play/) — L01–L08, seeds 0–2, 5M physics ticks per run. Includes training summaries, final self-play scores and [checkpoint identities for evaluation](self_play/evaluation_inputs.csv). Coordination evaluation is separate.
+
 Raw artifacts are generated outside Git by default in fireboy_watergirl/runs/ (ignored). Keep them separately for each phase, method, layout and seed:
 
 ```text
@@ -33,7 +35,7 @@ runs/
     ppo_bc/L01/seed_0/{hproxy,self}/...
 ```
 
-results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plots and source/checkpoint hashes, not raw model weights, private demonstrations or huge duplicate logs. Exploratory transfer-pilot evidence remains in experiments/method_transfer/ (four phases). [Native integration smoke results](integration_smoke/README.md) are reviewed smoke-only evidence; human-model, representative pilot and official results remain pending.
+results/formal_training/ is reserved for compact reviewed summary CSV/JSON, plots and source/checkpoint hashes, not raw model weights, private demonstrations or huge duplicate logs. Exploratory transfer-pilot evidence remains in experiments/method_transfer/ (four phases). [Native integration smoke results](integration_smoke/README.md) are reviewed smoke-only evidence.
 
 ## Artifact naming convention
 

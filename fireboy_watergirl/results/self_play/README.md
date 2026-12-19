@@ -1,3 +1,5 @@
-# Self-play results
+# PPO Self-play
 
-This directory is reserved for official FWG PPO Self-play outputs. No official results are claimed here. All exploratory method-transfer evidence is now under [experiments/method_transfer](../../experiments/method_transfer/). Raw archives and model weights remain excluded from Git by project policy.
+[Formal training · L01–L08, seeds 0–2](../formal_training/self_play/) contains all 24 runs, learning curves, final self-play scores and the fixed checkpoint manifest. Raw archives and model weights remain outside Git.
+
+[Method-transfer pilots](../../experiments/method_transfer/) are separate from this training cohort.
