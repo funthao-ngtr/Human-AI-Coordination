@@ -1,0 +1,130 @@
+formal_commit: f49d8165b5a573ac2238a05c74a251b62abaa8f2
+formal_source_sha256: 64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30
+interface_sha256: d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8
+legacy_interface_sha256: aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593
+dataset_sha256: daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab
+paths:
+  human: human_models_reselected/L{level:02d}/{kind}/selected.pt
+  formal: '{method}/L{level:02d}/seed_{seed}/checkpoints/final.pt'
+smoke:
+  self_play:
+    path: self_play_smoke/self_play/continuous/checkpoints/final.pt
+    sha256: 18ba41effa4e0428443b6b65115b000a588de20e6a2c90564d3a574ac38586e7
+  ppo_bc:
+    path: pilot/ppo_bc/L01/seed_0/checkpoints/final.pt
+    sha256: f5158c7ab3b20fe8084d172febb23cbe839c4766173885253bec280ac9255524
+pairings:
+  sp_hp:
+    first: self_play
+    second: hproxy
+    first_roles:
+    - fire
+    - water
+    primary: true
+  pbc_hp:
+    first: ppo_bc
+    second: hproxy
+    first_roles:
+    - fire
+    - water
+    primary: true
+  sp_sp:
+    first: self_play
+    second: self_play
+    first_roles:
+    - both
+    primary: false
+  pbc_bc:
+    first: ppo_bc
+    second: bc
+    first_roles:
+    - fire
+    - water
+    primary: false
+  hp_hp:
+    first: hproxy
+    second: hproxy
+    first_roles:
+    - both
+    primary: false
+human:
+  1:
+    bc:
+      seed: 0
+      file_sha256: 04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada
+      weight_sha256: 6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b
+      compatible_file_sha256: 2842e81b728ccf06856ce7aa639aac5e790fa9ab6afaca00f165df77b802d14e
+    hproxy:
+      seed: 0
+      file_sha256: 06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c
+      weight_sha256: 58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6
+  2:
+    bc:
+      seed: 0
+      file_sha256: 549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66
+      weight_sha256: d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a
+      compatible_file_sha256: 701f607a4d39234edd19989b5a8e7dddeafd8034cb1731db038f73509ce2653c
+    hproxy:
+      seed: 2
+      file_sha256: 9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63
+      weight_sha256: 28d1fd0d185fa285e198253b9905762c4b3e23d281ceeec3e68129dfdacafd1b
+  3:
+    bc:
+      seed: 0
+      file_sha256: 813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549
+      weight_sha256: 9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9
+      compatible_file_sha256: 16591a5f33b4a22b0ee2eae63a54e69162a5b6351aef4ad8415fc5462a2db5bf
+    hproxy:
+      seed: 3
+      file_sha256: c960ad19c3e55bc6fddcaa0f6127174cbb7a131ee3ffa8c54cb89a466139193d
+      weight_sha256: baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69
+  4:
+    bc:
+      seed: 0
+      file_sha256: 6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978
+      weight_sha256: 5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c
+      compatible_file_sha256: 5ff519962819eedba2c756e3ed8359b3ee02a4b272bbe802794fdac452cbd8ca
+    hproxy:
+      seed: 0
+      file_sha256: 21575eaca3d520202c676cfff2012b77dcbc17563ff85033cce7f99e74015fa9
+      weight_sha256: fbaa1512bede61232658b8fd60aaf483cfd422d5d77bd2fa9cffedab07ef7db6
+  5:
+    bc:
+      seed: 0
+      file_sha256: eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a
+      weight_sha256: 5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8
+      compatible_file_sha256: a775bac74133f105021222791181a8dccf6178a9893e84581204354694e42406
+    hproxy:
+      seed: 3
+      file_sha256: 3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437
+      weight_sha256: b00f2568bf12c9cb6bb6076fa76349ac7f204e0fae6c5dbfc73cdf79c2d8f2e6
+  6:
+    bc:
+      seed: 0
+      file_sha256: a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913
+      weight_sha256: df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca
+      compatible_file_sha256: 4515bfc3147698e669fad7b287710d9b696a5ba459d645175b869db77b527e4f
+    hproxy:
+      seed: 4
+      file_sha256: 0081174e1044e23ae195bcbf17120da679d744950aff701acae4827dafbbe5c2
+      weight_sha256: 507ff22261daa9b78a8a911f0b7f54d8b2b996f53c1b1e3d8fbe896e6e79b9a6
+  7:
+    bc:
+      seed: 0
+      file_sha256: d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f
+      weight_sha256: 76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa
+      compatible_file_sha256: 881144bbbd002917bc5290a43933a21e2064cc133a26a1565459a2aeb827ccc5
+    hproxy:
+      seed: 3
+      file_sha256: 38f1603b1552cf27e7761ab6a863695327c3e0883845363ef03e1c5b6aa2309c
+      weight_sha256: 176ba5c20839bc18c4c50f9a6c798d5bff85a42460b23ba8fa1cda292d786af2
+  8:
+    bc:
+      seed: 0
+      file_sha256: ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87
+      weight_sha256: d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a
+      compatible_file_sha256: 156f3be736e457a6d42132781db32602b18368bc7e9af6a835ebf6224b2b1115
+    hproxy:
+      seed: 4
+      file_sha256: 719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9
+      weight_sha256: 923d3ce58f5e80235e97aee299875e658d559a361709d3d77b4e4c52b92eb76b

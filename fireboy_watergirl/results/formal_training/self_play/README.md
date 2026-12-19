@@ -33,12 +33,10 @@ Mỗi mốc trên hình dùng 10 lượt kiểm tra, tách riêng với 100 lư�
 | [checkpoint_manifest.csv](checkpoint_manifest.csv) · [source_archives.csv](source_archives.csv) | SHA-256 của 288 checkpoint và 16 ZIP nguồn, kèm phiên bản môi trường chạy. |
 | [run_provenance.json](run_provenance.json) | Cấu hình chung, commit và SHA-256 từng tệp nguồn từ hồ sơ huấn luyện. |
 
-Đã đối chiếu log cập nhật, run ID, số mẫu PPO, SHA-256 checkpoint, digest trọng số cuối và số liệu từng lượt. Giữ nguyên trạng thái gốc `COMPLETE_REVIEW_REQUIRED`. Trọng số và log thô lưu ngoài Git. Kết quả này tách riêng với [pilot](../../../experiments/method_transfer/) và [thí nghiệm bổ sung L05](../../../supplementary_experiment/level_05/).
+Đã đối chiếu log cập nhật, run ID, số mẫu PPO, SHA-256 checkpoint, digest trọng số cuối và số liệu từng lượt. Giữ nguyên trạng thái gốc `COMPLETE_REVIEW_REQUIRED`. [Gói đầu vào](../../../coordination_evaluation/inputs/) chứa checkpoint cuối và log cập nhật. ZIP huấn luyện đầy đủ lưu ngoài Git. Kết quả này tách riêng với [pilot](../../../experiments/method_transfer/) và [thí nghiệm bổ sung L05](../../../supplementary_experiment/level_05/).
 
 ## Chuẩn bị đánh giá phối hợp
 
-1. Dùng [mã nguồn huấn luyện f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl) với xuống dòng LF. Bộ đánh giá kiểm tra hash của mã nguồn và cấu hình H1N. HEAD của nhánh lưu báo cáo khác commit này.
-2. Giải nén gói riêng `FWG_Eval_Inputs_SP_24_Human_16.zip` vào `fireboy_watergirl/` trong checkout riêng. Gói có 24 checkpoint SP, 8 BC, 8 HProxy đã chọn, bộ `coordination_evaluation` và hướng dẫn. Dùng `python coordination_evaluation/check_sp_inputs.py --root runs` để kiểm tra riêng các đầu vào này.
-3. Sau khi có đủ PPO-BC, thêm 24 run vào `runs/ppo_bc/Lxx/seed_n/`. Chạy `python coordination_evaluation/evaluate.py --profile formal --root runs --check` trước khi đánh giá toàn bộ.
+Dùng [notebook Kaggle](../../../coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) hoặc [hướng dẫn chạy từ main](../../../coordination_evaluation/). Notebook tự chuẩn bị môi trường từ 68 tệp nguồn khớp bản huấn luyện và kiểm tra 24 checkpoint SP, 8 BC, 8 HProxy. Chế độ formal cần thêm đủ 24 run PPO-BC.
 
 **Phạm vi số liệu.** [Bộ đo cuối train](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl/evaluation/native_eval.py) dùng chung một bộ sinh số cho cả loạt. Protocol phối hợp khởi tạo lại theo từng episode. Cần đo lại cả `sp_sp` trong cùng protocol với `sp_hp` và `pbc_hp`. Bảng trên chỉ phản ánh khả năng tự chơi cuối train. Chưa có kết quả phối hợp HProxy trong thư mục này.

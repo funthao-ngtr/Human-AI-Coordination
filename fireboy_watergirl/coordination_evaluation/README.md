@@ -1,0 +1,41 @@
+# Đánh giá phối hợp Fireboy & Watergirl
+
+[Notebook Kaggle](FWG_Evaluation_Kaggle.ipynb) · [Protocol](evaluation_protocol.md) · [Chỉ số](evaluation_metrics.md) · [Dữ liệu đầu vào và kết quả](evaluation_schema.md)
+
+## Chạy trên Kaggle
+
+Tải notebook, chọn **Import Notebook**, bật **Internet** rồi **Run All** với `MODE = "check"`. Không cần Add Input cho bước này. Notebook clone nhánh `main`, dựng bản chạy riêng, nạp model bằng PyTorch và xuất `FWG_coordination_check_*.zip` trong Kaggle Output. ZIP chứa biên bản kiểm tra và danh sách file. Bước này không train, không chạy episode và không tạo điểm đánh giá.
+
+| Đầu vào | Số lượng | Vị trí |
+|---|---:|---|
+| PPO Self-play | 24 | [L01–L08](inputs/), mỗi level 3 seed, giữ cả các seed 0% |
+| BC | 8 | Một model đã chọn cho mỗi level |
+| HProxy | 8 | Một model đánh giá cố định cho mỗi level |
+| PPO-BC | Chưa có trong gói | Cần 24 run để chạy ma trận formal |
+
+Mỗi tệp `inputs/Lxx.tar.xz` chứa ba bộ SP gồm `final.pt`, `config.json`, `status.json`, `logs/updates.jsonl` và hai file `selected.pt` cho BC, HProxy. [SHA256SUMS](inputs/SHA256SUMS) liệt kê 112 file. Các ZIP train đầy đủ, checkpoint trung gian và dữ liệu người chơi thô không nằm trong gói.
+
+## Chạy từ máy cá nhân
+
+Dùng Python 3.12 có PyTorch CPU, Gymnasium, NumPy, pygame và PyYAML. Xem [các phiên bản đã dùng khi kiểm thử](evaluation_validation_report.md). Ví dụ từ thư mục gốc sau khi clone `main` trên Linux hoặc WSL, chọn thư mục đích mới.
+
+```bash
+python fireboy_watergirl/coordination_evaluation/prepare.py --dest ../fwg-eval
+cd ../fwg-eval
+python coordination_evaluation/check_sp_inputs.py --root runs
+python coordination_evaluation/evaluate.py --profile formal --plan
+```
+
+[prepare.py](prepare.py) chỉ dùng thư viện chuẩn và không tải thêm tệp. Chương trình đối chiếu [danh sách mã nguồn huấn luyện](../results/formal_training/self_play/run_provenance.json) với 68 tệp, gồm 63 tệp chung và [5 bản gốc khác main](source_delta/) tại [f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl). Thư mục đích chỉ chứa các tệp nguồn trong danh sách, bộ đánh giá và đầu vào. Nếu hash sai hoặc thư mục đích đã tồn tại, chương trình dừng. Mã train trên main giữ nguyên.
+
+## Khi có đủ PPO-BC
+
+Trên Kaggle, đặt `PPO_BC_DIR` tới thư mục chứa `L01` đến `L08`, đổi `MODE` sang `"formal"` rồi chạy lại từ đầu. Trên máy cá nhân, đặt các run vào `runs/ppo_bc/Lxx/seed_n/` trong bản chạy đã dựng. Giữ `checkpoints/final.pt`, `logs/updates.jsonl` và `status.json` của từng run. Dùng đúng lịch và nguồn đã khóa trong protocol.
+
+```bash
+python coordination_evaluation/evaluate.py --profile formal --root runs --check
+python coordination_evaluation/evaluate.py --profile formal --root runs --out results/formal_01
+python coordination_evaluation/metrics_calculator.py results/formal_01
+```
+
+Ma trận mặc định có 176 ô × 100 lượt. Chỉ dùng kết quả khi có `COMPLETE.json` và kiểm tra log thành công. Notebook nén báo cáo và trajectory sau kiểm tra. [Kết quả tự chơi cuối train](../results/formal_training/self_play/) dùng cách khởi tạo RNG khác, nên cần đo lại cặp SP + SP theo protocol chung.

@@ -1,5 +1,7 @@
 # Fireboy & Watergirl
 
+**Đánh giá phối hợp** · [Notebook Kaggle](coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [Cách chạy từ main](coordination_evaluation/) · [24 SP, 8 BC và 8 HProxy](coordination_evaluation/inputs/). Chế độ mặc định kiểm tra đầu vào, không chạy rollout.
+
 **PPO Self-play · 19/12/2026** — [24 formal training runs and learning curves](results/formal_training/self_play/) · [Evaluation input manifest](results/formal_training/self_play/evaluation_inputs.csv). All eight levels and all three seeds are included. The runs used [f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl). The preparation and release notes below describe the earlier integration stage on this branch.
 
 Reusable game and environment code lives in game/, game_engine/, and environment/. Tests live in tests/. Method-transfer pilot experiments are organized in experiments/method_transfer/; official training and evaluation remain separate.
