@@ -93,7 +93,7 @@ python coordination_evaluation/evaluate.py --profile human_smoke --root runs --o
 python coordination_evaluation/evaluate.py --replay results/coordination_evaluation/smoke_01
 ```
 
-Bản dựng từ main đã có SP và các model người. Bổ sung các run PPO-BC dưới runs/ theo schema. Nếu chỉ đánh giá L1 seed 0, sao chép ba YAML sang một thư mục cấu hình riêng và đặt levels thành [1], train_seeds thành [0] trong formal. Thêm --config đường_dẫn_thư_mục cho từng lệnh. Có thể giữ riêng pairs bằng [sp_hp, pbc_hp] để chạy hai cặp chính. Dùng --check để xác nhận đầu vào mà không xem điểm cuối.
+Bản dựng mặc định từ main có đủ SP, PPO-BC và các model người trong runs/ theo schema. Nếu chỉ đánh giá L1 seed 0, sao chép ba YAML sang một thư mục cấu hình riêng và đặt levels thành [1], train_seeds thành [0] trong formal. Thêm --config đường_dẫn_thư_mục cho từng lệnh. Có thể giữ riêng pairs bằng [sp_hp, pbc_hp] để chạy hai cặp chính. Dùng --check để xác nhận đầu vào mà không xem điểm cuối.
 
 ```bash
 python coordination_evaluation/evaluate.py --profile formal --root runs --check

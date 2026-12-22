@@ -129,14 +129,31 @@ def human_model(path, kind, level, cfg):
                    interface_sha256=d['interface_sha256'], dataset_sha256=d['dataset_sha256'])
 
 
+# BC100 was trained with the float serialization of the three H1N potential
+# weights verified in check_config. Pin the full source tree for this variant.
+BC100_SOURCE = "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+
+
 def ppo_model(path, kind, level, seed, cfg, formal):
     digest = sha_file(path)
     if formal:
-        m,d = load_ppo(path)
-        require(path.name=='final.pt' and d['config']==load_config('formal',kind,level,seed), 'formal config')
+        expected = load_config('formal', kind, level, seed)
+        source = cfg['formal_source_sha256']
+        if kind == 'ppo_bc':
+            d = load(path)
+            require(d['kind'] == 'ppo', 'wrong checkpoint type')
+            if d['provenance']['source_sha256'] == BC100_SOURCE:
+                expected['interface_sha256'] = cfg['legacy_interface_sha256']
+                source = BC100_SOURCE
+            m = ActorCritic()
+            m.load_state_dict(d['model'], strict=True)
+            m.eval()
+        else:
+            m,d = load_ppo(path)
+        require(path.name=='final.pt' and d['config']==expected, 'formal config')
         pv = d['provenance']
         require(pv['commit']==cfg['formal_commit'] and
-                pv['source_sha256']==cfg['formal_source_sha256']==hash_obj(pv['files']), 'training source')
+                pv['source_sha256']==source==hash_obj(pv['files']), 'training source')
         require(d['run_id']==hash_obj(dict(config=d['config'],partner=d['partner'],
                 source_sha=pv['source_sha256'],torch=pv['torch'],numpy=pv['numpy'])), 'run identity')
         folder = path.parent.parent

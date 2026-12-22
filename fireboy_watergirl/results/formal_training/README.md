@@ -2,6 +2,8 @@
 
 [**PPO Self-play · 24/24 runs**](self_play/) — L01–L08, seeds 0–2, 5M physics ticks per run. Includes training summaries, final self-play scores and [checkpoint identities for evaluation](self_play/evaluation_inputs.csv). [Coordination evaluation](../../coordination_evaluation/) packages the selected inputs separately.
 
+[**PPO-BC · 24/24 runs**](ppo_bc/) — L01–L08, seeds 0–2, 5M physics ticks per run. Includes training summaries, final PPO-BC + BC scores and [checkpoint identities for evaluation](ppo_bc/evaluation_inputs.csv).
+
 Raw artifacts are generated outside Git by default in fireboy_watergirl/runs/ (ignored). Keep them separately for each phase, method, layout and seed:
 
 ```text

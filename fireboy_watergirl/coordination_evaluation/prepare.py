@@ -1,4 +1,4 @@
-"""Stage the pinned FWG runtime and 40 evaluated/selected policies from a single checkout."""
+"""Stage the pinned FWG runtime and 64 policies from a single checkout."""
 import argparse
 import csv
 import hashlib
@@ -49,28 +49,30 @@ def stage_runtime(root):
     print(f"Verified {len(files)} source files from {COMMIT}")
 
 
-def expected_paths(level):
+def expected_paths(level, method):
     names = {f"runs/human_models_reselected/L{level:02}/{kind}/selected.pt"
-             for kind in ("bc", "hproxy")}
+             for kind in ("bc", "hproxy")} if method == "self_play" else set()
     for seed in range(3):
-        names.update(f"runs/self_play/L{level:02}/seed_{seed}/{file}" for file in (
+        names.update(f"runs/{method}/L{level:02}/seed_{seed}/{file}" for file in (
             "checkpoints/final.pt", "logs/updates.jsonl", "config.json", "status.json"))
     return names
 
 
-def stage_inputs(root):
+def stage_inputs(root, method="self_play"):
     inputs = HERE / "inputs"
+    if method == "ppo_bc":
+        inputs = inputs / method
     lines = (inputs / "SHA256SUMS").read_text(encoding="ascii").splitlines()
     hashes = {name: sha for sha, name in (line.split("  ", 1) for line in lines)}
-    expected = set().union(*(expected_paths(i) for i in range(1, 9)))
+    expected = set().union(*(expected_paths(i, method) for i in range(1, 9)))
     if set(hashes) != expected or len(lines) != len(expected):
-        raise ValueError("Expected exactly 112 registered input files")
-    with (RESULTS / "evaluation_inputs.csv").open(encoding="utf-8", newline="") as f:
+        raise ValueError(f"Expected exactly {len(expected)} registered files for {method}")
+    with (RESULTS.parent / method / "evaluation_inputs.csv").open(encoding="utf-8", newline="") as f:
         finals = {"runs/" + row["path"]: row["sha256"] for row in csv.DictReader(f)}
     if finals != {k: v for k, v in hashes.items() if k.endswith("/final.pt")}:
-        raise ValueError("SP checkpoint selection differs from training records")
+        raise ValueError(f"{method} checkpoint selection differs from training records")
     for i in range(1, 9):
-        pending = expected_paths(i)
+        pending = expected_paths(i, method)
         with tarfile.open(inputs / f"L{i:02}.tar.xz", "r:xz") as archive:
             for item in archive:
                 if item.name not in pending or not item.isfile() or item.size > 16 * 1024**2:
@@ -80,10 +82,10 @@ def stage_inputs(root):
                     put(root, item.name, stream.read(), hashes[item.name])
         if pending:
             raise ValueError(f"Missing inputs for L{i:02}: {sorted(pending)}")
-    print("Verified 112 inputs including 24 SP, 8 BC and 8 HProxy checkpoints.")
+    print(f"Verified {len(expected)} input files including {len(finals)} {method} checkpoints.")
 
 
-def prepare(dest):
+def prepare(dest, sp_only=False):
     dest = dest.absolute()
     if dest.exists():
         raise FileExistsError(f"Choose a new directory. Already exists: {dest}")
@@ -92,6 +94,8 @@ def prepare(dest):
         root = Path(tmp) / "fwg"
         stage_runtime(root)
         stage_inputs(root)
+        if not sp_only:
+            stage_inputs(root, "ppo_bc")
         root.rename(dest)
     print(f"Ready in {dest}. No training or rollouts executed.")
 
@@ -99,4 +103,6 @@ def prepare(dest):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dest", type=Path, required=True)
-    prepare(parser.parse_args().dest)
+    parser.add_argument("--sp-only", action="store_true", help="Stage only SP and selected human models")
+    args = parser.parse_args()
+    prepare(args.dest, args.sp_only)

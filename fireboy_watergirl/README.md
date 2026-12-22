@@ -2,7 +2,9 @@
 
 [**Kết quả đánh giá PPO Self-play**](results/coordination_evaluation/self_play/) · 8.000 lượt trên 8 level. Tỷ lệ hoàn thành trung bình đạt 53,33% khi tự chơi và 9,38% khi ghép HProxy.
 
-**Đánh giá phối hợp** · [Notebook Kaggle](coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [Cách chạy từ main](coordination_evaluation/) · [24 SP, 8 BC và 8 HProxy](coordination_evaluation/inputs/). Chế độ mặc định kiểm tra đầu vào, không chạy rollout.
+**Đánh giá phối hợp** · [Notebook Kaggle](coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [Cách chạy từ main](coordination_evaluation/) · [24 SP, 8 BC, 8 HProxy](coordination_evaluation/inputs/) và [24 PPO-BC](coordination_evaluation/inputs/ppo_bc/). Chế độ mặc định kiểm tra đầu vào, không chạy rollout.
+
+**PPO-BC · 22/12/2026** — [24 run BC100 và đường học](results/formal_training/ppo_bc/) · [Danh sách checkpoint cuối](results/formal_training/ppo_bc/evaluation_inputs.csv). Khi chơi với BC cuối train, PPO-BC hoàn thành 855/4.800 lượt (17,81%).
 
 **PPO Self-play · 19/12/2026** — [24 formal training runs and learning curves](results/formal_training/self_play/) · [Evaluation input manifest](results/formal_training/self_play/evaluation_inputs.csv). All eight levels and all three seeds are included. The runs used [f49d816](https://github.com/funthao-ngtr/Human-AI-Coordination/tree/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl). The preparation and release notes below describe the earlier integration stage on this branch.
 
