@@ -1,0 +1,18 @@
+{
+  "episodes": 8000,
+  "frozen": true,
+  "sha256": {
+    "README.txt": "45c3df05da92dcab215953d5c1c6478e31aa9f765a36ff3129f8d0b7065cf49d",
+    "cells.csv": "f24c6eca4fc9eed4f01b8b7504f6bb6192c8a50790ced0db669b61c6f627e274",
+    "sp_comparison.csv": "41ecb6957160eaf645b80641ed9941d0548d03a88e59c8898cfb897af2dabd54",
+    "run_sp.py": "124a6414a3712e9d079eaa9540a8f0a40b1a49fcd10234b8636f061a058d2e79",
+    "success_by_partner.png": "ec1308bb813165a2374c4a0455a82dc6bdad7a8779492c3d29c8b10f6c52ee4d",
+    "by_seed.csv": "1a35727199a4cc68e55de2f88580541c9da073ef39f13cfdfba1c24ed12ff8c0",
+    "episodes.jsonl": "fcea5f2585a1d809601fd2c228d5412d2cb604f1d4431b57dd7d6daf95810f3a",
+    "by_level.csv": "b11c525eed765051cde042c5c7dc32d6359187784d670201e7f20c028e5e038c",
+    "manifest.json": "417e49e130be1f13358595f049e954411f59bf9bf45ab14cac9d2fe945cc6a6e",
+    "by_role.csv": "27fd1038e267351cbd3a22db5c01cba0281baa9de010f7e4d030d28ae589f013",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "macro.csv": "d6b219d4c9e968515c54615a21b84cfc6d618f01ed89369e7df1a746b0d45f87"
+  }
+}

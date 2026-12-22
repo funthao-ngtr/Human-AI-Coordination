@@ -35,8 +35,8 @@ Mỗi mốc trên hình dùng 10 lượt kiểm tra, tách riêng với 100 lư�
 
 Đã đối chiếu log cập nhật, run ID, số mẫu PPO, SHA-256 checkpoint, digest trọng số cuối và số liệu từng lượt. Giữ nguyên trạng thái gốc `COMPLETE_REVIEW_REQUIRED`. [Gói đầu vào](../../../coordination_evaluation/inputs/) chứa checkpoint cuối và log cập nhật. ZIP huấn luyện đầy đủ lưu ngoài Git. Kết quả này tách riêng với [pilot](../../../experiments/method_transfer/) và [thí nghiệm bổ sung L05](../../../supplementary_experiment/level_05/).
 
-## Chuẩn bị đánh giá phối hợp
+## Đánh giá phối hợp
 
 Dùng [notebook Kaggle](../../../coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) hoặc [hướng dẫn chạy từ main](../../../coordination_evaluation/). Notebook tự chuẩn bị môi trường từ 68 tệp nguồn khớp bản huấn luyện và kiểm tra 24 checkpoint SP, 8 BC, 8 HProxy. Chế độ formal cần thêm đủ 24 run PPO-BC.
 
-**Phạm vi số liệu.** [Bộ đo cuối train](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl/evaluation/native_eval.py) dùng chung một bộ sinh số cho cả loạt. Protocol phối hợp khởi tạo lại theo từng episode. Cần đo lại cả `sp_sp` trong cùng protocol với `sp_hp` và `pbc_hp`. Bảng trên chỉ phản ánh khả năng tự chơi cuối train. Chưa có kết quả phối hợp HProxy trong thư mục này.
+**Phạm vi số liệu.** [Bộ đo cuối train](https://github.com/funthao-ngtr/Human-AI-Coordination/blob/f49d8165b5a573ac2238a05c74a251b62abaa8f2/fireboy_watergirl/evaluation/native_eval.py) dùng chung một bộ sinh số cho cả loạt. Protocol phối hợp khởi tạo lại theo từng episode. Xem [kết quả đo lại SP + SP cùng với SP + HProxy và HProxy + HProxy](../../coordination_evaluation/self_play/). Bảng trên chỉ phản ánh khả năng tự chơi cuối train.

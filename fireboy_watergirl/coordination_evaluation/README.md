@@ -1,8 +1,10 @@
 # Đánh giá phối hợp Fireboy & Watergirl
 
+**Riêng PPO Self-play** · [Kết quả 8.000 lượt](../results/coordination_evaluation/self_play/) · [Notebook tái lập](FWG_SelfPlay_Evaluation_Kaggle.ipynb). Notebook riêng cho SP chạy cả ba cặp khi chọn Run All và không cần PPO-BC.
+
 [Notebook Kaggle](FWG_Evaluation_Kaggle.ipynb) · [Protocol](evaluation_protocol.md) · [Chỉ số](evaluation_metrics.md) · [Dữ liệu đầu vào và kết quả](evaluation_schema.md)
 
-## Chạy trên Kaggle
+## Kiểm tra đầu vào và chạy cả hai phương pháp trên Kaggle
 
 Tải notebook, chọn **Import Notebook**, bật **Internet** rồi **Run All** với `MODE = "check"`. Không cần Add Input cho bước này. Notebook clone nhánh `main`, dựng bản chạy riêng, nạp model bằng PyTorch và xuất `FWG_coordination_check_*.zip` trong Kaggle Output. ZIP chứa biên bản kiểm tra và danh sách file. Bước này không train, không chạy episode và không tạo điểm đánh giá.
 

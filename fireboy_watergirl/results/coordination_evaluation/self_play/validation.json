@@ -1,0 +1,23 @@
+{
+  "archive": "FWG_SP_8000_full.zip",
+  "archive_sha256": "61e024242bf0ef79950e88d2b958da5d3b0d6173579ec445e62808b0bbcff3c0",
+  "profile": "sp_only",
+  "repo_commit": "cfc5b691af0fd35fd2941eeab6ab7816f35731eb",
+  "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+  "cells": 80,
+  "episodes": 8000,
+  "physics_ticks": 14857510,
+  "checkpoints": 32,
+  "trace_count": 8000,
+  "verified": [
+    "zip_crc",
+    "source_complete_sha256",
+    "checkpoint_files_sha256",
+    "trace_sha256",
+    "episode_keys_role_assignments_seed_schedule",
+    "recomputed_metrics_tables",
+    "sp_comparison"
+  ],
+  "raw_traces_in_git": false,
+  "models_rerun": false
+}
