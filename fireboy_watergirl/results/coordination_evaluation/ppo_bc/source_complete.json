@@ -1,0 +1,19 @@
+{
+  "episodes": 9600,
+  "frozen": true,
+  "sha256": {
+    "README.txt": "39416de2b563a65d1cd77b6e7c205752cb1ef1aa88c488cdbb81b6f7c7c90fca",
+    "cells.csv": "15375754e6495de46079d9f3b592a0547c32fed73e185325f23d46a48963d1cf",
+    "comparison.csv": "6589a4f71189c6baa7c3ce3c0b690c4b4dba816fdf29adce886068402e9401ec",
+    "run_ppo_bc.py": "3e126116f93698f54779cad36a91620202d3d0356bfcd4bef46eab209af861bc",
+    "success_by_partner.png": "af62b3210b18d513f325877a2515f830a08e85c2631a829506f51b28d2a1cecb",
+    "by_seed.csv": "b3e51058d6e816438d631ba689845b70eabc0a109abebd6db4e7bb754018b0c7",
+    "comparison_sources.json": "6b0b9a8a7e39f05caea6ec145bb6a839ed9feffe6d775e62353bbe24665e6a9b",
+    "episodes.jsonl": "5ea603ca6cd094a16880494c717f9c194220ac2d2e981df0086ee57a6533270e",
+    "by_level.csv": "1ace2a5d96acda09079d76967a9df3fbfd84906322c30454888e54309a47b30d",
+    "manifest.json": "bb628a02782dfe308d97843848d1be0b79e8d11cbb2e437b8951095d05b3811e",
+    "by_role.csv": "39c3ffe0c0a3680f49c5a198a777776df10570da61fd624ac398cf792af61d3c",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "macro.csv": "1bdc4160bec38c91bb03049a07e5e49a3922819eccd5a3ff4370c62c1c4ce5a5"
+  }
+}

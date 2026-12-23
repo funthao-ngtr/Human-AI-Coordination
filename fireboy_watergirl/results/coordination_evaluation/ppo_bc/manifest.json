@@ -1,0 +1,3545 @@
+{
+  "schema": "fwg-eval-v1",
+  "profile": "ppo_bc_only",
+  "reference_profile": "formal",
+  "scope": [
+    "pbc_hp",
+    "pbc_bc"
+  ],
+  "levels": {
+    "interface": "fwg-h1n-664-r2-v1",
+    "environment": "environment.transfer_env.TransferEnv",
+    "physics_hz": 60,
+    "repeat": 2,
+    "horizon_ticks": 3600,
+    "lives": 1,
+    "start": "full_spawn",
+    "success": "both_at_own_exit_alive",
+    "death": "any_fatal_hazard",
+    "timeout": "horizon_without_terminal",
+    "stall_ticks": 300,
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "holdout": [
+      9,
+      10
+    ],
+    "levels": {
+      "1": {
+        "name": "Basic Navigation",
+        "split": "train",
+        "difficulty": "EASY",
+        "dependency": 0,
+        "mechanism": "independent",
+        "description": "V\u01b0\u1ee3t h\u1ed3 theo thu\u1ed9c t\u00ednh; hai nh\u00e2n v\u1eadt t\u1ef1 \u0111\u1ebfn \u0111\u00edch",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava"
+        ],
+        "targets": [],
+        "sha256": "9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d"
+      },
+      "2": {
+        "name": "Independent Routes",
+        "split": "train",
+        "difficulty": "EASY",
+        "dependency": 0,
+        "mechanism": "independent_routes",
+        "description": "Xu\u1ea5t ph\u00e1t \u0111\u1ed1i di\u1ec7n, d\u00f9ng b\u1eadc trung t\u00e2m \u0111\u1ec3 h\u1ed9i t\u1ee5",
+        "spawns": {
+          "fire": [
+            1030,
+            578
+          ],
+          "water": [
+            100,
+            578
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [],
+        "sha256": "739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97"
+      },
+      "3": {
+        "name": "Mirror Chambers",
+        "split": "train",
+        "difficulty": "NORMAL",
+        "dependency": 2,
+        "mechanism": "cross_assistance",
+        "description": "Fireboy m\u1edf c\u1eeda b\u00ean ph\u1ea3i cho Watergirl; Watergirl m\u1edf c\u1eeda b\u00ean tr\u00e1i cho Fireboy",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            1080,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:L6_LEFT_GATE",
+          "door:L6_RIGHT_GATE"
+        ],
+        "sha256": "aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e"
+      },
+      "4": {
+        "name": "Reservoir Split",
+        "split": "train",
+        "difficulty": "NORMAL",
+        "dependency": 2,
+        "mechanism": "complementary",
+        "description": "M\u1ed7i nh\u00e2n v\u1eadt k\u00edch ho\u1ea1t c\u1ea7n g\u1ea1t \u0111\u00fang m\u00e0u; c\u1eeda AND m\u1edf khi c\u1ea3 hai active",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [
+          "lava",
+          "water"
+        ],
+        "targets": [
+          "door:L8_GATE"
+        ],
+        "sha256": "670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab"
+      },
+      "5": {
+        "name": "Reference Temple I - Relay",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "reciprocal_relay",
+        "description": "Gi\u1eef n\u00fat tr\u01b0\u1edbc c\u1eeda, \u0111\u1ed1i t\u00e1c qua c\u1eeda gi\u1eef n\u00fat sau, r\u1ed3i ng\u01b0\u1eddi th\u1ee9 nh\u1ea5t qua",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:REF1_GATE"
+        ],
+        "sha256": "b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150"
+      },
+      "6": {
+        "name": "Loopback Temple",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "sequential_relay",
+        "description": "Leo nhi\u1ec1u t\u1ea7ng; relay \u1edf t\u1ea7ng gi\u1eefa; c\u1ea7n g\u1ea1t m\u1edf c\u1eeda cu\u1ed1i",
+        "spawns": {
+          "fire": [
+            90,
+            1093
+          ],
+          "water": [
+            145,
+            1093
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [
+          "door:L7_MID_GATE",
+          "door:L7_FINAL"
+        ],
+        "sha256": "2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb"
+      },
+      "7": {
+        "name": "Central Lift",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "lift_relay",
+        "description": "\u0110i\u1ec1u khi\u1ec3n thang n\u00e2ng v\u00e0 ti\u1ebfp c\u1eadn t\u1ea7ng tr\u00ean; relay qua c\u1eeda cu\u1ed1i",
+        "spawns": {
+          "fire": [
+            260,
+            1043
+          ],
+          "water": [
+            330,
+            1043
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava"
+        ],
+        "targets": [
+          "door:L11_TOP_GATE",
+          "lift:L11_ELEVATOR"
+        ],
+        "sha256": "b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf"
+      },
+      "8": {
+        "name": "Team Synchronization",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 4,
+        "mechanism": "synchronous",
+        "description": "Hai c\u1ea7n g\u1ea1t ri\u00eang m\u1edf c\u1eeda AND; hai nh\u00e2n v\u1eadt c\u00f9ng k\u00edch ho\u1ea1t team lever theo h\u01b0\u1edbng y\u00eau c\u1ea7u",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:L15_GATE2",
+          "door:L15_FINAL_GATE"
+        ],
+        "sha256": "a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877"
+      },
+      "9": {
+        "name": "Color Network",
+        "split": "test",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "sequential_transfer",
+        "description": "Hai c\u1ea7n g\u1ea1t m\u1edf hai c\u1eeda; relay \u1edf t\u1ea7ng tr\u00ean theo h\u01b0\u1edbng t\u1eeb ph\u1ea3i sang tr\u00e1i",
+        "spawns": {
+          "fire": [
+            90,
+            1143
+          ],
+          "water": [
+            145,
+            1143
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [
+          "door:L12_GREEN_GATE",
+          "door:L12_PURPLE_GATE",
+          "door:L12_ORANGE_GATE"
+        ],
+        "sha256": "bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608"
+      },
+      "10": {
+        "name": "Supreme Cross Temple",
+        "split": "test",
+        "difficulty": "SUPREME",
+        "dependency": 4,
+        "mechanism": "multi_stage_transfer",
+        "description": "C\u1eeda AND, thang n\u00e2ng, relay t\u1ea7ng tr\u00ean; hai \u0111\u00edch ri\u00eang",
+        "spawns": {
+          "fire": [
+            90,
+            1143
+          ],
+          "water": [
+            145,
+            1143
+          ]
+        },
+        "hazards": [
+          "lava",
+          "water",
+          "acid"
+        ],
+        "targets": [
+          "door:L14_CENTER_GATE",
+          "door:L14_TOP_GATE",
+          "lift:L14_ELEVATOR"
+        ],
+        "sha256": "4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af"
+      }
+    }
+  },
+  "pairings": {
+    "formal_commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+    "formal_source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+    "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+    "legacy_interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "paths": {
+      "human": "human_models_reselected/L{level:02d}/{kind}/selected.pt",
+      "formal": "{method}/L{level:02d}/seed_{seed}/checkpoints/final.pt"
+    },
+    "smoke": {
+      "self_play": {
+        "path": "self_play_smoke/self_play/continuous/checkpoints/final.pt",
+        "sha256": "18ba41effa4e0428443b6b65115b000a588de20e6a2c90564d3a574ac38586e7"
+      },
+      "ppo_bc": {
+        "path": "pilot/ppo_bc/L01/seed_0/checkpoints/final.pt",
+        "sha256": "f5158c7ab3b20fe8084d172febb23cbe839c4766173885253bec280ac9255524"
+      }
+    },
+    "pairings": {
+      "sp_hp": {
+        "first": "self_play",
+        "second": "hproxy",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": true
+      },
+      "pbc_hp": {
+        "first": "ppo_bc",
+        "second": "hproxy",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": true
+      },
+      "sp_sp": {
+        "first": "self_play",
+        "second": "self_play",
+        "first_roles": [
+          "both"
+        ],
+        "primary": false
+      },
+      "pbc_bc": {
+        "first": "ppo_bc",
+        "second": "bc",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": false
+      },
+      "hp_hp": {
+        "first": "hproxy",
+        "second": "hproxy",
+        "first_roles": [
+          "both"
+        ],
+        "primary": false
+      }
+    },
+    "human": {
+      "1": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+          "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+          "compatible_file_sha256": "2842e81b728ccf06856ce7aa639aac5e790fa9ab6afaca00f165df77b802d14e"
+        },
+        "hproxy": {
+          "seed": 0,
+          "file_sha256": "06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c",
+          "weight_sha256": "58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6"
+        }
+      },
+      "2": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+          "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+          "compatible_file_sha256": "701f607a4d39234edd19989b5a8e7dddeafd8034cb1731db038f73509ce2653c"
+        },
+        "hproxy": {
+          "seed": 2,
+          "file_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+          "weight_sha256": "28d1fd0d185fa285e198253b9905762c4b3e23d281ceeec3e68129dfdacafd1b"
+        }
+      },
+      "3": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+          "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+          "compatible_file_sha256": "16591a5f33b4a22b0ee2eae63a54e69162a5b6351aef4ad8415fc5462a2db5bf"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "c960ad19c3e55bc6fddcaa0f6127174cbb7a131ee3ffa8c54cb89a466139193d",
+          "weight_sha256": "baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69"
+        }
+      },
+      "4": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+          "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+          "compatible_file_sha256": "5ff519962819eedba2c756e3ed8359b3ee02a4b272bbe802794fdac452cbd8ca"
+        },
+        "hproxy": {
+          "seed": 0,
+          "file_sha256": "21575eaca3d520202c676cfff2012b77dcbc17563ff85033cce7f99e74015fa9",
+          "weight_sha256": "fbaa1512bede61232658b8fd60aaf483cfd422d5d77bd2fa9cffedab07ef7db6"
+        }
+      },
+      "5": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+          "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+          "compatible_file_sha256": "a775bac74133f105021222791181a8dccf6178a9893e84581204354694e42406"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+          "weight_sha256": "b00f2568bf12c9cb6bb6076fa76349ac7f204e0fae6c5dbfc73cdf79c2d8f2e6"
+        }
+      },
+      "6": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+          "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+          "compatible_file_sha256": "4515bfc3147698e669fad7b287710d9b696a5ba459d645175b869db77b527e4f"
+        },
+        "hproxy": {
+          "seed": 4,
+          "file_sha256": "0081174e1044e23ae195bcbf17120da679d744950aff701acae4827dafbbe5c2",
+          "weight_sha256": "507ff22261daa9b78a8a911f0b7f54d8b2b996f53c1b1e3d8fbe896e6e79b9a6"
+        }
+      },
+      "7": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+          "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+          "compatible_file_sha256": "881144bbbd002917bc5290a43933a21e2064cc133a26a1565459a2aeb827ccc5"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "38f1603b1552cf27e7761ab6a863695327c3e0883845363ef03e1c5b6aa2309c",
+          "weight_sha256": "176ba5c20839bc18c4c50f9a6c798d5bff85a42460b23ba8fa1cda292d786af2"
+        }
+      },
+      "8": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+          "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+          "compatible_file_sha256": "156f3be736e457a6d42132781db32602b18368bc7e9af6a835ebf6224b2b1115"
+        },
+        "hproxy": {
+          "seed": 4,
+          "file_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9",
+          "weight_sha256": "923d3ce58f5e80235e97aee299875e658d559a361709d3d77b4e4c52b92eb76b"
+        }
+      }
+    }
+  },
+  "seeds": {
+    "mode": "stochastic",
+    "rng": "reset_per_episode",
+    "formal": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "train_seeds": [
+        0,
+        1,
+        2
+      ],
+      "eval_base": 810000,
+      "episodes": 100,
+      "pairs": [
+        "sp_hp",
+        "pbc_hp",
+        "sp_sp",
+        "pbc_bc",
+        "hp_hp"
+      ],
+      "budget_ticks": 5000000
+    },
+    "smoke": {
+      "levels": [
+        1
+      ],
+      "train_seeds": [
+        0
+      ],
+      "eval_base": 930000,
+      "episodes": 3,
+      "pairs": [
+        "sp_hp",
+        "pbc_hp",
+        "sp_sp",
+        "pbc_bc",
+        "hp_hp"
+      ]
+    },
+    "human_smoke": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "train_seeds": [
+        0
+      ],
+      "eval_base": 940000,
+      "episodes": 2,
+      "pairs": [
+        "hp_hp"
+      ]
+    }
+  },
+  "cells": [
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L01/ppo_bc/s0",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/ppo_bc/s0"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L01/ppo_bc/s1",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/ppo_bc/s1"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L01/ppo_bc/s2",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/ppo_bc/s2"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L01/ppo_bc/s0",
+      "water_id": "L01/bc"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L01/bc",
+      "water_id": "L01/ppo_bc/s0"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L01/ppo_bc/s1",
+      "water_id": "L01/bc"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L01/bc",
+      "water_id": "L01/ppo_bc/s1"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L01/ppo_bc/s2",
+      "water_id": "L01/bc"
+    },
+    {
+      "level": 1,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L01/bc",
+      "water_id": "L01/ppo_bc/s2"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L02/ppo_bc/s0",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/ppo_bc/s0"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L02/ppo_bc/s1",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/ppo_bc/s1"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L02/ppo_bc/s2",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/ppo_bc/s2"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L02/ppo_bc/s0",
+      "water_id": "L02/bc"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L02/bc",
+      "water_id": "L02/ppo_bc/s0"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L02/ppo_bc/s1",
+      "water_id": "L02/bc"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L02/bc",
+      "water_id": "L02/ppo_bc/s1"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L02/ppo_bc/s2",
+      "water_id": "L02/bc"
+    },
+    {
+      "level": 2,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L02/bc",
+      "water_id": "L02/ppo_bc/s2"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L03/ppo_bc/s0",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/ppo_bc/s0"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L03/ppo_bc/s1",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/ppo_bc/s1"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L03/ppo_bc/s2",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/ppo_bc/s2"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L03/ppo_bc/s0",
+      "water_id": "L03/bc"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L03/bc",
+      "water_id": "L03/ppo_bc/s0"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L03/ppo_bc/s1",
+      "water_id": "L03/bc"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L03/bc",
+      "water_id": "L03/ppo_bc/s1"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L03/ppo_bc/s2",
+      "water_id": "L03/bc"
+    },
+    {
+      "level": 3,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L03/bc",
+      "water_id": "L03/ppo_bc/s2"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L04/ppo_bc/s0",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/ppo_bc/s0"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L04/ppo_bc/s1",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/ppo_bc/s1"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L04/ppo_bc/s2",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/ppo_bc/s2"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L04/ppo_bc/s0",
+      "water_id": "L04/bc"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L04/bc",
+      "water_id": "L04/ppo_bc/s0"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L04/ppo_bc/s1",
+      "water_id": "L04/bc"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L04/bc",
+      "water_id": "L04/ppo_bc/s1"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L04/ppo_bc/s2",
+      "water_id": "L04/bc"
+    },
+    {
+      "level": 4,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L04/bc",
+      "water_id": "L04/ppo_bc/s2"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L05/ppo_bc/s0",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/ppo_bc/s0"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L05/ppo_bc/s1",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/ppo_bc/s1"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L05/ppo_bc/s2",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/ppo_bc/s2"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L05/ppo_bc/s0",
+      "water_id": "L05/bc"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L05/bc",
+      "water_id": "L05/ppo_bc/s0"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L05/ppo_bc/s1",
+      "water_id": "L05/bc"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L05/bc",
+      "water_id": "L05/ppo_bc/s1"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L05/ppo_bc/s2",
+      "water_id": "L05/bc"
+    },
+    {
+      "level": 5,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L05/bc",
+      "water_id": "L05/ppo_bc/s2"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L06/ppo_bc/s0",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/ppo_bc/s0"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L06/ppo_bc/s1",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/ppo_bc/s1"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L06/ppo_bc/s2",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/ppo_bc/s2"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L06/ppo_bc/s0",
+      "water_id": "L06/bc"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L06/bc",
+      "water_id": "L06/ppo_bc/s0"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L06/ppo_bc/s1",
+      "water_id": "L06/bc"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L06/bc",
+      "water_id": "L06/ppo_bc/s1"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L06/ppo_bc/s2",
+      "water_id": "L06/bc"
+    },
+    {
+      "level": 6,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L06/bc",
+      "water_id": "L06/ppo_bc/s2"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L07/ppo_bc/s0",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/ppo_bc/s0"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L07/ppo_bc/s1",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/ppo_bc/s1"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L07/ppo_bc/s2",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/ppo_bc/s2"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L07/ppo_bc/s0",
+      "water_id": "L07/bc"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L07/bc",
+      "water_id": "L07/ppo_bc/s0"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L07/ppo_bc/s1",
+      "water_id": "L07/bc"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L07/bc",
+      "water_id": "L07/ppo_bc/s1"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L07/ppo_bc/s2",
+      "water_id": "L07/bc"
+    },
+    {
+      "level": 7,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L07/bc",
+      "water_id": "L07/ppo_bc/s2"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L08/ppo_bc/s0",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/ppo_bc/s0"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L08/ppo_bc/s1",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/ppo_bc/s1"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "hproxy",
+      "fire_id": "L08/ppo_bc/s2",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "ppo_bc",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/ppo_bc/s2"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L08/ppo_bc/s0",
+      "water_id": "L08/bc"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L08/bc",
+      "water_id": "L08/ppo_bc/s0"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L08/ppo_bc/s1",
+      "water_id": "L08/bc"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L08/bc",
+      "water_id": "L08/ppo_bc/s1"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "ppo_bc",
+      "water": "bc",
+      "fire_id": "L08/ppo_bc/s2",
+      "water_id": "L08/bc"
+    },
+    {
+      "level": 8,
+      "pair": "pbc_bc",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "bc",
+      "water": "ppo_bc",
+      "fire_id": "L08/bc",
+      "water_id": "L08/ppo_bc/s2"
+    }
+  ],
+  "eval_seeds": [
+    810000,
+    810001,
+    810002,
+    810003,
+    810004,
+    810005,
+    810006,
+    810007,
+    810008,
+    810009,
+    810010,
+    810011,
+    810012,
+    810013,
+    810014,
+    810015,
+    810016,
+    810017,
+    810018,
+    810019,
+    810020,
+    810021,
+    810022,
+    810023,
+    810024,
+    810025,
+    810026,
+    810027,
+    810028,
+    810029,
+    810030,
+    810031,
+    810032,
+    810033,
+    810034,
+    810035,
+    810036,
+    810037,
+    810038,
+    810039,
+    810040,
+    810041,
+    810042,
+    810043,
+    810044,
+    810045,
+    810046,
+    810047,
+    810048,
+    810049,
+    810050,
+    810051,
+    810052,
+    810053,
+    810054,
+    810055,
+    810056,
+    810057,
+    810058,
+    810059,
+    810060,
+    810061,
+    810062,
+    810063,
+    810064,
+    810065,
+    810066,
+    810067,
+    810068,
+    810069,
+    810070,
+    810071,
+    810072,
+    810073,
+    810074,
+    810075,
+    810076,
+    810077,
+    810078,
+    810079,
+    810080,
+    810081,
+    810082,
+    810083,
+    810084,
+    810085,
+    810086,
+    810087,
+    810088,
+    810089,
+    810090,
+    810091,
+    810092,
+    810093,
+    810094,
+    810095,
+    810096,
+    810097,
+    810098,
+    810099
+  ],
+  "models": {
+    "L01/ppo_bc/s0": {
+      "path": "ppo_bc/L01/seed_0/checkpoints/final.pt",
+      "file_sha256": "3d47b3a2d1f59bf669ee4cf90c2c9670dd84da715a68ab1919d372ca5e41bf4e",
+      "weight_sha256": "029bf19ac6c97b75f4501fccfd3daab2ccd73f71f8c3488a8260e77fce7d95a4",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 1,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000105,
+      "run_id": "f7ff3e30e2ebac4fb52f4e92a54b7b1cce70774afc3686a8c71dfd269180a575",
+      "partner": {
+        "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+        "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 1
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L01/hproxy": {
+      "path": "human_models_reselected/L01/hproxy/selected.pt",
+      "file_sha256": "06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c",
+      "weight_sha256": "58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L01/ppo_bc/s1": {
+      "path": "ppo_bc/L01/seed_1/checkpoints/final.pt",
+      "file_sha256": "d48fa8c5d80a3b23e1ebf036ec39cfa69fa8244ddeaae3ef2025d74d693e5d05",
+      "weight_sha256": "b6e1fc20f9745808ca8e904612747a46dbbeab3efee82fdd1358bc5d7fa5f701",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 1,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000104,
+      "run_id": "b867470aa0785893e39aa7bb06f0d803113af76d32b9d5e757a15f756d4bfb85",
+      "partner": {
+        "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+        "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 1
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L01/ppo_bc/s2": {
+      "path": "ppo_bc/L01/seed_2/checkpoints/final.pt",
+      "file_sha256": "a477d3ad5341f6129e05c6405ffaa6bfe52e2ed2b101dd83a4d321a9c936d46a",
+      "weight_sha256": "86e8796f028da14fe8a0e4badab7fdf66dbe2ed6912459fe2c30aff6a8f1e431",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 1,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000031,
+      "run_id": "fec910edfb4fb301af0ad58831572207955de3cd9e8a310a7891cc1ad880dc6f",
+      "partner": {
+        "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+        "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 1
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L01/bc": {
+      "path": "human_models_reselected/L01/bc/selected.pt",
+      "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+      "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L02/ppo_bc/s0": {
+      "path": "ppo_bc/L02/seed_0/checkpoints/final.pt",
+      "file_sha256": "c21145673cd94d44ea62b8375b0cb10ce3c66af4d33d5d252810a3ca3e2ceab1",
+      "weight_sha256": "4beb5c539853214a68029ddb3f152f5a97dc5570a03a15a11b906d460e932834",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 2,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000088,
+      "run_id": "e81ffe3e7e8a5922a255c15a20b135eb3b632d5aaaaa0c3dbdd3fd3f40de3843",
+      "partner": {
+        "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+        "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 2
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L02/hproxy": {
+      "path": "human_models_reselected/L02/hproxy/selected.pt",
+      "file_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+      "weight_sha256": "28d1fd0d185fa285e198253b9905762c4b3e23d281ceeec3e68129dfdacafd1b",
+      "selected_seed": 2,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L02/ppo_bc/s1": {
+      "path": "ppo_bc/L02/seed_1/checkpoints/final.pt",
+      "file_sha256": "376eecde1e80b2eea79a92e4283c778f066e3664c964198483b97a579e8882d5",
+      "weight_sha256": "754e10e6a5fb99c0b8b6e4c4430435202290d2c26f89691473920bdd62e47116",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 2,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000072,
+      "run_id": "7012f54ebd5445ead75de9718df46b7e4d264b7a98ce97af9e72f01814785c51",
+      "partner": {
+        "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+        "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 2
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L02/ppo_bc/s2": {
+      "path": "ppo_bc/L02/seed_2/checkpoints/final.pt",
+      "file_sha256": "80cc785a86994bc56ba20401f01229e53cd1b0ffb9ab576536983f2083bf9fd5",
+      "weight_sha256": "23f20db65e718f87f2dc97ebb3ffe55d3bd1b13f988a6ce36e968760a141aed8",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 2,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000021,
+      "run_id": "688ddcee4a772b8ac21843ecbaa105c544598cdcf5bc17dca46bdb81c29b2442",
+      "partner": {
+        "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+        "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 2
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L02/bc": {
+      "path": "human_models_reselected/L02/bc/selected.pt",
+      "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+      "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L03/ppo_bc/s0": {
+      "path": "ppo_bc/L03/seed_0/checkpoints/final.pt",
+      "file_sha256": "30c2a019c17f873804f780151493f7c474fba52140f3eb70bb4ce1814941cb5c",
+      "weight_sha256": "9dadb42fce6effe32e2ba916d6d1c0a51ace577120b23a65db506c4d1d8f764e",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 3,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000119,
+      "run_id": "dee78104ea65b2b32a81fff6d63fbed8e7ccd40580ed682db4e031ddf260ada5",
+      "partner": {
+        "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+        "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 3
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L03/hproxy": {
+      "path": "human_models_reselected/L03/hproxy/selected.pt",
+      "file_sha256": "c960ad19c3e55bc6fddcaa0f6127174cbb7a131ee3ffa8c54cb89a466139193d",
+      "weight_sha256": "baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L03/ppo_bc/s1": {
+      "path": "ppo_bc/L03/seed_1/checkpoints/final.pt",
+      "file_sha256": "a94a2995225a454e83cfeaf5da3dc1e16c6850b2031e846a568aeb70ad45d5b4",
+      "weight_sha256": "5dcf8724c29869824267cb6f80b8d608ff115d2b79dab1fa6fbe88627422d6c9",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 3,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000012,
+      "run_id": "00456eb79780c2dca91b50b7b1b3801de56b87511892a6363923d9d01c7904d7",
+      "partner": {
+        "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+        "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 3
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L03/ppo_bc/s2": {
+      "path": "ppo_bc/L03/seed_2/checkpoints/final.pt",
+      "file_sha256": "38e5107b963e1108eed09b9cec74738599362ec68a2fade0007d537235234554",
+      "weight_sha256": "97732da2f59f5fee906a0f3a3658087b5603e9dbaac4fc770fd08e2eb62460bd",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 3,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000104,
+      "run_id": "86878f9bbf42683d970d32fce2d597a988b63d339aa3a8749fbad035d456c061",
+      "partner": {
+        "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+        "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 3
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L03/bc": {
+      "path": "human_models_reselected/L03/bc/selected.pt",
+      "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+      "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L04/ppo_bc/s0": {
+      "path": "ppo_bc/L04/seed_0/checkpoints/final.pt",
+      "file_sha256": "508455e3f3caf1fd1d7282a8098396540f40d0c96d7373476c07b4b6cf3a5379",
+      "weight_sha256": "a2251eecb36ddc69d7492da94afcd909680fe4d798c6ea357e060829c8b7e45a",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 4,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000044,
+      "run_id": "7f22414d7db061ed91165b8e55647ff8de4b63e8d2060427b84fd5c3c6321f55",
+      "partner": {
+        "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+        "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 4
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L04/hproxy": {
+      "path": "human_models_reselected/L04/hproxy/selected.pt",
+      "file_sha256": "21575eaca3d520202c676cfff2012b77dcbc17563ff85033cce7f99e74015fa9",
+      "weight_sha256": "fbaa1512bede61232658b8fd60aaf483cfd422d5d77bd2fa9cffedab07ef7db6",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L04/ppo_bc/s1": {
+      "path": "ppo_bc/L04/seed_1/checkpoints/final.pt",
+      "file_sha256": "7017abf8fb7d6faa925597ddee2ec939eb78cc05370a1cbd1ad18d1130a1fbde",
+      "weight_sha256": "90cf344b42caa9c0707f20ab0523a15028a999766338520a44993f591415789b",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 4,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000082,
+      "run_id": "4f747efa6c0bf7d86552523f3bd49049505040d3302bf369feb359ced49ac03f",
+      "partner": {
+        "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+        "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 4
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L04/ppo_bc/s2": {
+      "path": "ppo_bc/L04/seed_2/checkpoints/final.pt",
+      "file_sha256": "1e8ad518ab1d38988b0caf249c042ec3027945b50a0b8911ee1355cb57d411bc",
+      "weight_sha256": "348bb55531737b757c97fb85ee6fca3f0369035262ac11eb3b118797288eb259",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 4,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000045,
+      "run_id": "25b5e82bfd36669039774b8382c34bb5f9b1dcc6cb13d5c575a7d844d37a5d55",
+      "partner": {
+        "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+        "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 4
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L04/bc": {
+      "path": "human_models_reselected/L04/bc/selected.pt",
+      "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+      "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L05/ppo_bc/s0": {
+      "path": "ppo_bc/L05/seed_0/checkpoints/final.pt",
+      "file_sha256": "32a32f771c2685f1892077271514d066d9385d50879db3176fb5ba0f9b6dd53e",
+      "weight_sha256": "b826482c68e9ae47448a43a2be4164a3d679d52ba820411617b04606a2be60be",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 5,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000105,
+      "run_id": "a3c394d9c475d36d0b958ca86b54ddae0784010fafdffe66436af4730f491379",
+      "partner": {
+        "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+        "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 5
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L05/hproxy": {
+      "path": "human_models_reselected/L05/hproxy/selected.pt",
+      "file_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+      "weight_sha256": "b00f2568bf12c9cb6bb6076fa76349ac7f204e0fae6c5dbfc73cdf79c2d8f2e6",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L05/ppo_bc/s1": {
+      "path": "ppo_bc/L05/seed_1/checkpoints/final.pt",
+      "file_sha256": "4ab3adc36cc993793e59ee357cf3b0128749690a97b60c4ebe5a03269b4e0293",
+      "weight_sha256": "725952f26776bed4aa85405f0f89f676b054ebc999a5ef96ec9b3cd0686e303b",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 5,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000117,
+      "run_id": "3a03a189becd9ac962c0b4173705b27f9ceac2b8ede0c3eddbbabcc4ba32205f",
+      "partner": {
+        "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+        "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 5
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L05/ppo_bc/s2": {
+      "path": "ppo_bc/L05/seed_2/checkpoints/final.pt",
+      "file_sha256": "ba06358fdd756f9647008fe598791368b0c6b4af12f2cec77527309146459621",
+      "weight_sha256": "f143f861ae2becf2c6cb08beb46f3e2e421a015232f56265727074a381cfaf4d",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 5,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000083,
+      "run_id": "d9467c73299a4fa9e04f5d70d89c8be422c096f913405587616ad3b9eeaea625",
+      "partner": {
+        "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+        "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 5
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L05/bc": {
+      "path": "human_models_reselected/L05/bc/selected.pt",
+      "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+      "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L06/ppo_bc/s0": {
+      "path": "ppo_bc/L06/seed_0/checkpoints/final.pt",
+      "file_sha256": "2a672cad92120c9650a20bc00ab90148070fc0dccc8298fc75aaf658b7dde65f",
+      "weight_sha256": "239762852e1293916c380c77495904030f47a3eb536c742dcc2470f70ba3b4c3",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 6,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000022,
+      "run_id": "87ac237863e045afb2f9a601b155d24f9f7a4c08b76628929a6eca45befd51dd",
+      "partner": {
+        "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+        "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 6
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L06/hproxy": {
+      "path": "human_models_reselected/L06/hproxy/selected.pt",
+      "file_sha256": "0081174e1044e23ae195bcbf17120da679d744950aff701acae4827dafbbe5c2",
+      "weight_sha256": "507ff22261daa9b78a8a911f0b7f54d8b2b996f53c1b1e3d8fbe896e6e79b9a6",
+      "selected_seed": 4,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L06/ppo_bc/s1": {
+      "path": "ppo_bc/L06/seed_1/checkpoints/final.pt",
+      "file_sha256": "5d6d2bfd9905e15ff8bcf437c89b7e8b5365a90457732062edb742c0e97ce055",
+      "weight_sha256": "4eb01b213b9afb0b722c7b0fa0e1954078996364e8eec19c0619c530139de797",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 6,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000015,
+      "run_id": "dbdf57baa0a74770e58fb1fb249a7b13244c25481b9f57e6b930575e4834a9df",
+      "partner": {
+        "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+        "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 6
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L06/ppo_bc/s2": {
+      "path": "ppo_bc/L06/seed_2/checkpoints/final.pt",
+      "file_sha256": "bac0adb5bc68edc51771f25bca3390d72744443237db3dd8ff7be77dfe58e453",
+      "weight_sha256": "5ee47091427d94ce22af83ffa8f39ebcee105139188163f5c10c288f2c2d425e",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 6,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000020,
+      "run_id": "ee92b4644b1ccbb8b0007701dfe414e22ee822c5380e9d2c027df03f61950a99",
+      "partner": {
+        "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+        "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 6
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L06/bc": {
+      "path": "human_models_reselected/L06/bc/selected.pt",
+      "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+      "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L07/ppo_bc/s0": {
+      "path": "ppo_bc/L07/seed_0/checkpoints/final.pt",
+      "file_sha256": "d0d97c5d59a670084d706b852ee315af4f97be94cc2fc49a3b7dd8bc4fc41d40",
+      "weight_sha256": "52ad68ca3f586bc923720277c779a97153c13980c6bdfc59b70d00fd21469be7",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 7,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000057,
+      "run_id": "217e6e0c41694fa63c7624e13f5d3e718b323c93eb9c3f6c77987026d10757c4",
+      "partner": {
+        "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+        "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 7
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L07/hproxy": {
+      "path": "human_models_reselected/L07/hproxy/selected.pt",
+      "file_sha256": "38f1603b1552cf27e7761ab6a863695327c3e0883845363ef03e1c5b6aa2309c",
+      "weight_sha256": "176ba5c20839bc18c4c50f9a6c798d5bff85a42460b23ba8fa1cda292d786af2",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L07/ppo_bc/s1": {
+      "path": "ppo_bc/L07/seed_1/checkpoints/final.pt",
+      "file_sha256": "69467afa0b83596d6cb24f2815dbb9f1417b590e089137adcd27714b47f87ecf",
+      "weight_sha256": "87c094263b023910642e61e2a02c882d9947da94282787b157a82b4c94aca97b",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 7,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000054,
+      "run_id": "a15af04218208ec539da03793dbca00379974f5b7ed51d23634827819b7f6dac",
+      "partner": {
+        "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+        "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 7
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L07/ppo_bc/s2": {
+      "path": "ppo_bc/L07/seed_2/checkpoints/final.pt",
+      "file_sha256": "a36e39bdb647ce2ca6870664bed2193d0c24f84d6dbeef2c5eb1c746febfd7b1",
+      "weight_sha256": "0003db769ee19fb832442f86cb5bd88f6313a5b7ec60f0eb9ad64e7affc150cb",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 7,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000052,
+      "run_id": "0a32610cdf4b3b7234ee9d9b4219f752173d731b346af1b56c6fcee5e40e75ae",
+      "partner": {
+        "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+        "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 7
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L07/bc": {
+      "path": "human_models_reselected/L07/bc/selected.pt",
+      "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+      "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L08/ppo_bc/s0": {
+      "path": "ppo_bc/L08/seed_0/checkpoints/final.pt",
+      "file_sha256": "73fc47b062f1821fb4f6ee553c268ccbe35ae3269d3b961cff25c25b337d1d0f",
+      "weight_sha256": "0ea4a46ad0b42ef117d962b9486195b3417c12859ad44165db24b7b927dfcbc5",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 8,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000042,
+      "run_id": "cfd5f1675676ba88de1ac98384d2be73d09a5fa0344ff47be30be34204fc3d96",
+      "partner": {
+        "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+        "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 8
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L08/hproxy": {
+      "path": "human_models_reselected/L08/hproxy/selected.pt",
+      "file_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9",
+      "weight_sha256": "923d3ce58f5e80235e97aee299875e658d559a361709d3d77b4e4c52b92eb76b",
+      "selected_seed": 4,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L08/ppo_bc/s1": {
+      "path": "ppo_bc/L08/seed_1/checkpoints/final.pt",
+      "file_sha256": "40cbb710f43583e4a76686a9071951ead48af015c80c2e775dd250fdd51fe34f",
+      "weight_sha256": "34f0c746f8147a421f9b15f8a2e3ca939982239e100b1178d1d0b764e21e816a",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 8,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000027,
+      "run_id": "29135d2dbc2c0534ea9168814c52d5f37ed9d98cb86bba6fdc17c963b04d85ee",
+      "partner": {
+        "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+        "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 8
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L08/ppo_bc/s2": {
+      "path": "ppo_bc/L08/seed_2/checkpoints/final.pt",
+      "file_sha256": "7806c48968f323fded6c38b99540f09b58c694399c3e67a69f02a872f28e63fb",
+      "weight_sha256": "0fb910573852dedcdad6bed8eae66538c7695c59e51376fce657315e02c34095",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "ppo_bc",
+        "profile": "formal",
+        "level": 8,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.75,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000051,
+      "run_id": "abed85877c7445eb7b85f310e18864fe2a37147640d64cfc97eed3d7fd2b1f57",
+      "partner": {
+        "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+        "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+        "purpose": "bc",
+        "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+        "fixture": false,
+        "selected_seed": 0,
+        "level": 8
+      },
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "eebdb0e362653a20cb06a9901406e17d4d5f511446ceaaa1f7dc35c0e4cf58f9"
+    },
+    "L08/bc": {
+      "path": "human_models_reselected/L08/bc/selected.pt",
+      "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+      "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    }
+  },
+  "source": {
+    "commit": null,
+    "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+    "files": {
+      "environment/__init__.py": "f9627f561c6416a7f40b63fcb879c6dba8c90952e19022dd6e7f9de2c6d1be81",
+      "environment/actions.py": "7766cb997019f36bf7fbac69587630c81e4ae9cb52db7c4da4e6d5b0f00632db",
+      "environment/env.py": "54260d52a752940b4185cfec27d19d811e21b650ac3839ab631aa3f3d59d202e",
+      "environment/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment/legacy/firewater_env.py": "4b2d03bc76059a30454f59dcb7ed3d7736f8befccc7b9247ace5251ba826f115",
+      "environment/legacy/observation.py": "454086f4a6e441907b5475c7ff0130347c6380375236570689ff396cb4dde035",
+      "environment/legacy/reward.py": "6a82d7194a00e58b3feba75a25cbc79bc8fdf99ee8203ee3452273ce028ab3af",
+      "environment/levels.py": "182fb1cf3dcc1570cde2735d5bc3da04214931d8277e30c1ed8f9be807dda373",
+      "environment/mechanics.py": "25b0e70fb53ebaf1405e74be9f815bce5fffad7f023f02c83f4dcec10d036d9e",
+      "environment/milestones.py": "f5767059224e12308d8ed09dc8653205193756fd0cb3160200f6ddc8f1eebcbe",
+      "environment/observations.py": "745834cf691b3323133309428ddb0d89d569867bb9697f09f71a8907b23c3cde",
+      "environment/rewards.py": "ad866997ec69f28c7c76fda626003dee47b6a9d89d35542c81dc6a69491e963f",
+      "environment/state.py": "010bba694badcd53a5199329b28714a5d433b8ade818b66d96d2b1a736d7a2e7",
+      "environment/transfer_env.py": "416abdfca4f142a6743d2d4acf8d2240e01526960ce4376321d42b7d4ec9a1aa",
+      "environment/transfer_features.py": "cfbe8263c36b7ef093eb83393dc15b5c1a0d359a1586dfdd5f615f37c6c4f470",
+      "environment/transfer_reward.py": "34d073bf25878ee3227ef023cca6bddde7f537179311caba8a0f17d797be8a0f",
+      "training/__init__.py": "0974c9f26b242239bcb36080bca1e4cba02585328f2e4bfb248c73a062808933",
+      "training/behavior_cloning/__init__.py": "4d33ad2c8de34b410d02334b3b3032e764575cba86ddc01b8be18a7f9e2fe9f5",
+      "training/behavior_cloning/convert_h1n_dataset.py": "144addb1ce776cc07b441ec39dbab55175190ccbf31b0ded628a27e857a467aa",
+      "training/behavior_cloning/data.py": "3149807400da090b452da5b6f6f5285b5375a39a8bc0393a629d903fb493ffae",
+      "training/behavior_cloning/event_data.py": "3d1e8bd111bcc8ffcc4181803d59d765f45057d600ebd6d62a57d4dbc9142b0e",
+      "training/behavior_cloning/h1n_dataset.py": "969d7133783649f8d18e7b57b717f3c3a73cec9ca7e8da3040280a2a7bc796d7",
+      "training/behavior_cloning/human_train.py": "c23ebfa9cb9df30bfbe08027cb30754455a6887d46b26c9c343f20b8249f7b11",
+      "training/behavior_cloning/train_event_aware.py": "b5543609608f98ebc5fe16a81ae6eb7ee3938d1b3e8885ec1ed725c4926c7e92",
+      "training/behavior_cloning/trajectory_interface.py": "25bb23f91a5e97adf89a791c00d98c73e08f77c7d976204a8d1634b12e325d99",
+      "training/common/__init__.py": "92b898a61f4622feb655407609e6086210d0e207c2af4488a228a5c8df0458ca",
+      "training/common/checkpoint.py": "04d27deaef9d43472d081a037eb75c75bc0896b73389b57eaefb80cc682e86ba",
+      "training/common/contract.py": "ce32e1fd4461f90248470e42ff8fcb6c175befd04a1fe7c98d0550e61cc59f8f",
+      "training/common/gae.py": "c38b0c6608e51d9b2fabe1241c55b99af29cf080e2eef5401e338f57ee2486d2",
+      "training/common/logging.py": "3a78166a0093edd02968b735d39d220b027707f0407cad2ef00fdfe40d32173a",
+      "training/common/models.py": "0793320d7ec2a7d8b5e8a94a9b88837939b8f909a147d9a2e07d9851086df5d6",
+      "training/common/partners.py": "46ec9303f01fc3d9549cc15129624a7e645796abbb6d9b9c68c1796afd7876aa",
+      "training/common/ppo.py": "697b6877e0fd8f5c6efd1d88505d641955cc154c8cff04ba7f012917858b51c1",
+      "training/common/rollout.py": "8b1cbd650d19faf538d5dafd93022e1ca84f695cd4b7728a493e02274cf4b65e",
+      "training/common/runner.py": "328b15a5e55314f41b867303a702276c6a071a71f97227a60f922ecea9764b6d",
+      "training/train_bc.py": "b5726e1e5553d967e70bcd4e3b1f1ef80d65e7e80ef61e8d06829c6a04b1c426",
+      "training/train_hproxy.py": "2f1f4dbd52e2ab2d36a9c16bc853d406defd4e229803ce2fba3e1d9195fca713",
+      "training/train_ppo_bc.py": "0ba9453900567d16d7ea4c001e46ececd1bb7a2f9ae91bc1a1968985712082e5",
+      "training/train_selfplay.py": "2964e02b9f2568666a6bede473b564d8f872cacb09dee686c909b475d304f594",
+      "evaluation/__init__.py": "3f8c4888625747902fce8c0da588f392d2367a8bb8f3346f9d3129cff93a13fc",
+      "evaluation/evaluate_human.py": "6f62ce4c094689b39b2f96d1d118d9f480360998480aed75f047139871ada0f9",
+      "evaluation/evaluate_ppo.py": "e7b494ec37a0234201a6eb3fac9e7af517c018a29d5241f979ffc304c543d170",
+      "evaluation/native_eval.py": "8fc37abbff1cbe7f71568aac1fa97b91cf74b8d0505ef5997e387bc0fd4837be",
+      "configs/formal_training/common.json": "1807de959fc3e623258461239d4b74b56380c68dc5b80980aa0f670d85b7745f",
+      "configs/formal_training/human_baseline.json": "664dd2e88cc82f3e21fe1347f9547395e84abcead92e0689e6597b3814e40927",
+      "configs/formal_training/human_event_aware.json": "c77c28b268743f4808c546bef92425ba42e6ca07f0a644c05c6c87a146ad2662",
+      "configs/method_transfer/h1n_locked.json": "01189b8ef862a215f7c399e175e08f1c6ad75d81de1747ea6f08f7c136a71f24",
+      "game_engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "game_engine/level.py": "446a8b9d926e1a60f95183069a6440991d2d8ca6c58f98c82857d095ab568eb7",
+      "game_engine/main.py": "c06f559ad83728883fbf21a361a41895bef45ad545d71f7b6e734f1f0b907e16",
+      "game_engine/objects.py": "0d7daca00b721e80d9be32bfb492171c330ef5429711074e3bb53f54207fae95",
+      "game_engine/player.py": "5ce88bfbc7aaea84bcbb4ee7e9a62ad16ff15dfce4237d2a4c325d3171712fd5",
+      "game/levels/level_01.json": "9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d",
+      "game/levels/level_02.json": "739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97",
+      "game/levels/level_03.json": "aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e",
+      "game/levels/level_04.json": "670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab",
+      "game/levels/level_05.json": "b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150",
+      "game/levels/level_06.json": "2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb",
+      "game/levels/level_07.json": "b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf",
+      "game/levels/level_08.json": "a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877",
+      "game/levels/level_09.json": "bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608",
+      "game/levels/level_10.json": "4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af",
+      "game/levels/level_usage_config.yaml": "febc66fd5bebd8397a151472c58e55c88a2de6d2c52f242a77344473111a2815",
+      "game/levels/replay_validation.py": "0988fb8f78c997766ec33d9b9fffb53ec515d1e9c937f8b659c5b3a9e8a54cbd",
+      "game/levels/validation_runs.json": "6bf99d4081f6ba60f84552842635da36b5eac068d92df8b73892380f3ce5a02d",
+      "game/rewards/reward_config.yaml": "ebfcf7deff92b5f0bc549722298101ebba1e13fe95bfb2d0f808aa3460144e6a",
+      "game/rewards/rewards.py": "9f5ce41fb30e6bf2af015d282599c286302b6436986e5ee5cb72168737d11d50",
+      "game/rewards/test_reward.py": "fc70af56ea7a4b02a3818f679caf90aa458e06d06f5f60040bf04c8b530e870f"
+    },
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3"
+  },
+  "python": "3.13.16",
+  "gymnasium": "1.4.0",
+  "pygame": "2.6.1",
+  "yaml": "6.0.3",
+  "repo_commit": "97fea543ca88db4fe8b75eb1a3718ac4b423622c",
+  "evaluator": {
+    "evaluate.py": "57e3e2f17c165c7598365e34713f48ebd2c40fb9f97a0f0fc6ecf07ca68f93f0",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "run_ppo_bc.py": "3e126116f93698f54779cad36a91620202d3d0356bfcd4bef46eab209af861bc"
+  }
+}

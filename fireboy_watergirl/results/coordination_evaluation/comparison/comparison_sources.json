@@ -1,0 +1,20 @@
+{
+  "repo_commit": "97fea543ca88db4fe8b75eb1a3718ac4b423622c",
+  "sp_episodes": 8000,
+  "ppo_bc_episodes": 9600,
+  "sp_source": "fireboy_watergirl/results/coordination_evaluation/self_play",
+  "sp_episodes_sha256": "fcea5f2585a1d809601fd2c228d5412d2cb604f1d4431b57dd7d6daf95810f3a",
+  "files": {
+    "cells.csv": "662d518543ae0b46104600f36053a62a7f3edfa980ffd363bc435ec4bda38679",
+    "sp_manifest.json": "417e49e130be1f13358595f049e954411f59bf9bf45ab14cac9d2fe945cc6a6e",
+    "contrast.csv": "8eb75138776ad9cdc17d2895742e339b3b959da778695db55892b4ab1fbdf6a1",
+    "sp_episodes.jsonl.gz": "d6aa756524f99c307de992a543ab343c97f786a8c07a453f1b6f3e9f577fa2c6",
+    "sp_source_complete.json": "0918a3c8bf4bf085a07ca34766ea57f4231933e45a57aa54322414d698d02cc8",
+    "by_seed.csv": "3336562cef081b6f9b72e1144d8f7225866692797c8e720bfb80503de6f9204a",
+    "paired.csv": "de130dc04dab297ec9beb2aadbedc4f178af39329a4c1a3708aba9e1b7e47039",
+    "role_gap.csv": "a3ca1bd6275e812e00d095841bfb98fec92991eeff705981629cbacc03510057",
+    "by_level.csv": "20d06bca59b2e87945b7674cd5a5089890fe65d4fc4bc2a9c394fe4ad669869e",
+    "by_role.csv": "c6c1af8106c612be0a19a5e33ce58c2e193a18bc4a1a82c8f0c806fc760cf957",
+    "macro.csv": "49d323b5137dc05913631a361981faef522c48ec8d3ca266dfbd173068610e09"
+  }
+}

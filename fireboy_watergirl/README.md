@@ -1,5 +1,7 @@
 # Fireboy & Watergirl
 
+[**So sánh PPO-BC và PPO Self-play**](results/coordination_evaluation/comparison/) · Trên 8 level với cùng HProxy, PPO-BC hoàn thành **17,73%** và Self-play hoàn thành **9,38%** số lượt. [Kết quả PPO-BC](results/coordination_evaluation/ppo_bc/) · [Notebook Kaggle](coordination_evaluation/FWG_PPOBC_Evaluation_Kaggle.ipynb).
+
 [**Kết quả đánh giá PPO Self-play**](results/coordination_evaluation/self_play/) · 8.000 lượt trên 8 level. Tỷ lệ hoàn thành trung bình đạt 53,33% khi tự chơi và 9,38% khi ghép HProxy.
 
 **Đánh giá phối hợp** · [Notebook Kaggle](coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [Cách chạy từ main](coordination_evaluation/) · [24 SP, 8 BC, 8 HProxy](coordination_evaluation/inputs/) và [24 PPO-BC](coordination_evaluation/inputs/ppo_bc/). Chế độ mặc định kiểm tra đầu vào, không chạy rollout.

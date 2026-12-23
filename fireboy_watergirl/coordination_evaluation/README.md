@@ -1,5 +1,7 @@
 # Đánh giá phối hợp Fireboy & Watergirl
 
+**PPO-BC** · [Kết quả 9.600 lượt](../results/coordination_evaluation/ppo_bc/) · [So sánh hai phương pháp trên 17.600 lượt](../results/coordination_evaluation/comparison/) · [Notebook tái lập](FWG_PPOBC_Evaluation_Kaggle.ipynb). Bật Internet và chọn Run All để chạy 9.600 lượt PPO-BC. Notebook đọc lại 8.000 lượt đã lưu của Self-play và HProxy.
+
 **Riêng PPO Self-play** · [Kết quả 8.000 lượt](../results/coordination_evaluation/self_play/) · [Notebook tái lập](FWG_SelfPlay_Evaluation_Kaggle.ipynb). Notebook riêng cho SP chạy cả ba cặp khi chọn Run All và không cần PPO-BC.
 
 [Notebook Kaggle](FWG_Evaluation_Kaggle.ipynb) · [Protocol](evaluation_protocol.md) · [Chỉ số](evaluation_metrics.md) · [Dữ liệu đầu vào và kết quả](evaluation_schema.md)
