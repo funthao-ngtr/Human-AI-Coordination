@@ -1,0 +1,17 @@
+﻿level,purpose,seed,selected_report_success_rate,selected_report_death_rate,selected_report_timeout_rate,selected_report_takeoffs,selected_report_episodes
+1,bc,0,0.04,0.96,0,37,50
+1,hproxy,0,0.02,0.98,0,46,50
+2,bc,0,0,1,0,80,50
+2,hproxy,2,0,1,0,133,50
+3,bc,0,0.88,0,0.12,27,50
+3,hproxy,3,0.9,0,0.1,82,50
+4,bc,0,0.04,0.96,0,36,50
+4,hproxy,0,0,1,0,15,50
+5,bc,0,0.48,0,0.52,578,50
+5,hproxy,3,0.9,0,0.1,323,50
+6,bc,0,0,0.18,0.82,1288,50
+6,hproxy,4,0,0.18,0.82,877,50
+7,bc,0,0,0.02,0.98,580,50
+7,hproxy,3,0,0,1,383,50
+8,bc,0,0.4,0,0.6,380,50
+8,hproxy,4,0.32,0,0.68,433,50
