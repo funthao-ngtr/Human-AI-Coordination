@@ -1,0 +1,160 @@
+{
+  "world": {
+    "width": 1200,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [
+    [
+      435,
+      520,
+      90,
+      14
+    ],
+    [
+      675,
+      520,
+      90,
+      14
+    ],
+    [
+      550,
+      420,
+      100,
+      14
+    ]
+  ],
+  "hazards": [
+    {
+      "rect": [
+        330,
+        608,
+        80,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        790,
+        608,
+        80,
+        12
+      ],
+      "type": "lava"
+    },
+    {
+      "rect": [
+        550,
+        608,
+        85,
+        12
+      ],
+      "type": "acid"
+    }
+  ],
+  "buttons": [],
+  "levers": [],
+  "doors": [],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        365,
+        480,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        825,
+        480,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        591,
+        362,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        471,
+        462,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        711,
+        462,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        605,
+        342,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        550,
+        342,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 2,
+  "original_map_id": 3,
+  "name": "Independent Routes",
+  "difficulty": "EASY",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      1030,
+      578
+    ],
+    "water": [
+      100,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Xuất phát đối diện, dùng bậc trung tâm để hội tụ",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {}
+}

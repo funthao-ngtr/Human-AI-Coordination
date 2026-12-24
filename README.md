@@ -12,6 +12,7 @@
 | Stability và kết luận tái hiện | [Task 5](overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md) |
 | **Chuyển giao PPO từ Overcooked sang FWG** | [Báo cáo so sánh](docs/method_transfer/method_transfer_evaluation_report.md) · [Notebook](docs/method_transfer/cross_environment_analysis.ipynb) · [Thí nghiệm đối chứng](docs/method_transfer/ablation_results/) · [Dữ liệu và hướng dẫn](docs/method_transfer/) |
 | **FWG · Hiệu quả và phối hợp** | [Báo cáo hiệu quả và phối hợp](fireboy_watergirl/results/performance_analysis/performance_evaluation_report.md) · [Notebook, bảng và biểu đồ](fireboy_watergirl/results/performance_analysis/) |
+| **FWG · Phân tích thất bại** | [Báo cáo](fireboy_watergirl/results/failure_analysis/failure_case_analysis_report.md) · [Notebook](fireboy_watergirl/results/failure_analysis/failure_analysis.ipynb) · [39 trajectory](fireboy_watergirl/results/failure_analysis/failure_case_replays/) · [Dữ liệu và hướng dẫn](fireboy_watergirl/results/failure_analysis/) |
 | FWG · Đánh giá phối hợp | [Notebook Kaggle](fireboy_watergirl/coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [40 checkpoint và hướng dẫn](fireboy_watergirl/coordination_evaluation/) |
 | Fireboy & Watergirl | [Project README](fireboy_watergirl/README.md) · [4-phase pilot experiments](fireboy_watergirl/experiments/method_transfer/README.md) |
 | Roadmap, status, evaluation protocol | [Roadmap](docs/project_roadmap.md) · [Status](docs/project_status.md) · [Protocol](docs/evaluation_protocol.md) |

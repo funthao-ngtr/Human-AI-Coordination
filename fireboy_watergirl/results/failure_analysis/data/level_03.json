@@ -1,0 +1,150 @@
+{
+  "world": {
+    "width": 1200,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [],
+  "hazards": [],
+  "buttons": [],
+  "levers": [
+    {
+      "id": "L6_LEFT",
+      "rect": [
+        230,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "fire",
+      "targets": [
+        "L6_RIGHT_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "red",
+      "direction": -1
+    },
+    {
+      "id": "L6_RIGHT",
+      "rect": [
+        925,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "water",
+      "targets": [
+        "L6_LEFT_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": -1,
+      "color": "blue",
+      "direction": 1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L6_LEFT_GATE",
+      "rect": [
+        400,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "blue"
+    },
+    {
+      "id": "L6_RIGHT_GATE",
+      "rect": [
+        770,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "red"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        300,
+        570,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        880,
+        570,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        510,
+        542,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        650,
+        542,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 3,
+  "original_map_id": 6,
+  "name": "Mirror Chambers",
+  "difficulty": "NORMAL",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      80,
+      578
+    ],
+    "water": [
+      1080,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Fireboy mở cửa bên phải cho Watergirl; Watergirl mở cửa bên trái cho Fireboy",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L6_LEFT_GATE": "any",
+    "L6_RIGHT_GATE": "any"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "world": {
+    "width": 1200,
+    "height": 700,
+    "ground_y": 620
+  },
+  "platforms": [],
+  "hazards": [
+    {
+      "rect": [
+        260,
+        608,
+        85,
+        12
+      ],
+      "type": "lava"
+    },
+    {
+      "rect": [
+        490,
+        608,
+        85,
+        12
+      ],
+      "type": "water"
+    }
+  ],
+  "buttons": [],
+  "levers": [
+    {
+      "id": "L8_FIRE",
+      "rect": [
+        300,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "fire",
+      "targets": [
+        "L8_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "red",
+      "direction": -1
+    },
+    {
+      "id": "L8_WATER",
+      "rect": [
+        530,
+        610,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "water",
+      "targets": [
+        "L8_GATE"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "blue",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L8_GATE",
+      "rect": [
+        820,
+        460,
+        30,
+        160
+      ],
+      "open_fraction": 0.0,
+      "full_height": 160,
+      "speed": 12,
+      "color": "cyan"
+    }
+  ],
+  "elevators": [],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        295,
+        480,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        525,
+        480,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        1000,
+        542,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1090,
+        542,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {
+    "L8_GATE": "all"
+  },
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 4,
+  "original_map_id": 8,
+  "name": "Reservoir Split",
+  "difficulty": "NORMAL",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      80,
+      578
+    ],
+    "water": [
+      140,
+      578
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Mỗi nhân vật kích hoạt cần gạt đúng màu; cửa AND mở khi cả hai active",
+  "display": {
+    "crop_top": 175,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L8_GATE": "all"
+  }
+}

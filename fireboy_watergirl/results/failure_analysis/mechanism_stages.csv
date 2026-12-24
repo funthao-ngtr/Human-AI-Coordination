@@ -1,0 +1,11 @@
+﻿level,pair,n,and_open,both_visited,jointly_present,team_on,wins,lift_top,contact_top,both_contact_top,support
+8,hp_hp,100,94,93,90,48,34,,,,
+8,pbc_bc,600,600,0,0,0,0,,,,
+8,pbc_hp,600,587,0,0,0,0,,,,
+8,sp_hp,600,588,585,10,10,6,,,,
+8,sp_sp,300,300,300,300,300,300,,,,
+7,hp_hp,100,,,,,0,100,12,2,11
+7,pbc_bc,600,,,,,0,590,8,0,3
+7,pbc_hp,600,,,,,0,596,6,0,2
+7,sp_hp,600,,,,,0,593,3,0,0
+7,sp_sp,300,,,,,0,286,6,0,0

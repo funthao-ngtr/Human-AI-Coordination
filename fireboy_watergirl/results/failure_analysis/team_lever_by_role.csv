@@ -1,0 +1,13 @@
+﻿pair,train_seed,role,n,and_open,ppo_past_gate,max_ppo_x,ppo_visit,partner_visit,both_visited,jointly_present,team_on,wins
+pbc_hp,0,fire,100,100,87,800,0,100,0,0,0,0
+pbc_hp,0,water,100,96,96,790,0,95,0,0,0,0
+pbc_hp,1,fire,100,100,100,800,0,100,0,0,0,0
+pbc_hp,1,water,100,96,96,775,0,95,0,0,0,0
+pbc_hp,2,fire,100,100,100,865,0,100,0,0,0,0
+pbc_hp,2,water,100,95,95,825,0,94,0,0,0,0
+sp_hp,0,fire,100,100,100,1470,100,100,100,1,1,0
+sp_hp,0,water,100,96,96,1405,96,95,95,2,2,2
+sp_hp,1,fire,100,100,100,1470,100,100,100,1,1,0
+sp_hp,1,water,100,96,96,1405,96,95,95,2,2,2
+sp_hp,2,fire,100,100,100,1470,100,100,100,2,2,0
+sp_hp,2,water,100,96,96,1405,96,95,95,2,2,2
