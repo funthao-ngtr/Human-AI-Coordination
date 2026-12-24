@@ -1,10 +1,10 @@
-# Task 3 · Fireboy & Watergirl
+# Fireboy & Watergirl · Hiệu quả và khả năng phối hợp
 
-[Báo cáo đầy đủ](performance_evaluation_report.md) · [Performance](performance_analysis.ipynb) · [Phối hợp](coordination_analysis.ipynb) · [Biểu đồ](figures/)
+[Báo cáo đầy đủ](performance_evaluation_report.md) · [Bản HTML](FWG_Performance_and_Coordination.html) · [Performance](performance_analysis.ipynb) · [Phối hợp](coordination_analysis.ipynb) · [Biểu đồ](figures/)
 
 Khi cùng ghép HProxy, PPO-BC thắng **851/4.800 lượt** và Self-play thắng **450/4.800 lượt**. Trong 401 lượt chênh lệch, số lượt hết giờ giảm 384 và số lượt chết giảm 17. L3 và L5 đóng góp thêm 406 lượt thắng, sáu level còn lại giảm tổng cộng 5 lượt.
 
-![Tỷ lệ hoàn thành theo level](figures/01_success.png)
+![Tỷ lệ hoàn thành theo level](figures/success_rate_by_level.png)
 
 ## Hai nhân vật đã tới đích cùng lúc chưa?
 
@@ -28,8 +28,8 @@ Mở **performance_evaluation_report.md** để đọc kết quả. Hai notebook
 python -m pip install -r requirements.txt
 ```
 
-- **performance_analysis.ipynb** kiểm tra đầu vào, tính lại kết quả, so sánh theo seed, vai, mốc thời gian và đối tác, vẽ hình 01–05.
-- **coordination_analysis.ipynb** chạy độc lập, tính lại chỉ số phối hợp, đọc sáu trajectory, xuất bảng sự kiện và hình 06–08.
+- **performance_analysis.ipynb** kiểm tra đầu vào, tính lại kết quả, so sánh theo seed, vai, mốc thời gian và đối tác, vẽ các biểu đồ về tỷ lệ thắng, thời gian, nguyên nhân thất bại và độ ổn định.
+- **coordination_analysis.ipynb** chạy độc lập, tính lại chỉ số phối hợp, đọc sáu trajectory, xuất bảng sự kiện và các biểu đồ về phối hợp, trajectory và đối tác.
 - **analysis.py** chứa công thức dùng chung. **charts.py** chứa mã vẽ. Nội dung diễn giải gắn với snapshot đã kiểm tra, không tự cập nhật khi thay dữ liệu.
 - **data/** có hai log episode nén, manifest, bảng checkpoint, đối chiếu GitHub, level JSON, thống kê người đã bỏ ID và đặc trưng theo tick. **trajectories/** chứa sáu log gốc. Mỗi dòng sau khi giải nén là một tick.
 - **rebuild_traces.py** là bước tùy chọn khi muốn kiểm tra lại từng tick từ hai ZIP lớn gốc. Chạy `python rebuild_traces.py /path/to/archives 4` trong thư mục này. Cần hai file đúng tên và SHA-256 trong data/*_validation.json. Có thể cài thêm orjson để tăng tốc. Bước này tái tính data/tick_features.csv.gz bằng mã kiểm tra của repo và kiểm tra va chạm theo hình chữ nhật 30 × 42 px. Không tạo rollout mới.

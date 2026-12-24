@@ -1,6 +1,6 @@
 # Fireboy & Watergirl · Hiệu quả và khả năng phối hợp
 
-**Task 3 · PPO Self-play và PPO-BC (BC100) · 23/12/2026**
+**PPO Self-play và PPO-BC (BC100) · 23/12/2026**
 
 Khi chơi với cùng HProxy, **PPO-BC thắng 851/4.800 lượt (17,73%) và Self-play thắng 450/4.800 (9,38%)**. Chênh lệch +8,35 điểm phần trăm chủ yếu đến từ việc giảm timeout. PPO-BC có 384 lượt hết giờ và 17 lượt chết ít hơn. Kết quả đáng tin cậy nhất về tính lặp lại của chính PPO-BC nằm ở L3, nơi cả ba seed đều đạt ít nhất 96,5%.
 
@@ -15,7 +15,7 @@ Khi chơi với cùng HProxy, **PPO-BC thắng 851/4.800 lượt (17,73%) và Se
 
 ## 3.1 · Mức độ hoàn thành nhiệm vụ
 
-![Tỷ lệ thắng theo level khi cùng chơi với HProxy](figures/01_success.png)
+![Tỷ lệ thắng theo level khi cùng chơi với HProxy](figures/success_rate_by_level.png)
 
 **Tỷ lệ thành công theo seed khi chơi với HProxy** · Mỗi seed có 200 lượt, mỗi vai 100. SD là độ lệch chuẩn mẫu giữa ba seed.
 
@@ -34,7 +34,7 @@ PPO-BC cao hơn tại L1, L2, L3, L5, thấp hơn ở L4, L8 và hòa ở L6–7
 
 ### Đổi đối tác
 
-![Năm cặp agent trên tám level](figures/08_partners.png)
+![Năm cặp agent trên tám level](figures/success_rate_by_partner.png)
 
 | Level | SP + SP | PPO-BC + BC | HProxy + HProxy | Δ đổi đối tác của SP | Δ đổi đối tác của PPO-BC |
 |:---|---:|---:|---:|---:|---:|
@@ -79,7 +79,7 @@ Chỉ dùng tick cuối chia 60 ở lượt thắng. Trung bình theo protocol g
 | L7 | 0 / 0 | — / — | — | — |
 | L8 | 6 / 0 | 4,18 / — | 4,18 [4,15–4,22] | — |
 
-![Phân bố giây hoàn thành trên các lượt thắng](figures/02_completion.png)
+![Phân bố giây hoàn thành trên các lượt thắng](figures/completion_time_distribution.png)
 
 Nếu mỗi lượt thắng có trọng số bằng nhau, thời gian trung bình là **5,52 giây cho SP và 8,29 giây cho PPO-BC**. Trung bình theo protocol là 7,26 và 12,90 giây, lần lượt chỉ có 6 và 5 level có thắng. Hai cách gộp trả lời hai câu hỏi khác nhau. Đặc biệt ở L4, trung vị của PPO-BC thấp hơn nhưng trung bình cân bằng vai lại cao hơn. Chỉ có 10 lượt thắng PPO-BC, dài nhất 44,73 giây. Không xếp hạng tốc độ chung khi tập thắng khác nhau.
 
@@ -96,7 +96,7 @@ Nếu mỗi lượt thắng có trọng số bằng nhau, thời gian trung bìn
 
 **Khi cần đánh giá đồng thời tốc độ và xác suất thành công**, xét tỷ lệ đội đã thắng trước hoặc đúng thời điểm t trên tất cả 600 lượt. Các lượt chưa thắng không đóng góp vào tử số. Chỉ số này không gán thời gian giả cho thất bại.
 
-![Xác suất đã hoàn thành theo giây trên toàn bộ lượt](figures/05_deadlines.png)
+![Xác suất đã hoàn thành theo giây trên toàn bộ lượt](figures/success_by_deadline.png)
 
 - L3 có 295 cặp cùng thắng. Riêng trong nhóm ấy, SP mất trung bình 4,27 giây và PPO-BC 7,13 giây. Nhưng tới giây 10, PPO-BC đã thắng 80% toàn bộ lượt, SP mới đạt 47,67%.
 - L5 cũng có đánh đổi tương tự. Trong 68 cặp cùng thắng, SP mất 4,77 giây và PPO-BC 7,83 giây. Tới giây 10, tỷ lệ thắng trên mọi lượt là 11,33% và 26,33%.
@@ -104,7 +104,7 @@ Nếu mỗi lượt thắng có trọng số bằng nhau, thời gian trung bìn
 
 ## 3.3 · An toàn và thất bại
 
-![Kết quả loại trừ nhau trên mỗi episode](figures/03_outcomes.png)
+![Kết quả loại trừ nhau trên mỗi episode](figures/episode_outcomes.png)
 
 | Level | SP chết ± SD | PPO-BC chết ± SD | SP hết giờ ± SD | PPO-BC hết giờ ± SD |
 |:---|---:|---:|---:|---:|
@@ -169,7 +169,7 @@ Theo [quy tắc đã chốt trước đánh giá](https://github.com/funthao-ngt
 
 Timeout không cờ vẫn là timeout. Death được giữ riêng. Bất nhất hash, tick, hành động hoặc terminal phải dừng kiểm tra dữ liệu. Không phát hiện bất nhất trong các kiểm tra này, song tính nhất quán của log chưa loại trừ mọi lỗi vật lý hoặc hạn chế của tracker.
 
-![Cờ timeout, độ phủ và hỗ trợ](figures/06_coordination.png)
+![Cờ timeout, độ phủ và hỗ trợ](figures/coordination_metrics.png)
 
 | Level | Có cờ (%) | Lỡ đồng bộ (%) | Chững (%) | Độ phủ (%) | Hỗ trợ (%) | Lệch đích (s) |
 |:---|---:|---:|---:|---:|---:|---:|
@@ -209,7 +209,7 @@ Hai số đầu của mỗi cột tương tác là % lượt có kích hoạt v�
 
 ### Đọc bốn tình huống từ sáu trajectory
 
-![L5 cùng vai và seed, hai phương pháp qua cửa và chạm đích khác nhau](figures/07_trajectory_L5.png)
+![L5 cùng vai và seed, hai phương pháp qua cửa và chạm đích khác nhau](figures/relay_trajectory_L5.png)
 
 1. **L5, seed 1, PPO là Fireboy, 810021.** PPO-BC có hai lần hỗ trợ được ghi nhận ở tick 164 và 206. Fireboy vào đích ở 265, rời ở 268 rồi trở lại ở 275. Watergirl tới ở 293, đội thắng sau 4,88 giây. Với SP, cả hai nút đều từng bật nhưng tracker không xác nhận hỗ trợ. Fireboy ở đích từ 241 đến 268, Watergirl đến ở 298. Họ bỏ lỡ nhau và hết giờ. Đây cũng là ví dụ vì sao cờ chững có thể xuất hiện dù nhân vật đã đi qua cửa.
 2. **L3, seed 0, PPO là Watergirl, 810077.** Hai đội đều có xác nhận cả hai cửa. Với SP, Watergirl đến ở 315, rời ở 333, Fireboy đến ở 353. Không có lần đồng thời nào trước timeout. Với PPO-BC, Fireboy đến ở 353 và Watergirl ở 364, đội thắng. Đây là bằng chứng trực tiếp của khác biệt đồng bộ trong cặp lượt này.
@@ -218,7 +218,7 @@ Hai số đầu của mỗi cột tương tác là % lượt có kích hoạt v�
 
 ## 3.5 · Độ ổn định và độ tin cậy
 
-![Điểm số của từng seed theo phương pháp](figures/04_seeds.png)
+![Điểm số của từng seed theo phương pháp](figures/success_rate_by_seed.png)
 
 Lấy trung bình đều các level trong từng seed, sau đó tính trung bình ± SD mẫu của ba seed. Đơn vị dưới đây là %. Với chỉ số phối hợp, chỉ dùng các level có detector tương ứng.
 

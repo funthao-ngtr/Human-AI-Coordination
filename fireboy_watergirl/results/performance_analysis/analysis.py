@@ -1,4 +1,4 @@
-"""Recompute Task 3 from episode records and audited features, without model inference."""
+"""Recompute performance and coordination metrics from episode records and audited features, without model inference."""
 from pathlib import Path
 import gzip,json,hashlib
 import numpy as np

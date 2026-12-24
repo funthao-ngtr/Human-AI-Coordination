@@ -10,7 +10,7 @@
 | Training/evaluation metrics và biểu đồ | [Task 3: SP / PPO-BC / BC / comparison](overcooked/results/performance_analysis/) |
 | Paper comparison | [Task 4](overcooked/reports/paper_comparison/) |
 | Stability và kết luận tái hiện | [Task 5](overcooked/reports/stability_and_reproduction/overcooked_replication_conclusion.md) |
-| **FWG · Task 3** | [Báo cáo hiệu quả và phối hợp](fireboy_watergirl/results/performance_analysis/performance_evaluation_report.md) · [Notebook, bảng và biểu đồ](fireboy_watergirl/results/performance_analysis/) |
+| **FWG · Hiệu quả và phối hợp** | [Báo cáo hiệu quả và phối hợp](fireboy_watergirl/results/performance_analysis/performance_evaluation_report.md) · [Notebook, bảng và biểu đồ](fireboy_watergirl/results/performance_analysis/) |
 | FWG · Đánh giá phối hợp | [Notebook Kaggle](fireboy_watergirl/coordination_evaluation/FWG_Evaluation_Kaggle.ipynb) · [40 checkpoint và hướng dẫn](fireboy_watergirl/coordination_evaluation/) |
 | Fireboy & Watergirl | [Project README](fireboy_watergirl/README.md) · [4-phase pilot experiments](fireboy_watergirl/experiments/method_transfer/README.md) |
 | Roadmap, status, evaluation protocol | [Roadmap](docs/project_roadmap.md) · [Status](docs/project_status.md) · [Protocol](docs/evaluation_protocol.md) |

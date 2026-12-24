@@ -1,6 +1,6 @@
 # Fireboy & Watergirl
 
-[**Task 3 · Hiệu quả và khả năng phối hợp**](results/performance_analysis/performance_evaluation_report.md) · [Hai notebook và kết quả phân tích](results/performance_analysis/) · [Thời điểm hai nhân vật tới đích theo seed](results/performance_analysis/exit_diagnostics.csv)
+[**Hiệu quả và khả năng phối hợp**](results/performance_analysis/performance_evaluation_report.md) · [Hai notebook và kết quả phân tích](results/performance_analysis/) · [Thời điểm hai nhân vật tới đích theo seed](results/performance_analysis/exit_diagnostics.csv)
 
 [**So sánh PPO-BC và PPO Self-play**](results/coordination_evaluation/comparison/) · Trên 8 level với cùng HProxy, PPO-BC hoàn thành **17,73%** và Self-play hoàn thành **9,38%** số lượt. [Kết quả PPO-BC](results/coordination_evaluation/ppo_bc/) · [Notebook Kaggle](coordination_evaluation/FWG_PPOBC_Evaluation_Kaggle.ipynb).
 
