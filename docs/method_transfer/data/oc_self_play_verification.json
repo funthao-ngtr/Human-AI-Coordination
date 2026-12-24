@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "primary",
+  "cells": 45,
+  "episodes": 4500,
+  "errors": 0,
+  "steps": 1800000,
+  "verified_checkpoints": 15,
+  "verified_checkpoint_files": 150,
+  "verified_hproxy": 5,
+  "notebook_error_outputs": 0,
+  "wall_seconds": 5185.061850694997,
+  "source_archive": "formal_selfplay_1796999515705620232.zip",
+  "source_archive_sha256": "57e09e284cfd1d51762079c3195e377b7f9795fae8b37e7c6d4d4d7f97ca18fa",
+  "evaluation_commit": "f407761a2471c1ad78f85f34a30e3374266e90fd",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "episode_rewards_git_blob_sha1": "e3e0153d62bf56280ffa7c8a975f4107973b9475",
+  "selected_hproxy": {
+    "asymmetric_advantages": {
+      "seed": 4,
+      "model_sha256": "4d56dc5de58a8d2302210b220dc4edc24ba6aa22d7f87c21c14d95d5ca193a53"
+    },
+    "coordination_ring": {
+      "seed": 3,
+      "model_sha256": "a17d390475cd389942d7fe3adc37744973d1c494c026d3dfff757662d2f1ea69"
+    },
+    "counter_circuit_o_1order": {
+      "seed": 5,
+      "model_sha256": "7f5e2659bc9feea063b5fc9f6609f715e4e36fdcaca666a0ac357d76ba0b2e54"
+    },
+    "cramped_room": {
+      "seed": 1,
+      "model_sha256": "49c99b29da45f7eebc6c06c644ff86f6d974308c18df24999fc0c0f7e79d65f0"
+    },
+    "forced_coordination": {
+      "seed": 0,
+      "model_sha256": "a32f8c22648aadf2f37ef610fa8646bae3543fe2067631c37dce16012952fbc4"
+    }
+  }
+}

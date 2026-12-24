@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "primary",
+  "cells": 30,
+  "episodes": 3000,
+  "errors": 0,
+  "steps": 1200000,
+  "soups_delivered": 12103,
+  "verified_checkpoints": 15,
+  "restore_verification_cells": 30,
+  "verified_hproxy": 5,
+  "source_archive": "PPO_BC_Formal_Evaluation_Results.zip",
+  "source_archive_sha256": "d4f7c2d3f47d4580982aaa6c7d00135587b8f1ec842038ef6c4660af006944fc",
+  "source_archive_files": 342,
+  "source_episode_csv_sha256": "909201fa2c3cb3cadaffe99f3b39ea3022697976ac7648714642e38662bb429d",
+  "evaluation_commit": "b6672ea783889f21ad3ea87d9aeaf5b79db23e69",
+  "artifact_commit": "c34fcfb67a1deaa88b8e0d10e719d45c8b17446b",
+  "upstream_commit": "739950a079cdaed5a44fcc662efc40244c205d06",
+  "bundle_sha256": "139a1df73ff11a76b8540da840336e578414f7301730b0a77708a23a3e692120",
+  "episode_rewards_git_blob_sha1": "9db2534b3bfcccf36a72ab573da68305d13548e5",
+  "episode_rewards_sha256": "c9f3cb9729a17b09f58faad7eac059bda11fea876f40f945b1870d0b9ec4047f",
+  "selected_hproxy": {
+    "asymmetric_advantages": {
+      "seed": 4,
+      "model_sha256": "4d56dc5de58a8d2302210b220dc4edc24ba6aa22d7f87c21c14d95d5ca193a53"
+    },
+    "coordination_ring": {
+      "seed": 3,
+      "model_sha256": "a17d390475cd389942d7fe3adc37744973d1c494c026d3dfff757662d2f1ea69"
+    },
+    "counter_circuit_o_1order": {
+      "seed": 5,
+      "model_sha256": "7f5e2659bc9feea063b5fc9f6609f715e4e36fdcaca666a0ac357d76ba0b2e54"
+    },
+    "cramped_room": {
+      "seed": 1,
+      "model_sha256": "49c99b29da45f7eebc6c06c644ff86f6d974308c18df24999fc0c0f7e79d65f0"
+    },
+    "forced_coordination": {
+      "seed": 0,
+      "model_sha256": "a32f8c22648aadf2f37ef610fa8646bae3543fe2067631c37dce16012952fbc4"
+    }
+  },
+  "bc_baseline_episodes": 0,
+  "notes": "Source CRC, episode seed coverage, horizon, sparse reward and HProxy identity independently checked; restore evidence hashes matched input manifest. No new runtime evaluation."
+}

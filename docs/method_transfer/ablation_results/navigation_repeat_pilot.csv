@@ -1,0 +1,4 @@
+﻿run,variant,repeat,seed,budget,report,mode,episodes,success_rate,death_rate,timeout_rate,cross,level
+B,H1,4,0,2000000,independent_last,stochastic,50,0,0,1,0,1
+C,H1N,2,0,2000000,independent_last,stochastic,50,1,0,0,100,1
+D,H1N,4,0,2000000,independent_last,stochastic,50,0.76,0.24,0,79,1

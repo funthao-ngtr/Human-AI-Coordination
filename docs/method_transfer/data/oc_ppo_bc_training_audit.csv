@@ -1,0 +1,16 @@
+layout,seed,rows,first_iteration,last_iteration,last_timesteps,logged_ppo_updated_true,logged_bc_frozen_true,status
+cramped_room,0,417,1,417,5004000,417,417,pass_full
+cramped_room,1,417,1,417,5004000,417,417,pass_full
+cramped_room,2,417,1,417,5004000,417,417,pass_full
+asymmetric_advantages,0,417,1,417,5004000,417,417,pass_full
+asymmetric_advantages,1,417,1,417,5004000,417,417,pass_full
+asymmetric_advantages,2,417,1,417,5004000,417,417,pass_full
+coordination_ring,0,417,1,417,5004000,417,417,pass_full
+coordination_ring,1,417,1,417,5004000,417,417,pass_full
+coordination_ring,2,417,1,417,5004000,417,417,pass_full
+forced_coordination,0,417,1,417,5004000,417,417,pass_full
+forced_coordination,1,417,1,417,5004000,417,417,pass_full
+forced_coordination,2,417,1,417,5004000,417,417,pass_full
+counter_circuit_o_1order,0,417,1,417,5004000,417,417,pass_full
+counter_circuit_o_1order,1,417,1,417,5004000,417,417,pass_full
+counter_circuit_o_1order,2,417,1,417,5004000,417,417,pass_full

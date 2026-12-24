@@ -1,0 +1,26 @@
+{
+  "level": 3,
+  "interface": "fwg-h1n-664-r2-v1",
+  "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+  "python": "3.12.16",
+  "torch": "2.8.0+cpu",
+  "seed_first": 970000,
+  "seed_last": 970009,
+  "mask_indices": [
+    9,
+    10,
+    17,
+    20,
+    21,
+    22
+  ],
+  "models": {
+    "L03/self_play/s0": "a859ce0447e42141c17b489984c187f5ef086778d15dd880585f155b08e5f7d0",
+    "L03/hproxy": "baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69",
+    "L03/self_play/s1": "8513eddbf59012302dd386608388c6d9a8e6a13b544a2be4143eb2f08789ac69",
+    "L03/self_play/s2": "f0422066d56d22cc6383fa45db4a67574522acdd3c25133ccc7f7ac6c707a415",
+    "L03/ppo_bc/s0": "9dadb42fce6effe32e2ba916d6d1c0a51ace577120b23a65db506c4d1d8f764e",
+    "L03/ppo_bc/s1": "5dcf8724c29869824267cb6f80b8d608ff115d2b79dab1fa6fbe88627422d6c9",
+    "L03/ppo_bc/s2": "97732da2f59f5fee906a0f3a3658087b5603e9dbaac4fc770fd08e2eb62460bd"
+  }
+}

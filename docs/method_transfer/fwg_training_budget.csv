@@ -1,0 +1,3 @@
+﻿method,ticks,decisions,ppo_samples,bc_samples
+ppo_bc,120001472,60064128,86046111,34082145
+self_play,120001821,60188224,120376448,0

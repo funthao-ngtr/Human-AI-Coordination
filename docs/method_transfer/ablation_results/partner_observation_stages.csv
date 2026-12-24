@@ -1,0 +1,5 @@
+﻿method,condition,n,coverage,both,missed,wins
+ppo_bc,intact,60,0.975,60,0,60
+ppo_bc,masked,60,0.925,46,14,32
+self_play,intact,60,0.6666666667,40,10,30
+self_play,masked,60,0.6666666667,30,9,21
