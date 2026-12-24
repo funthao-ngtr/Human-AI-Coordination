@@ -1,0 +1,16 @@
+method,layout,partner,player_order,scope,training_seed,n_training_seeds,n_episodes,mean_cumulative_reward,sd_across_episodes,se_across_episodes,sd_between_seeds,se_between_seeds,mean_soups,mean_episode_length,source
+self_play,cramped_room,hproxy,combined,all_seeds,,3,600,65.26666666666667,45.1773971979891,1.8443595173685967,37.13547270916762,21.44017516512193,3.263333333333333,400,raw_episode_csv
+ppo_bc,cramped_room,hproxy,combined,all_seeds,,3,600,121.76666666666665,35.547878159250544,1.4512360488131728,18.685377527182403,10.788007745228546,6.088333333333333,400,raw_episode_csv
+bc,cramped_room,hproxy,combined,single_model,0,1,200,77.7,28.08297110940468,1.9857659307325952,,,3.8850000000000002,400,published_summary_soups_derived_horizon_protocol
+self_play,asymmetric_advantages,hproxy,combined,all_seeds,,3,600,115.93333333333334,73.55142356703074,3.0027242932423786,6.7352307557598445,3.888587289892193,5.796666666666667,400,raw_episode_csv
+ppo_bc,asymmetric_advantages,hproxy,combined,all_seeds,,3,600,106.06666666666666,62.62373172512844,2.5566031419251267,8.732315462312004,5.041604682814567,5.303333333333334,400,raw_episode_csv
+bc,asymmetric_advantages,hproxy,combined,single_model,0,1,200,77.6,51.4536430871,3.638321994364073,,,3.88,400,published_summary_soups_derived_horizon_protocol
+self_play,coordination_ring,hproxy,combined,all_seeds,,3,600,83.10000000000001,34.07332758558491,1.3910377737230226,8.057915363169311,4.652239604033023,4.155,400,raw_episode_csv
+ppo_bc,coordination_ring,hproxy,combined,all_seeds,,3,600,100.06666666666666,33.314340721653416,1.3600522647545663,3.0664855018951793,1.7704362299852665,5.003333333333333,400,raw_episode_csv
+bc,coordination_ring,hproxy,combined,single_model,0,1,200,45.5,23.548303825654322,1.665116532056129,,,2.275,400,published_summary_soups_derived_horizon_protocol
+self_play,forced_coordination,hproxy,combined,all_seeds,,3,600,13.966666666666667,16.913771953402637,0.690501848527226,2.532455988429678,1.4621141466307543,0.6983333333333334,400,raw_episode_csv
+ppo_bc,forced_coordination,hproxy,combined,all_seeds,,3,600,24.8,28.206725538589925,1.1515347480712723,2.30651251893416,1.3316656236958793,1.24,400,raw_episode_csv
+bc,forced_coordination,hproxy,combined,single_model,0,1,200,12.2,15.109649484276215,1.0684135611683532,,,0.61,400,published_summary_soups_derived_horizon_protocol
+self_play,counter_circuit_o_1order,hproxy,combined,all_seeds,,3,600,11.466666666666667,15.348447705457646,0.6265977537027085,8.612394169644894,4.972368092211643,0.5733333333333334,400,raw_episode_csv
+ppo_bc,counter_circuit_o_1order,hproxy,combined,all_seeds,,3,600,50.73333333333333,33.50621832834416,1.3678856352455457,4.188476254359494,2.4182178929488094,2.5366666666666666,400,raw_episode_csv
+bc,counter_circuit_o_1order,hproxy,combined,single_model,0,1,200,24.7,18.153726585600086,1.283662317248433,,,1.2349999999999999,400,published_summary_soups_derived_horizon_protocol

@@ -1,0 +1,2938 @@
+{
+  "schema": "fwg-eval-v1",
+  "profile": "sp_only",
+  "reference_profile": "formal",
+  "scope": [
+    "sp_sp",
+    "sp_hp",
+    "hp_hp"
+  ],
+  "levels": {
+    "interface": "fwg-h1n-664-r2-v1",
+    "environment": "environment.transfer_env.TransferEnv",
+    "physics_hz": 60,
+    "repeat": 2,
+    "horizon_ticks": 3600,
+    "lives": 1,
+    "start": "full_spawn",
+    "success": "both_at_own_exit_alive",
+    "death": "any_fatal_hazard",
+    "timeout": "horizon_without_terminal",
+    "stall_ticks": 300,
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "holdout": [
+      9,
+      10
+    ],
+    "levels": {
+      "1": {
+        "name": "Basic Navigation",
+        "split": "train",
+        "difficulty": "EASY",
+        "dependency": 0,
+        "mechanism": "independent",
+        "description": "V\u01b0\u1ee3t h\u1ed3 theo thu\u1ed9c t\u00ednh; hai nh\u00e2n v\u1eadt t\u1ef1 \u0111\u1ebfn \u0111\u00edch",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava"
+        ],
+        "targets": [],
+        "sha256": "9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d"
+      },
+      "2": {
+        "name": "Independent Routes",
+        "split": "train",
+        "difficulty": "EASY",
+        "dependency": 0,
+        "mechanism": "independent_routes",
+        "description": "Xu\u1ea5t ph\u00e1t \u0111\u1ed1i di\u1ec7n, d\u00f9ng b\u1eadc trung t\u00e2m \u0111\u1ec3 h\u1ed9i t\u1ee5",
+        "spawns": {
+          "fire": [
+            1030,
+            578
+          ],
+          "water": [
+            100,
+            578
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [],
+        "sha256": "739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97"
+      },
+      "3": {
+        "name": "Mirror Chambers",
+        "split": "train",
+        "difficulty": "NORMAL",
+        "dependency": 2,
+        "mechanism": "cross_assistance",
+        "description": "Fireboy m\u1edf c\u1eeda b\u00ean ph\u1ea3i cho Watergirl; Watergirl m\u1edf c\u1eeda b\u00ean tr\u00e1i cho Fireboy",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            1080,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:L6_LEFT_GATE",
+          "door:L6_RIGHT_GATE"
+        ],
+        "sha256": "aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e"
+      },
+      "4": {
+        "name": "Reservoir Split",
+        "split": "train",
+        "difficulty": "NORMAL",
+        "dependency": 2,
+        "mechanism": "complementary",
+        "description": "M\u1ed7i nh\u00e2n v\u1eadt k\u00edch ho\u1ea1t c\u1ea7n g\u1ea1t \u0111\u00fang m\u00e0u; c\u1eeda AND m\u1edf khi c\u1ea3 hai active",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [
+          "lava",
+          "water"
+        ],
+        "targets": [
+          "door:L8_GATE"
+        ],
+        "sha256": "670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab"
+      },
+      "5": {
+        "name": "Reference Temple I - Relay",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "reciprocal_relay",
+        "description": "Gi\u1eef n\u00fat tr\u01b0\u1edbc c\u1eeda, \u0111\u1ed1i t\u00e1c qua c\u1eeda gi\u1eef n\u00fat sau, r\u1ed3i ng\u01b0\u1eddi th\u1ee9 nh\u1ea5t qua",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:REF1_GATE"
+        ],
+        "sha256": "b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150"
+      },
+      "6": {
+        "name": "Loopback Temple",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "sequential_relay",
+        "description": "Leo nhi\u1ec1u t\u1ea7ng; relay \u1edf t\u1ea7ng gi\u1eefa; c\u1ea7n g\u1ea1t m\u1edf c\u1eeda cu\u1ed1i",
+        "spawns": {
+          "fire": [
+            90,
+            1093
+          ],
+          "water": [
+            145,
+            1093
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [
+          "door:L7_MID_GATE",
+          "door:L7_FINAL"
+        ],
+        "sha256": "2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb"
+      },
+      "7": {
+        "name": "Central Lift",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "lift_relay",
+        "description": "\u0110i\u1ec1u khi\u1ec3n thang n\u00e2ng v\u00e0 ti\u1ebfp c\u1eadn t\u1ea7ng tr\u00ean; relay qua c\u1eeda cu\u1ed1i",
+        "spawns": {
+          "fire": [
+            260,
+            1043
+          ],
+          "water": [
+            330,
+            1043
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava"
+        ],
+        "targets": [
+          "door:L11_TOP_GATE",
+          "lift:L11_ELEVATOR"
+        ],
+        "sha256": "b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf"
+      },
+      "8": {
+        "name": "Team Synchronization",
+        "split": "train",
+        "difficulty": "HARD",
+        "dependency": 4,
+        "mechanism": "synchronous",
+        "description": "Hai c\u1ea7n g\u1ea1t ri\u00eang m\u1edf c\u1eeda AND; hai nh\u00e2n v\u1eadt c\u00f9ng k\u00edch ho\u1ea1t team lever theo h\u01b0\u1edbng y\u00eau c\u1ea7u",
+        "spawns": {
+          "fire": [
+            80,
+            578
+          ],
+          "water": [
+            140,
+            578
+          ]
+        },
+        "hazards": [],
+        "targets": [
+          "door:L15_GATE2",
+          "door:L15_FINAL_GATE"
+        ],
+        "sha256": "a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877"
+      },
+      "9": {
+        "name": "Color Network",
+        "split": "test",
+        "difficulty": "HARD",
+        "dependency": 3,
+        "mechanism": "sequential_transfer",
+        "description": "Hai c\u1ea7n g\u1ea1t m\u1edf hai c\u1eeda; relay \u1edf t\u1ea7ng tr\u00ean theo h\u01b0\u1edbng t\u1eeb ph\u1ea3i sang tr\u00e1i",
+        "spawns": {
+          "fire": [
+            90,
+            1143
+          ],
+          "water": [
+            145,
+            1143
+          ]
+        },
+        "hazards": [
+          "water",
+          "lava",
+          "acid"
+        ],
+        "targets": [
+          "door:L12_GREEN_GATE",
+          "door:L12_PURPLE_GATE",
+          "door:L12_ORANGE_GATE"
+        ],
+        "sha256": "bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608"
+      },
+      "10": {
+        "name": "Supreme Cross Temple",
+        "split": "test",
+        "difficulty": "SUPREME",
+        "dependency": 4,
+        "mechanism": "multi_stage_transfer",
+        "description": "C\u1eeda AND, thang n\u00e2ng, relay t\u1ea7ng tr\u00ean; hai \u0111\u00edch ri\u00eang",
+        "spawns": {
+          "fire": [
+            90,
+            1143
+          ],
+          "water": [
+            145,
+            1143
+          ]
+        },
+        "hazards": [
+          "lava",
+          "water",
+          "acid"
+        ],
+        "targets": [
+          "door:L14_CENTER_GATE",
+          "door:L14_TOP_GATE",
+          "lift:L14_ELEVATOR"
+        ],
+        "sha256": "4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af"
+      }
+    }
+  },
+  "pairings": {
+    "formal_commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+    "formal_source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+    "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+    "legacy_interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+    "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab",
+    "paths": {
+      "human": "human_models_reselected/L{level:02d}/{kind}/selected.pt",
+      "formal": "{method}/L{level:02d}/seed_{seed}/checkpoints/final.pt"
+    },
+    "smoke": {
+      "self_play": {
+        "path": "self_play_smoke/self_play/continuous/checkpoints/final.pt",
+        "sha256": "18ba41effa4e0428443b6b65115b000a588de20e6a2c90564d3a574ac38586e7"
+      },
+      "ppo_bc": {
+        "path": "pilot/ppo_bc/L01/seed_0/checkpoints/final.pt",
+        "sha256": "f5158c7ab3b20fe8084d172febb23cbe839c4766173885253bec280ac9255524"
+      }
+    },
+    "pairings": {
+      "sp_hp": {
+        "first": "self_play",
+        "second": "hproxy",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": true
+      },
+      "pbc_hp": {
+        "first": "ppo_bc",
+        "second": "hproxy",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": true
+      },
+      "sp_sp": {
+        "first": "self_play",
+        "second": "self_play",
+        "first_roles": [
+          "both"
+        ],
+        "primary": false
+      },
+      "pbc_bc": {
+        "first": "ppo_bc",
+        "second": "bc",
+        "first_roles": [
+          "fire",
+          "water"
+        ],
+        "primary": false
+      },
+      "hp_hp": {
+        "first": "hproxy",
+        "second": "hproxy",
+        "first_roles": [
+          "both"
+        ],
+        "primary": false
+      }
+    },
+    "human": {
+      "1": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "04a37ecae54a8ad26785fe7ae8155ffe748b58b3ffe2f17025a81b6b4f05fada",
+          "weight_sha256": "6362cd4f78e4fb78223d3ce6881a734609c3ee505d96859d5c0b68df2823639b",
+          "compatible_file_sha256": "2842e81b728ccf06856ce7aa639aac5e790fa9ab6afaca00f165df77b802d14e"
+        },
+        "hproxy": {
+          "seed": 0,
+          "file_sha256": "06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c",
+          "weight_sha256": "58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6"
+        }
+      },
+      "2": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "549393e37f0ea0ea4d4b75be1db5167efb1a8894c64a30b92573490c1b93dc66",
+          "weight_sha256": "d368e3a22a2587dfa6b14f3559929d79f8abc79ad187c18a9d11c5c48875b06a",
+          "compatible_file_sha256": "701f607a4d39234edd19989b5a8e7dddeafd8034cb1731db038f73509ce2653c"
+        },
+        "hproxy": {
+          "seed": 2,
+          "file_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+          "weight_sha256": "28d1fd0d185fa285e198253b9905762c4b3e23d281ceeec3e68129dfdacafd1b"
+        }
+      },
+      "3": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "813cd563311080477467007568966711851cb876db87726dfc36ee985d8bb549",
+          "weight_sha256": "9033a1c5c0bbec20a763b8fe66d55f5b00070f2c4f2946ac66bc4f328b17bfd9",
+          "compatible_file_sha256": "16591a5f33b4a22b0ee2eae63a54e69162a5b6351aef4ad8415fc5462a2db5bf"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "c960ad19c3e55bc6fddcaa0f6127174cbb7a131ee3ffa8c54cb89a466139193d",
+          "weight_sha256": "baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69"
+        }
+      },
+      "4": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "6fa0400d7ac8d5da9b871396121a38f0dbcba35ac6ff4f9dc24fa86cd4757978",
+          "weight_sha256": "5b41b38f0f977ec618cfdcf743d6ad27250c07f1411ed6153e9d52b3c692c58c",
+          "compatible_file_sha256": "5ff519962819eedba2c756e3ed8359b3ee02a4b272bbe802794fdac452cbd8ca"
+        },
+        "hproxy": {
+          "seed": 0,
+          "file_sha256": "21575eaca3d520202c676cfff2012b77dcbc17563ff85033cce7f99e74015fa9",
+          "weight_sha256": "fbaa1512bede61232658b8fd60aaf483cfd422d5d77bd2fa9cffedab07ef7db6"
+        }
+      },
+      "5": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "eaeb583a9493ceb8a2089b01bf716955228ea234f1fcd1dfb3ff7bce0ad8af7a",
+          "weight_sha256": "5d94124bacca01372700fe00b02f2b49ab7a13c059787fca306c825ea0cc3af8",
+          "compatible_file_sha256": "a775bac74133f105021222791181a8dccf6178a9893e84581204354694e42406"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+          "weight_sha256": "b00f2568bf12c9cb6bb6076fa76349ac7f204e0fae6c5dbfc73cdf79c2d8f2e6"
+        }
+      },
+      "6": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "a0a8a14ccc2e15f9d90d35083904e0ebbdae206e18e648f6efaa90cd1b7c2913",
+          "weight_sha256": "df446afd1bfbb9596f3a10117e07b2b1a957fe0931e124df8701d83ddf36c4ca",
+          "compatible_file_sha256": "4515bfc3147698e669fad7b287710d9b696a5ba459d645175b869db77b527e4f"
+        },
+        "hproxy": {
+          "seed": 4,
+          "file_sha256": "0081174e1044e23ae195bcbf17120da679d744950aff701acae4827dafbbe5c2",
+          "weight_sha256": "507ff22261daa9b78a8a911f0b7f54d8b2b996f53c1b1e3d8fbe896e6e79b9a6"
+        }
+      },
+      "7": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "d78becb7b73abc9e36b5a208215cc232d2a482389e92df1f067a40d5c5e60a2f",
+          "weight_sha256": "76013183dba2eea0905652dbc3dcb6e4aa165806dba126cb9d3cd239029b38aa",
+          "compatible_file_sha256": "881144bbbd002917bc5290a43933a21e2064cc133a26a1565459a2aeb827ccc5"
+        },
+        "hproxy": {
+          "seed": 3,
+          "file_sha256": "38f1603b1552cf27e7761ab6a863695327c3e0883845363ef03e1c5b6aa2309c",
+          "weight_sha256": "176ba5c20839bc18c4c50f9a6c798d5bff85a42460b23ba8fa1cda292d786af2"
+        }
+      },
+      "8": {
+        "bc": {
+          "seed": 0,
+          "file_sha256": "ecf7f4905833a01a2eeaafb7ac6f90a7673bbf66feb27f29f61d95a24dc3ff87",
+          "weight_sha256": "d3ae29b6484bf1891f030469b524d25c359aeb64489c2e0a79949423e8e94c7a",
+          "compatible_file_sha256": "156f3be736e457a6d42132781db32602b18368bc7e9af6a835ebf6224b2b1115"
+        },
+        "hproxy": {
+          "seed": 4,
+          "file_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9",
+          "weight_sha256": "923d3ce58f5e80235e97aee299875e658d559a361709d3d77b4e4c52b92eb76b"
+        }
+      }
+    }
+  },
+  "seeds": {
+    "mode": "stochastic",
+    "rng": "reset_per_episode",
+    "formal": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "train_seeds": [
+        0,
+        1,
+        2
+      ],
+      "eval_base": 810000,
+      "episodes": 100,
+      "pairs": [
+        "sp_hp",
+        "pbc_hp",
+        "sp_sp",
+        "pbc_bc",
+        "hp_hp"
+      ],
+      "budget_ticks": 5000000
+    },
+    "smoke": {
+      "levels": [
+        1
+      ],
+      "train_seeds": [
+        0
+      ],
+      "eval_base": 930000,
+      "episodes": 3,
+      "pairs": [
+        "sp_hp",
+        "pbc_hp",
+        "sp_sp",
+        "pbc_bc",
+        "hp_hp"
+      ]
+    },
+    "human_smoke": {
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "train_seeds": [
+        0
+      ],
+      "eval_base": 940000,
+      "episodes": 2,
+      "pairs": [
+        "hp_hp"
+      ]
+    }
+  },
+  "cells": [
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L01/self_play/s0",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/self_play/s0"
+    },
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L01/self_play/s1",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/self_play/s1"
+    },
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L01/self_play/s2",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 1,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/self_play/s2"
+    },
+    {
+      "level": 1,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L01/self_play/s0",
+      "water_id": "L01/self_play/s0"
+    },
+    {
+      "level": 1,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L01/self_play/s1",
+      "water_id": "L01/self_play/s1"
+    },
+    {
+      "level": 1,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L01/self_play/s2",
+      "water_id": "L01/self_play/s2"
+    },
+    {
+      "level": 1,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L01/hproxy",
+      "water_id": "L01/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L02/self_play/s0",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/self_play/s0"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L02/self_play/s1",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/self_play/s1"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L02/self_play/s2",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 2,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/self_play/s2"
+    },
+    {
+      "level": 2,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L02/self_play/s0",
+      "water_id": "L02/self_play/s0"
+    },
+    {
+      "level": 2,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L02/self_play/s1",
+      "water_id": "L02/self_play/s1"
+    },
+    {
+      "level": 2,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L02/self_play/s2",
+      "water_id": "L02/self_play/s2"
+    },
+    {
+      "level": 2,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L02/hproxy",
+      "water_id": "L02/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L03/self_play/s0",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/self_play/s0"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L03/self_play/s1",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/self_play/s1"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L03/self_play/s2",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 3,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/self_play/s2"
+    },
+    {
+      "level": 3,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L03/self_play/s0",
+      "water_id": "L03/self_play/s0"
+    },
+    {
+      "level": 3,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L03/self_play/s1",
+      "water_id": "L03/self_play/s1"
+    },
+    {
+      "level": 3,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L03/self_play/s2",
+      "water_id": "L03/self_play/s2"
+    },
+    {
+      "level": 3,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L03/hproxy",
+      "water_id": "L03/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L04/self_play/s0",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/self_play/s0"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L04/self_play/s1",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/self_play/s1"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L04/self_play/s2",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 4,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/self_play/s2"
+    },
+    {
+      "level": 4,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L04/self_play/s0",
+      "water_id": "L04/self_play/s0"
+    },
+    {
+      "level": 4,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L04/self_play/s1",
+      "water_id": "L04/self_play/s1"
+    },
+    {
+      "level": 4,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L04/self_play/s2",
+      "water_id": "L04/self_play/s2"
+    },
+    {
+      "level": 4,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L04/hproxy",
+      "water_id": "L04/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L05/self_play/s0",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/self_play/s0"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L05/self_play/s1",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/self_play/s1"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L05/self_play/s2",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 5,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/self_play/s2"
+    },
+    {
+      "level": 5,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L05/self_play/s0",
+      "water_id": "L05/self_play/s0"
+    },
+    {
+      "level": 5,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L05/self_play/s1",
+      "water_id": "L05/self_play/s1"
+    },
+    {
+      "level": 5,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L05/self_play/s2",
+      "water_id": "L05/self_play/s2"
+    },
+    {
+      "level": 5,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L05/hproxy",
+      "water_id": "L05/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L06/self_play/s0",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/self_play/s0"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L06/self_play/s1",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/self_play/s1"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L06/self_play/s2",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 6,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/self_play/s2"
+    },
+    {
+      "level": 6,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L06/self_play/s0",
+      "water_id": "L06/self_play/s0"
+    },
+    {
+      "level": 6,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L06/self_play/s1",
+      "water_id": "L06/self_play/s1"
+    },
+    {
+      "level": 6,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L06/self_play/s2",
+      "water_id": "L06/self_play/s2"
+    },
+    {
+      "level": 6,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L06/hproxy",
+      "water_id": "L06/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L07/self_play/s0",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/self_play/s0"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L07/self_play/s1",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/self_play/s1"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L07/self_play/s2",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 7,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/self_play/s2"
+    },
+    {
+      "level": 7,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L07/self_play/s0",
+      "water_id": "L07/self_play/s0"
+    },
+    {
+      "level": 7,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L07/self_play/s1",
+      "water_id": "L07/self_play/s1"
+    },
+    {
+      "level": 7,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L07/self_play/s2",
+      "water_id": "L07/self_play/s2"
+    },
+    {
+      "level": 7,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L07/hproxy",
+      "water_id": "L07/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L08/self_play/s0",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 0,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/self_play/s0"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L08/self_play/s1",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 1,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/self_play/s1"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "fire",
+      "fire": "self_play",
+      "water": "hproxy",
+      "fire_id": "L08/self_play/s2",
+      "water_id": "L08/hproxy"
+    },
+    {
+      "level": 8,
+      "pair": "sp_hp",
+      "train_seed": 2,
+      "role": "water",
+      "fire": "hproxy",
+      "water": "self_play",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/self_play/s2"
+    },
+    {
+      "level": 8,
+      "pair": "sp_sp",
+      "train_seed": 0,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L08/self_play/s0",
+      "water_id": "L08/self_play/s0"
+    },
+    {
+      "level": 8,
+      "pair": "sp_sp",
+      "train_seed": 1,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L08/self_play/s1",
+      "water_id": "L08/self_play/s1"
+    },
+    {
+      "level": 8,
+      "pair": "sp_sp",
+      "train_seed": 2,
+      "role": "both",
+      "fire": "self_play",
+      "water": "self_play",
+      "fire_id": "L08/self_play/s2",
+      "water_id": "L08/self_play/s2"
+    },
+    {
+      "level": 8,
+      "pair": "hp_hp",
+      "train_seed": null,
+      "role": "both",
+      "fire": "hproxy",
+      "water": "hproxy",
+      "fire_id": "L08/hproxy",
+      "water_id": "L08/hproxy"
+    }
+  ],
+  "eval_seeds": [
+    810000,
+    810001,
+    810002,
+    810003,
+    810004,
+    810005,
+    810006,
+    810007,
+    810008,
+    810009,
+    810010,
+    810011,
+    810012,
+    810013,
+    810014,
+    810015,
+    810016,
+    810017,
+    810018,
+    810019,
+    810020,
+    810021,
+    810022,
+    810023,
+    810024,
+    810025,
+    810026,
+    810027,
+    810028,
+    810029,
+    810030,
+    810031,
+    810032,
+    810033,
+    810034,
+    810035,
+    810036,
+    810037,
+    810038,
+    810039,
+    810040,
+    810041,
+    810042,
+    810043,
+    810044,
+    810045,
+    810046,
+    810047,
+    810048,
+    810049,
+    810050,
+    810051,
+    810052,
+    810053,
+    810054,
+    810055,
+    810056,
+    810057,
+    810058,
+    810059,
+    810060,
+    810061,
+    810062,
+    810063,
+    810064,
+    810065,
+    810066,
+    810067,
+    810068,
+    810069,
+    810070,
+    810071,
+    810072,
+    810073,
+    810074,
+    810075,
+    810076,
+    810077,
+    810078,
+    810079,
+    810080,
+    810081,
+    810082,
+    810083,
+    810084,
+    810085,
+    810086,
+    810087,
+    810088,
+    810089,
+    810090,
+    810091,
+    810092,
+    810093,
+    810094,
+    810095,
+    810096,
+    810097,
+    810098,
+    810099
+  ],
+  "models": {
+    "L01/self_play/s0": {
+      "path": "self_play/L01/seed_0/checkpoints/final.pt",
+      "file_sha256": "6154e061fd097601587d744afd4794803242340c58c33757db389a2d0cba2ce9",
+      "weight_sha256": "883e19306e5b6511d0eb4d1517ed841c95fe27317392a0739eded6699cc1a14f",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 1,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000104,
+      "run_id": "42235f9d25cd1cf5059b56706e3319ae3ada3cb454472257e122da74aa357389",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L01/hproxy": {
+      "path": "human_models_reselected/L01/hproxy/selected.pt",
+      "file_sha256": "06ef683cedc18251704dd66348dde2fea487bb8ac4b8f5267523157c938c147c",
+      "weight_sha256": "58e4c67277694e5317437684de8ab8900651e13659c9e677d35c1c53f42ba5c6",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L01/self_play/s1": {
+      "path": "self_play/L01/seed_1/checkpoints/final.pt",
+      "file_sha256": "1d92c23d384a78d72f3c6d14175dfa6890aa505348e2f3d475c9307ba4ca0e3b",
+      "weight_sha256": "41cdad4e191004e19bcc3008dbfa8dfa74f8a14cc9b684b023f0e8445331b39c",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 1,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000034,
+      "run_id": "7f4c61e1da4d77b5e7f7fc05043e8311594acb25f7bff514dbebe3baea048790",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L01/self_play/s2": {
+      "path": "self_play/L01/seed_2/checkpoints/final.pt",
+      "file_sha256": "3ca2012dd814559ea41f15184c0cabcd2350069b19f074b893551e6c5a1a1186",
+      "weight_sha256": "7f5f04a11973a8f2fce3693b62932040f05860c882102deb8f5e071903d63ebb",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 1,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000076,
+      "run_id": "12d85119cc60a08323c4be6bf027eec097fa0d1e23ff4f3454244cae79384d33",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L02/self_play/s0": {
+      "path": "self_play/L02/seed_0/checkpoints/final.pt",
+      "file_sha256": "3265106f4c20b4622cc85914c3f0181622fe97d25feb049739ab819308a7e8b2",
+      "weight_sha256": "68fa7b544e79697d1d374e9de79637ad2cf862340df78e959c7262de461d58f7",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 2,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000085,
+      "run_id": "06d136dacbf2cd0ee705acbde07f5676196befc204a3577b775b6f597ab259f7",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L02/hproxy": {
+      "path": "human_models_reselected/L02/hproxy/selected.pt",
+      "file_sha256": "9c13b3202484cf645047a0fbd3325605ed6aec2cc4cda61ef4c2d80f95f78c63",
+      "weight_sha256": "28d1fd0d185fa285e198253b9905762c4b3e23d281ceeec3e68129dfdacafd1b",
+      "selected_seed": 2,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L02/self_play/s1": {
+      "path": "self_play/L02/seed_1/checkpoints/final.pt",
+      "file_sha256": "159700916e8f2b56269ea31bd35925632d3559268d0a775bc43ad6595299fdf8",
+      "weight_sha256": "62498b286ee112e2296cf3fb5f1c3d3da1c857a05d86842132a618db2a17edee",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 2,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000089,
+      "run_id": "d7f6effd07bf6ad19359229474cb3f9e260b7d04521894b6d6f52f6e4cace6dc",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L02/self_play/s2": {
+      "path": "self_play/L02/seed_2/checkpoints/final.pt",
+      "file_sha256": "4319ddb559aa255be06233ec59465319c6b742139db95931a381a12c69936c31",
+      "weight_sha256": "cee539a0f5d6a874bb2a587458b1f15179a8da5f1fed7c80f034d88ebad97607",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 2,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000097,
+      "run_id": "68269faf64833ad9688ad71751687661c29185e07f6f7ce416a257ef5df6acc1",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L03/self_play/s0": {
+      "path": "self_play/L03/seed_0/checkpoints/final.pt",
+      "file_sha256": "9923895a65814a417abb16cea663e56623ff2ea56863ca8e9d51e9cc949984cc",
+      "weight_sha256": "a859ce0447e42141c17b489984c187f5ef086778d15dd880585f155b08e5f7d0",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 3,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000052,
+      "run_id": "427b71369601a9e770398a9a24eeeaf67b445bed0e7b1affb76b9900e016536e",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L03/hproxy": {
+      "path": "human_models_reselected/L03/hproxy/selected.pt",
+      "file_sha256": "c960ad19c3e55bc6fddcaa0f6127174cbb7a131ee3ffa8c54cb89a466139193d",
+      "weight_sha256": "baf233298b0f6b26ce4e44f7735591b510a77ddd412a64d1bbbe2cdf7dde6d69",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L03/self_play/s1": {
+      "path": "self_play/L03/seed_1/checkpoints/final.pt",
+      "file_sha256": "508ceebb7cfb08410fdee5b6388f342b656305dbfae35d3a3c9d3de32ec0227e",
+      "weight_sha256": "8513eddbf59012302dd386608388c6d9a8e6a13b544a2be4143eb2f08789ac69",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 3,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000088,
+      "run_id": "c553a46dffd9f2a586a0a5ef74b890408ccf9d935473014a201595bd7865286a",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L03/self_play/s2": {
+      "path": "self_play/L03/seed_2/checkpoints/final.pt",
+      "file_sha256": "811da97cf55b8ed03ad0ab6598e26bfa14a32d3c72403191a1c0bf6819e04db4",
+      "weight_sha256": "f0422066d56d22cc6383fa45db4a67574522acdd3c25133ccc7f7ac6c707a415",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 3,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000030,
+      "run_id": "4093a7f96f4bccbd270cdd3eb7b005a2cbb96c3a6fd80c8f416089a1f1d0018a",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L04/self_play/s0": {
+      "path": "self_play/L04/seed_0/checkpoints/final.pt",
+      "file_sha256": "4c3fa66dd8f7484a150c32dfb4eb3defb367f177a67dc8e326069594a8f84ad3",
+      "weight_sha256": "dfe9efe09c770fc14fa2d161eb656889b6f7910d3a375cc4fcdd904f70fb635d",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 4,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000103,
+      "run_id": "3e2d03fc136503c7641c6f987e2bb7d9d3e1eb03c565b4a184911231b4a3671f",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L04/hproxy": {
+      "path": "human_models_reselected/L04/hproxy/selected.pt",
+      "file_sha256": "21575eaca3d520202c676cfff2012b77dcbc17563ff85033cce7f99e74015fa9",
+      "weight_sha256": "fbaa1512bede61232658b8fd60aaf483cfd422d5d77bd2fa9cffedab07ef7db6",
+      "selected_seed": 0,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L04/self_play/s1": {
+      "path": "self_play/L04/seed_1/checkpoints/final.pt",
+      "file_sha256": "ebe226b880c9561014d810b131987a22c96eaac1177a28b170e04f9e4d9e7d56",
+      "weight_sha256": "11516ddb728140cb883ed84a9248d1a3567994485993ad8b68f26b002b7d27cf",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 4,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000120,
+      "run_id": "3933c25faa02b70992adec77e239c1ee486c8d7d4c09f8b237b07c1b6d926fd7",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L04/self_play/s2": {
+      "path": "self_play/L04/seed_2/checkpoints/final.pt",
+      "file_sha256": "f385783b7c57312f4f872955a241321dd4b371301bb117f1ce7ef875382c557e",
+      "weight_sha256": "656340a1cf093b3cf4d5454b14a50e229aaf9eae0169d05bdb8a4edaf1e7432e",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 4,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000097,
+      "run_id": "c0b12c6cc1bcd20a56ac4ad9fc1f61767af66f3d2eb06c78fcfbda7208c97b42",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L05/self_play/s0": {
+      "path": "self_play/L05/seed_0/checkpoints/final.pt",
+      "file_sha256": "2ee8b9255da5267a83a24e9ccb194c384d0c69086d6903179deb2ecb57b4afad",
+      "weight_sha256": "bffcb4ec1aa90b2d09cec5c671adf688f132829255ad36b28c24d2405e5d9418",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 5,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000078,
+      "run_id": "4c5b9cb7b0fd52ea58570dd092e4ee2b8a89cac06e608b102ed2e3b4365c3898",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L05/hproxy": {
+      "path": "human_models_reselected/L05/hproxy/selected.pt",
+      "file_sha256": "3e9045a4adaab60d2b9f7b8f8a78188077b5f94c41da176ec8df80c35810d437",
+      "weight_sha256": "b00f2568bf12c9cb6bb6076fa76349ac7f204e0fae6c5dbfc73cdf79c2d8f2e6",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L05/self_play/s1": {
+      "path": "self_play/L05/seed_1/checkpoints/final.pt",
+      "file_sha256": "bb9b7172dea3f99a3238317d1b81d7f9c11f63855e5af6bd89fa9bdcd7d4f425",
+      "weight_sha256": "d9b63b7f67d86d79c0c4749965aa95879c1a3b080f94f948a936cb37b9dcd392",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 5,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000113,
+      "run_id": "c7df4293f4c4207e78c702fcf8cb85231cfebd59086c8f42f589cc73501ecb2b",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L05/self_play/s2": {
+      "path": "self_play/L05/seed_2/checkpoints/final.pt",
+      "file_sha256": "efe40f8cd7b87a46907053f21f3d24cc51b4922e6ee1ec429626dd37f74d73c2",
+      "weight_sha256": "8d638047543dc427d6f23ca45d7b35a2c5987c6e9045f1650954b7e17dc643d0",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 5,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000125,
+      "run_id": "8aa3a641737ebaea204f63ce75f2efd824b931337755d5fd037c860ac6fa505a",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L06/self_play/s0": {
+      "path": "self_play/L06/seed_0/checkpoints/final.pt",
+      "file_sha256": "f7a9de3907aa7d6c9df6adb59411aea599069d61105865bf5565efd9a9bbc040",
+      "weight_sha256": "0ea40a40f97f720ec7c4384a2a338f532447b454700d11f18bbda25de34578c7",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 6,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000064,
+      "run_id": "b3cdf578a8f8252f43710e10c6bbddfb923dd37b59e237e219404569748e561d",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L06/hproxy": {
+      "path": "human_models_reselected/L06/hproxy/selected.pt",
+      "file_sha256": "0081174e1044e23ae195bcbf17120da679d744950aff701acae4827dafbbe5c2",
+      "weight_sha256": "507ff22261daa9b78a8a911f0b7f54d8b2b996f53c1b1e3d8fbe896e6e79b9a6",
+      "selected_seed": 4,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L06/self_play/s1": {
+      "path": "self_play/L06/seed_1/checkpoints/final.pt",
+      "file_sha256": "09ebf7b4c3efacc32057ccedb2a0f7381408492b4eef4df636801e732076e671",
+      "weight_sha256": "b46174fc1c13dadfcc08b6f45e1f3bc43ab2f9ddf29303dd0aa613c2078aa9ec",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 6,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000064,
+      "run_id": "8ea34f01822f67e0087cca3dcbbd08c5142a782e35a4193ce2f76a101ab0b4af",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L06/self_play/s2": {
+      "path": "self_play/L06/seed_2/checkpoints/final.pt",
+      "file_sha256": "6f5b0c4133620015ef7445b1b01f85275d5d6a4c25526f5e331f3f8f898a06e3",
+      "weight_sha256": "43dd22d33b6218af8cf3288f32c264b16ab2cfb52390dc988e7074eed28cfdda",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 6,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000064,
+      "run_id": "63c826cd3568db04c72c741315a8ce267d0ab5b63a2c55d05d5f03c8f0079e31",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L07/self_play/s0": {
+      "path": "self_play/L07/seed_0/checkpoints/final.pt",
+      "file_sha256": "cda7c1228f67d6bdffa5d774be4718bce9ea97be043ffa5e5ce0f4bd92b67c06",
+      "weight_sha256": "dda4c02b5513c26ccebf35ce05ea4430e5d7dfca3286527f0c6f33679685e795",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 7,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000055,
+      "run_id": "397c7a2a92030d1cf1c5de5d287e4233b9a4de5c0a4f8d7ab4947f23a0d66cb3",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L07/hproxy": {
+      "path": "human_models_reselected/L07/hproxy/selected.pt",
+      "file_sha256": "38f1603b1552cf27e7761ab6a863695327c3e0883845363ef03e1c5b6aa2309c",
+      "weight_sha256": "176ba5c20839bc18c4c50f9a6c798d5bff85a42460b23ba8fa1cda292d786af2",
+      "selected_seed": 3,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L07/self_play/s1": {
+      "path": "self_play/L07/seed_1/checkpoints/final.pt",
+      "file_sha256": "6996590c17b1ce1f6df7fa9f7df197c1869b432295adaf4b5bfd155077227d5f",
+      "weight_sha256": "c71dad0522e16a9f7904e14906399bb1e050916cc7b7690c1d3ba6e976924ae3",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 7,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000061,
+      "run_id": "a3fd9eef884b59db2729794d8d26bdf3b9ee51a93218559bba7dc2fc209275eb",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L07/self_play/s2": {
+      "path": "self_play/L07/seed_2/checkpoints/final.pt",
+      "file_sha256": "901c643a875bd91cecb4dbb6e6ec72f5d78cd98dad1e7db648fcdc54591a73ef",
+      "weight_sha256": "678f8c18d8d3d1f4160a4e02889af05b078a3b6359df3c0f27da56866f9c1616",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 7,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000053,
+      "run_id": "f8d36017ff03e067d5c744e955aa2cdfb5bf55851df3f9a86f027bf28d74f43b",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L08/self_play/s0": {
+      "path": "self_play/L08/seed_0/checkpoints/final.pt",
+      "file_sha256": "8760edf913d3a40827a1c647a18e55ead82be8e4ceaf8ebf762268d5db87840b",
+      "weight_sha256": "24c4207962c020be4296fd2d0f0a87a1b45539f93443c46645bd258fae95a2c9",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 8,
+        "seed": 0,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000078,
+      "run_id": "7c1e73b6b2c7216f29825823a902d103f0940373c1a8499cd177f2f667aa7c98",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L08/hproxy": {
+      "path": "human_models_reselected/L08/hproxy/selected.pt",
+      "file_sha256": "719edb8c332703c0d3db23df869a64b6b4653c7c0c887208639c26b31548fcd9",
+      "weight_sha256": "923d3ce58f5e80235e97aee299875e658d559a361709d3d77b4e4c52b92eb76b",
+      "selected_seed": 4,
+      "interface_sha256": "aaae8c60a5195d4ce5b82163471cef7ca30c3e8719c09e52c6d7aa20790f3593",
+      "dataset_sha256": "daad3152f75b0860ec9332b295b7a6978264e078439998401014414b260d02ab"
+    },
+    "L08/self_play/s1": {
+      "path": "self_play/L08/seed_1/checkpoints/final.pt",
+      "file_sha256": "059d3a418b97ee63e2e2b3807b2f32ce3b249306dfc994504f60bb63b36b457f",
+      "weight_sha256": "2f8af90a72c9db0b5540b7e041773d3b172512c418cfae71f3376a5d1f46537d",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 8,
+        "seed": 1,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000066,
+      "run_id": "b61b6e3a6075f69f08b53cf10728c3b2c06b86f7199c810293b224a12c1619bd",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    },
+    "L08/self_play/s2": {
+      "path": "self_play/L08/seed_2/checkpoints/final.pt",
+      "file_sha256": "d97a3dedddc9596b4dda181c3f3f60105f9957dfacbc3e218fe619bce2c7af81",
+      "weight_sha256": "7a136469cbe36a8f3b896ffc974ddcc6f3fe1a9ac369b399bc8218725b7f4198",
+      "config": {
+        "version": "fwg-training-v1-draft",
+        "interface": "fwg-h1n-664-r2-v1",
+        "interface_sha256": "d25ff3a6617ba42e1c59adab3f09821c0a2478a9e1c5595c8e8547d4f91f51f8",
+        "common_sha256": "f383956f36920c3acf0fbf3daea79c1c98f9be23cece550327dc38faff5580c7",
+        "method": "self_play",
+        "profile": "formal",
+        "level": 8,
+        "seed": 2,
+        "policy": {
+          "obs_dim": 664,
+          "actions": 6,
+          "hidden": [
+            64,
+            64
+          ],
+          "activation": "tanh"
+        },
+        "schedule": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "gamma_tick": 0.995,
+        "lambda_tick": 0.95,
+        "repeat": 2,
+        "horizon": 3600,
+        "n": 64,
+        "rollout": 64,
+        "epochs": 4,
+        "minibatch": 512,
+        "learning_rate": 0.0003,
+        "entropy": 0.01,
+        "ppo_clip": 0.2,
+        "value_loss_coef": 0.5,
+        "gradient_clip": 0.5,
+        "adam_eps": 1e-05,
+        "budget": 5000000,
+        "checkpoint_interval": 500000,
+        "screen_n": 10
+      },
+      "ticks": 5000025,
+      "run_id": "bde9787de9410f647cd4ebaba30694417f186616b595738da5bee7006534262b",
+      "partner": null,
+      "commit": "f49d8165b5a573ac2238a05c74a251b62abaa8f2",
+      "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30"
+    }
+  },
+  "source": {
+    "commit": null,
+    "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+    "files": {
+      "environment/__init__.py": "f9627f561c6416a7f40b63fcb879c6dba8c90952e19022dd6e7f9de2c6d1be81",
+      "environment/actions.py": "7766cb997019f36bf7fbac69587630c81e4ae9cb52db7c4da4e6d5b0f00632db",
+      "environment/env.py": "54260d52a752940b4185cfec27d19d811e21b650ac3839ab631aa3f3d59d202e",
+      "environment/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment/legacy/firewater_env.py": "4b2d03bc76059a30454f59dcb7ed3d7736f8befccc7b9247ace5251ba826f115",
+      "environment/legacy/observation.py": "454086f4a6e441907b5475c7ff0130347c6380375236570689ff396cb4dde035",
+      "environment/legacy/reward.py": "6a82d7194a00e58b3feba75a25cbc79bc8fdf99ee8203ee3452273ce028ab3af",
+      "environment/levels.py": "182fb1cf3dcc1570cde2735d5bc3da04214931d8277e30c1ed8f9be807dda373",
+      "environment/mechanics.py": "25b0e70fb53ebaf1405e74be9f815bce5fffad7f023f02c83f4dcec10d036d9e",
+      "environment/milestones.py": "f5767059224e12308d8ed09dc8653205193756fd0cb3160200f6ddc8f1eebcbe",
+      "environment/observations.py": "745834cf691b3323133309428ddb0d89d569867bb9697f09f71a8907b23c3cde",
+      "environment/rewards.py": "ad866997ec69f28c7c76fda626003dee47b6a9d89d35542c81dc6a69491e963f",
+      "environment/state.py": "010bba694badcd53a5199329b28714a5d433b8ade818b66d96d2b1a736d7a2e7",
+      "environment/transfer_env.py": "416abdfca4f142a6743d2d4acf8d2240e01526960ce4376321d42b7d4ec9a1aa",
+      "environment/transfer_features.py": "cfbe8263c36b7ef093eb83393dc15b5c1a0d359a1586dfdd5f615f37c6c4f470",
+      "environment/transfer_reward.py": "34d073bf25878ee3227ef023cca6bddde7f537179311caba8a0f17d797be8a0f",
+      "training/__init__.py": "0974c9f26b242239bcb36080bca1e4cba02585328f2e4bfb248c73a062808933",
+      "training/behavior_cloning/__init__.py": "4d33ad2c8de34b410d02334b3b3032e764575cba86ddc01b8be18a7f9e2fe9f5",
+      "training/behavior_cloning/convert_h1n_dataset.py": "144addb1ce776cc07b441ec39dbab55175190ccbf31b0ded628a27e857a467aa",
+      "training/behavior_cloning/data.py": "3149807400da090b452da5b6f6f5285b5375a39a8bc0393a629d903fb493ffae",
+      "training/behavior_cloning/event_data.py": "3d1e8bd111bcc8ffcc4181803d59d765f45057d600ebd6d62a57d4dbc9142b0e",
+      "training/behavior_cloning/h1n_dataset.py": "969d7133783649f8d18e7b57b717f3c3a73cec9ca7e8da3040280a2a7bc796d7",
+      "training/behavior_cloning/human_train.py": "c23ebfa9cb9df30bfbe08027cb30754455a6887d46b26c9c343f20b8249f7b11",
+      "training/behavior_cloning/train_event_aware.py": "b5543609608f98ebc5fe16a81ae6eb7ee3938d1b3e8885ec1ed725c4926c7e92",
+      "training/behavior_cloning/trajectory_interface.py": "25bb23f91a5e97adf89a791c00d98c73e08f77c7d976204a8d1634b12e325d99",
+      "training/common/__init__.py": "92b898a61f4622feb655407609e6086210d0e207c2af4488a228a5c8df0458ca",
+      "training/common/checkpoint.py": "04d27deaef9d43472d081a037eb75c75bc0896b73389b57eaefb80cc682e86ba",
+      "training/common/contract.py": "ce32e1fd4461f90248470e42ff8fcb6c175befd04a1fe7c98d0550e61cc59f8f",
+      "training/common/gae.py": "c38b0c6608e51d9b2fabe1241c55b99af29cf080e2eef5401e338f57ee2486d2",
+      "training/common/logging.py": "3a78166a0093edd02968b735d39d220b027707f0407cad2ef00fdfe40d32173a",
+      "training/common/models.py": "0793320d7ec2a7d8b5e8a94a9b88837939b8f909a147d9a2e07d9851086df5d6",
+      "training/common/partners.py": "46ec9303f01fc3d9549cc15129624a7e645796abbb6d9b9c68c1796afd7876aa",
+      "training/common/ppo.py": "697b6877e0fd8f5c6efd1d88505d641955cc154c8cff04ba7f012917858b51c1",
+      "training/common/rollout.py": "8b1cbd650d19faf538d5dafd93022e1ca84f695cd4b7728a493e02274cf4b65e",
+      "training/common/runner.py": "328b15a5e55314f41b867303a702276c6a071a71f97227a60f922ecea9764b6d",
+      "training/train_bc.py": "b5726e1e5553d967e70bcd4e3b1f1ef80d65e7e80ef61e8d06829c6a04b1c426",
+      "training/train_hproxy.py": "2f1f4dbd52e2ab2d36a9c16bc853d406defd4e229803ce2fba3e1d9195fca713",
+      "training/train_ppo_bc.py": "0ba9453900567d16d7ea4c001e46ececd1bb7a2f9ae91bc1a1968985712082e5",
+      "training/train_selfplay.py": "2964e02b9f2568666a6bede473b564d8f872cacb09dee686c909b475d304f594",
+      "evaluation/__init__.py": "3f8c4888625747902fce8c0da588f392d2367a8bb8f3346f9d3129cff93a13fc",
+      "evaluation/evaluate_human.py": "6f62ce4c094689b39b2f96d1d118d9f480360998480aed75f047139871ada0f9",
+      "evaluation/evaluate_ppo.py": "e7b494ec37a0234201a6eb3fac9e7af517c018a29d5241f979ffc304c543d170",
+      "evaluation/native_eval.py": "8fc37abbff1cbe7f71568aac1fa97b91cf74b8d0505ef5997e387bc0fd4837be",
+      "configs/formal_training/common.json": "1807de959fc3e623258461239d4b74b56380c68dc5b80980aa0f670d85b7745f",
+      "configs/formal_training/human_baseline.json": "664dd2e88cc82f3e21fe1347f9547395e84abcead92e0689e6597b3814e40927",
+      "configs/formal_training/human_event_aware.json": "c77c28b268743f4808c546bef92425ba42e6ca07f0a644c05c6c87a146ad2662",
+      "configs/method_transfer/h1n_locked.json": "01189b8ef862a215f7c399e175e08f1c6ad75d81de1747ea6f08f7c136a71f24",
+      "game_engine/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "game_engine/level.py": "446a8b9d926e1a60f95183069a6440991d2d8ca6c58f98c82857d095ab568eb7",
+      "game_engine/main.py": "c06f559ad83728883fbf21a361a41895bef45ad545d71f7b6e734f1f0b907e16",
+      "game_engine/objects.py": "0d7daca00b721e80d9be32bfb492171c330ef5429711074e3bb53f54207fae95",
+      "game_engine/player.py": "5ce88bfbc7aaea84bcbb4ee7e9a62ad16ff15dfce4237d2a4c325d3171712fd5",
+      "game/levels/level_01.json": "9137fd0d5cf18e9a1e2776df7707effa1268e096548009326b7a38412242271d",
+      "game/levels/level_02.json": "739c147530615bef21d31cdacee5c38d8a22b8ca95dc2f4cd9f36a8a95fe0b97",
+      "game/levels/level_03.json": "aa02f974ef30ec4656feff4446642ec8f8d0f4b95a810fe6cb9ebfe7fc46969e",
+      "game/levels/level_04.json": "670aebb3787ef03d89af015407ddacaa4a13b97a2ae0fcb797704e1b960fa5ab",
+      "game/levels/level_05.json": "b2afbb91edaa6ee24394872682b27c0e8f5d23beecea7bc8744ebd86bc898150",
+      "game/levels/level_06.json": "2d9440ac0de1906c2ffbe33fec6f5dec0465612a480fe3c06b67d727c2e724cb",
+      "game/levels/level_07.json": "b920e5bc2ebd51d4f6232640e1979b3496ec7b3543161f73f58f9ddc7b2d0ebf",
+      "game/levels/level_08.json": "a40f1e49981b90203bd345a3b2240e658338a40f685aa44afcb07f59f43c0877",
+      "game/levels/level_09.json": "bc79e4ec4f31c0e5df2eba23b687fa56e3a27a085f88f6638d97645ea119b608",
+      "game/levels/level_10.json": "4853eeabc44928cd42737279d736f19d448393c3cb2e93387eeca178c28410af",
+      "game/levels/level_usage_config.yaml": "febc66fd5bebd8397a151472c58e55c88a2de6d2c52f242a77344473111a2815",
+      "game/levels/replay_validation.py": "0988fb8f78c997766ec33d9b9fffb53ec515d1e9c937f8b659c5b3a9e8a54cbd",
+      "game/levels/validation_runs.json": "6bf99d4081f6ba60f84552842635da36b5eac068d92df8b73892380f3ce5a02d",
+      "game/rewards/reward_config.yaml": "ebfcf7deff92b5f0bc549722298101ebba1e13fe95bfb2d0f808aa3460144e6a",
+      "game/rewards/rewards.py": "9f5ce41fb30e6bf2af015d282599c286302b6436986e5ee5cb72168737d11d50",
+      "game/rewards/test_reward.py": "fc70af56ea7a4b02a3818f679caf90aa458e06d06f5f60040bf04c8b530e870f"
+    },
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3"
+  },
+  "python": "3.13.16",
+  "gymnasium": "1.4.0",
+  "pygame": "2.6.1",
+  "yaml": "6.0.3",
+  "repo_commit": "cfc5b691af0fd35fd2941eeab6ab7816f35731eb",
+  "evaluator": {
+    "evaluate.py": "14fa792434c2da96e1a1b0e48706e40aa29b27daca9caab04d30bf7d674ae44e",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "run_sp.py": "124a6414a3712e9d079eaa9540a8f0a40b1a49fcd10234b8636f061a058d2e79"
+  }
+}

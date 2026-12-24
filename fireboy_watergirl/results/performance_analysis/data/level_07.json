@@ -1,0 +1,240 @@
+{
+  "world": {
+    "width": 1700,
+    "height": 1150,
+    "ground_y": 1085
+  },
+  "platforms": [
+    [
+      300,
+      875,
+      460,
+      14
+    ],
+    [
+      940,
+      875,
+      460,
+      14
+    ],
+    [
+      300,
+      665,
+      1100,
+      14
+    ],
+    [
+      180,
+      770,
+      100,
+      14
+    ]
+  ],
+  "hazards": [
+    {
+      "rect": [
+        520,
+        863,
+        105,
+        12
+      ],
+      "type": "water"
+    },
+    {
+      "rect": [
+        1250,
+        863,
+        105,
+        12
+      ],
+      "type": "lava"
+    }
+  ],
+  "buttons": [
+    {
+      "id": "L11_PRE",
+      "rect": [
+        820,
+        657,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L11_TOP_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "green"
+    },
+    {
+      "id": "L11_POST",
+      "rect": [
+        1180,
+        657,
+        58,
+        8
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L11_TOP_GATE"
+      ],
+      "required_players": 1,
+      "allow_crate": false,
+      "color": "green"
+    }
+  ],
+  "levers": [
+    {
+      "id": "L11_LIFT_LOW",
+      "rect": [
+        720,
+        1075,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L11_ELEVATOR"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "purple",
+      "direction": -1
+    },
+    {
+      "id": "L11_LIFT_HIGH",
+      "rect": [
+        990,
+        865,
+        30,
+        10
+      ],
+      "active": false,
+      "owner": "any",
+      "targets": [
+        "L11_ELEVATOR"
+      ],
+      "required_players": 1,
+      "on_direction": 1,
+      "color": "purple",
+      "direction": -1
+    }
+  ],
+  "doors": [
+    {
+      "id": "L11_TOP_GATE",
+      "rect": [
+        1000,
+        520,
+        30,
+        145
+      ],
+      "open_fraction": 0.0,
+      "full_height": 145,
+      "speed": 12,
+      "color": "green"
+    }
+  ],
+  "elevators": [
+    {
+      "id": "L11_ELEVATOR",
+      "rect": [
+        805,
+        1073,
+        90,
+        12
+      ],
+      "start_y": 1073,
+      "end_y": 863,
+      "speed": 9,
+      "color": "purple"
+    }
+  ],
+  "crates": [],
+  "flowers": [
+    {
+      "rect": [
+        563,
+        735,
+        18,
+        18
+      ],
+      "owner": "fire",
+      "collected": false
+    },
+    {
+      "rect": [
+        1293,
+        735,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    },
+    {
+      "rect": [
+        212,
+        725,
+        18,
+        18
+      ],
+      "owner": "water",
+      "collected": false
+    }
+  ],
+  "goals": [
+    {
+      "rect": [
+        1260,
+        587,
+        62,
+        78
+      ],
+      "owner": "fire"
+    },
+    {
+      "rect": [
+        1360,
+        587,
+        62,
+        78
+      ],
+      "owner": "water"
+    }
+  ],
+  "target_modes": {},
+  "schema_version": 1,
+  "source_version": "V3",
+  "level_id": 7,
+  "original_map_id": 11,
+  "name": "Central Lift",
+  "difficulty": "HARD",
+  "split": "train",
+  "spawns": {
+    "fire": [
+      260,
+      1043
+    ],
+    "water": [
+      330,
+      1043
+    ]
+  },
+  "ground_is_implicit": true,
+  "coordination": "Điều khiển thang nâng và tiếp cận tầng trên; relay qua cửa cuối",
+  "display": {
+    "crop_top": 287,
+    "fixed_view": true
+  },
+  "max_lives": 1,
+  "success_condition": "both players overlap own exit without death",
+  "target_modes_resolved": {
+    "L11_TOP_GATE": "any",
+    "L11_ELEVATOR": "any"
+  }
+}

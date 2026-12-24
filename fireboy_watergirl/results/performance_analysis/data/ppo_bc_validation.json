@@ -1,0 +1,24 @@
+{
+  "archive": "FWG_PPOBC_9600_full.zip",
+  "archive_sha256": "49c633167c2a9981cdb40d1a60b3d3c28574cf5f3e09852a5deff77c6a51ec5b",
+  "profile": "ppo_bc_only",
+  "repo_commit": "97fea543ca88db4fe8b75eb1a3718ac4b423622c",
+  "source_sha256": "64caf0240737318bd2a6d616859d1695eb7193d583589b0d77f24877f8284d30",
+  "cells": 96,
+  "episodes": 9600,
+  "physics_ticks": 18106324,
+  "checkpoints": 40,
+  "trace_count": 9600,
+  "verified": [
+    "zip_crc",
+    "source_complete_sha256",
+    "checkpoint_files_sha256",
+    "trace_sha256",
+    "episode_keys_role_assignments_seed_schedule",
+    "recomputed_metrics_tables",
+    "sp_log_and_hproxy_identity",
+    "paired_comparison"
+  ],
+  "raw_traces_in_git": false,
+  "models_rerun": false
+}
