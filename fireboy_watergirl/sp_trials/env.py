@@ -23,6 +23,9 @@ class Trial(TransferEnv):
         self.variant = variant
         self.color_trial = variant in color_hint.VARIANTS
         self.training = training
+        if training and variant == l05.SHORT:
+            # Native timeout sets truncated, so the PPO critic still bootstraps.
+            self.native.max_steps = self.max_steps = l05.TRAIN_LIMIT
         self.prefix = 0
         self.offsets = []
         self.finished = []
@@ -213,6 +216,8 @@ class Trial(TransferEnv):
             if l == 5:
                 self.enabled = v in ("rear", "full", "relay", "relay_lr", *l05.COMPLETE)
                 l05.advance(self, old, s)
+                if not self.training and v in ("relay_complete_lr", l05.SHORT):
+                    l05.diagnostics(self, old, s)
             if l >= 6:
                 full = v in ("full", *CURRICULA)
                 if l == 7:

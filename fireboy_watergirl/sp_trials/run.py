@@ -13,7 +13,7 @@ from training.common.models import ActorCritic, sample
 from training.common.rollout import Collector, stack
 from training.common.logging import append, trim
 from training.common.checkpoint import load, save, state_digest
-from . import role_ppo
+from . import role_ppo, l05
 from .env import CURRICULA, Trial, LEVELS, SPLIT, LONG_GAMMA
 
 
@@ -102,7 +102,10 @@ def config(l, v, seed, profile):
         cfg["budget"] = 5_000_000
     if profile == "smoke":
         cfg["budget"] = 512
-    if v in ("lr", "relay_lr", "relay_complete_lr"):
+    if v == l05.SHORT:
+        cfg["evaluation_horizon"] = cfg["horizon"]
+        cfg["horizon"] = l05.TRAIN_LIMIT
+    if v in ("lr", "relay_lr", "relay_complete_lr", l05.SHORT):
         cfg["learning_rate"] = 1e-4
     elif v == "entropy":
         cfg["entropy"] = 0.02

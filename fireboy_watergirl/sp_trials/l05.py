@@ -2,7 +2,9 @@
 
 from supplementary_experiment.level_05.relay import Relay, on_plate, ROLES
 
-COMPLETE = ("relay_complete", "relay_complete_lr")
+SHORT = "relay_complete_lr_900"
+TRAIN_LIMIT = 900
+COMPLETE = ("relay_complete", "relay_complete_lr", SHORT)
 
 VARIANTS = (
     *COMPLETE,
@@ -61,3 +63,25 @@ def advance(env, old, new):
             )
         if "return_pass" in extra:
             env.once("both_supported", 1.0)
+
+
+def diagnostics(env, old, new):
+    """Evaluation only. No observation, reward or action changes."""
+    gate = new["doors"][0]
+    left = gate["closed_rect"][0]
+    for who in ROLES:
+        p = new["players"][who]
+        x, _, w, _ = p["rect"]
+        if p["at_goal"]:
+            env.mark("goal_" + who)
+        elif old["players"][who]["at_goal"]:
+            env.mark("left_goal_" + who)
+        if x < old["players"][who]["rect"][0] - 5:
+            env.mark("backward_displacement_" + who)
+        if x + w >= left:
+            env.mark("gate_edge_" + who)
+    if all(new["players"][a]["rect"][0] + new["players"][a]["rect"][2] == left
+           for a in ROLES) and not gate["open_fraction"]:
+        env.mark("both_at_closed_gate")
+    if all("goal_" + a in env.events for a in ROLES):
+        env.mark("both_visited_goals")
