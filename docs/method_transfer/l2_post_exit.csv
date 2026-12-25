@@ -1,0 +1,17 @@
+pair,sp_role,train_seed,n,reached,median_first_tick,continued_ticks,median_remaining_ticks,with_new_decision,median_new_decisions,died_after_entry,total_sp_role_deaths,partner_never_reached_given_sp_reached
+sp_sp,fire,all,300,300,80.0,298,7.0,298,4.0,0,0,0
+sp_sp,fire,0,100,100,73.0,100,14.0,100,7.0,0,0,0
+sp_sp,fire,1,100,100,80.0,100,7.0,100,4.0,0,0,0
+sp_sp,fire,2,100,100,80.0,98,5.0,98,3.0,0,0,0
+sp_hp,fire,all,300,294,80.0,294,171.5,294,86.0,0,0,286
+sp_hp,fire,0,100,100,73.0,100,256.0,100,128.0,0,0,93
+sp_hp,fire,1,100,99,80,99,149,99,75,0,0,98
+sp_hp,fire,2,100,95,84,95,139,95,70,0,0,95
+sp_sp,water,all,300,300,87.0,3,0.0,2,0.0,0,0,0
+sp_sp,water,0,100,100,87.0,1,0.0,1,0.0,0,0,0
+sp_sp,water,1,100,100,87.0,0,0.0,0,0.0,0,0,0
+sp_sp,water,2,100,100,85.0,2,0.0,1,0.0,0,0,0
+sp_hp,water,all,300,291,87,291,97,290,48,101,103,264
+sp_hp,water,0,100,95,97,95,92,95,46,45,45,87
+sp_hp,water,1,100,98,87.0,98,196.0,98,97.5,9,10,87
+sp_hp,water,2,100,98,85.0,98,80.0,97,40.0,47,48,90

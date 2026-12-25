@@ -2,6 +2,12 @@
 
 Đọc [báo cáo](method_transfer_evaluation_report.md), [môi trường](environment_comparison.md), [thành phần](method_component_comparison.md) và [điều chỉnh](adaptation_analysis.md). Bản HTML gộp bốn phần, có nhúng hình. Tên tệp theo nội dung.
 
+### [State distribution shift khi đổi đồng đội](method_transfer_evaluation_report.md#state-distribution-shift)
+
+Ở L2, khi Watergirl do SP điều khiển đã tới cửa, số quyết định mới trung vị tăng từ 0 khi tự chơi lên 48 khi ghép HProxy. Xem [bảng theo vai và seed](l2_post_exit.csv). Để tạo lại bảng, chạy `python post_exit_exposure.py` trong thư mục này bằng Python 3.10 trở lên. Script chỉ đọc log đánh giá đã lưu và dùng thư viện chuẩn.
+
+Mỗi vai có một hàng gộp (train_seed = all) và ba hàng theo seed. Chỉ cộng các hàng cùng cấp. Hai hàng SP + SP theo vai dùng chung 300 episode. Với các lượt đã tới đích, số quyết định mới bằng tổng số quyết định trừ số thứ tự quyết định chứa tick chạm cửa đầu tiên, tính từ 1. Số tick còn lại tính tới khi lượt chơi kết thúc, bao gồm cả thời gian ở ngoài vùng đích.
+
 ## Tái tạo kết quả
 
 Giải nén và chạy trong thư mục có notebook, dùng Python 3.12. Chạy kiểm tra SHA trước khi tái tạo vì việc ghi lại hình có thể làm thay đổi byte theo nền tảng.

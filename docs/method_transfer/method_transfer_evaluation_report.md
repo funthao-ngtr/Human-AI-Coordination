@@ -79,6 +79,35 @@ Mốc tham khảo là [Carroll và cộng sự, NeurIPS 2019, Figure 4a](https:/
 
 **Đánh đổi.** Trong 4.800 episode mỗi phương pháp, PPO-BC có 851 thắng, 1.791 chết, 2.158 timeout. SP có 450 thắng, 1.808 chết, 2.542 timeout. Chênh lệch 401 lượt thắng đi cùng 384 lượt hết giờ và 17 lượt chết ít hơn. Các lượt thắng PPO-BC dài trung bình 8,29 giây so với 5,52 giây của SP. Tại L3, số tương ứng là 7,39 và 4,41 giây. Thành phần lượt thắng khác nhau nên không thể suy ra PPO-BC làm chậm cùng một nhiệm vụ trong cùng tình huống.
 
+## State distribution shift
+
+**Khi đổi đồng đội, cùng một policy có thể phải ra quyết định trong những tình huống ít gặp khi tự chơi.** Trong Overcooked, câu hỏi là cách phân công và di chuyển của đối tác thay đổi trạng thái nhà bếp như thế nào. Trong Fireboy & Watergirl, điều kiện kết thúc còn quyết định liệu agent có phải tiếp tục hành động sau khi đã tới cửa hay không.
+
+### Overcooked · Thay đổi quy ước phối hợp
+
+Khi tự chơi, hai đầu bếp dùng chung policy. Qua huấn luyện, họ có thể hình thành quy ước ổn định về người lấy nguyên liệu, người giao súp và vị trí bàn giao. Những quy ước này ảnh hưởng đến các trạng thái mà mỗi đầu bếp thường gặp.
+
+Khi thay một đầu bếp bằng HProxy, đối tác có thể chọn công việc khác, đổi thứ tự thao tác hoặc đi qua lối mà SP định dùng. Chẳng hạn, nếu cả hai cùng đi lấy nguyên liệu, SP có thể phải đổi đường hoặc chuyển sang lấy đĩa. Khả năng thích nghi lúc này phụ thuộc vào việc SP có thay đổi hành động khi trạng thái nhà bếp lệch khỏi quy ước quen thuộc hay không.
+
+Điểm trung bình của SP giảm từ **226,91 xuống 57,95** khi đổi đối tác. Riêng Forced Coordination giảm từ 178,60 xuống 13,97. [Log Overcooked](data/oc_self_play_episodes.csv) ghi điểm và số súp theo lượt. Các tình huống trên là giả thuyết. Để kiểm tra, cần so sánh tần suất hai agent cùng chọn một nhiệm vụ, chặn đường hoặc bỏ lỡ bàn giao giữa hai cách ghép.
+
+### Fireboy & Watergirl · Khi tới cửa vẫn phải tiếp tục hành động
+
+Ở L2, **Watergirl do SP điều khiển chạm cửa lần đầu tại tick 87 theo trung vị ở cả hai cách ghép**. Khác biệt lớn xuất hiện sau lần chạm đó. Đội chỉ thắng khi cả hai nhân vật cùng ở đúng cửa trong một tick. Nếu đối tác chưa tới, Watergirl vẫn phải giữ an toàn và có mặt ở cửa khi đồng đội đến.
+
+| L2 · Vai do SP điều khiển | Từng tới cửa | Có quyết định mới sau khi tới | Số quyết định mới trung vị | Chết sau khi tới |
+|---|---:|---:|---:|---:|
+| Watergirl · SP + SP | 300/300 | 2/300 | 0 | 0/300 |
+| Watergirl · SP + HProxy | 291/300 | 290/291 | 48 | 101/291 |
+| Fireboy · SP + SP | 300/300 | 298/300 | 4 | 0/300 |
+| Fireboy · SP + HProxy | 294/300 | 294/294 | 86 | 0/294 |
+
+Ba cột cuối chỉ xét các lượt nhân vật đã tới cửa. Một lệnh có thể kéo dài hai tick. Chỉ tính những quyết định bắt đầu sau lần chạm đầu tiên, kể cả khi nhân vật đã rời cửa. Hai hàng tự chơi cùng mô tả 300 lượt theo hai vai.
+
+Khi tự chơi, 296/300 lượt kết thúc tại tick 85 hoặc 87. Khi SP làm Watergirl và ghép HProxy, 264/291 lượt Watergirl tới cửa nhưng Fireboy chưa từng tới cửa trước khi lượt chơi kết thúc. Trong [lượt 810031, seed 0](../../fireboy_watergirl/results/failure_analysis/self_play_by_level.md#l2), Watergirl ở cửa từ tick 87 đến 104, nhảy sang phải ở tick 105 rồi rơi xuống acid ở tick 173. Fireboy cũng phải ra nhiều quyết định hơn sau khi đổi đối tác nhưng không chết sau khi tới cửa. Vì vậy, thời gian phải tiếp tục chơi chỉ giải thích một phần khác biệt giữa hai vai.
+
+**Giới hạn bằng chứng.** [Kết quả theo seed](l2_post_exit.csv) đo sự thay đổi về cơ hội ra quyết định sau khi tới cửa giữa hai điều kiện đánh giá với checkpoint cuối. Việc SP ít gặp các trạng thái này trong suốt quá trình huấn luyện vẫn là giả thuyết. Có thể kiểm tra bằng cách ghi cùng chỉ số trong rollout huấn luyện và thử can thiệp giữ vị trí an toàn ở cửa trên cùng các seed đánh giá.
+
 ## Khả năng chuyển giao và độ tin cậy
 
 - **Điểm chung** là SP mất nhiều hiệu suất khi rời đối tác quen. Trên FWG, SP giảm từ 53,33% xuống 9,38%. PPO-BC thay đổi từ 17,42% với BC sang 17,73% với HProxy. Độ giảm nhỏ phải đọc cùng mức xuất phát thấp và khác biệt về đối tác quen.
