@@ -4,11 +4,13 @@ from copy import deepcopy
 from functools import lru_cache
 from environment.transfer_env import TransferEnv
 from environment.transfer_features import GAMMA
+from . import platforms
 from . import l03, l04, l05, l06, l07, navigation, routes
 
 LEVELS = {3: l03, 4: l04, 5: l05, 6: l06, 7: l07}
 ROLES = ("fire", "water")
 LONG_GAMMA = 0.999
+CURRICULA = ("curriculum", *platforms.VARIANTS)
 SPLIT = ("individual", "mixed", "mixed_hazard")
 
 
@@ -23,16 +25,16 @@ class Trial(TransferEnv):
         self.offsets = []
         self.finished = []
         self.extra = (
-            variant in ("features", "path_features", "full", "curriculum")
+            variant in ("features", "path_features", "full", *CURRICULA)
             and level_id >= 6
         )
 
     def reset(self, **kw):
         if self.prefix:
-            if not self.training or self.variant != "curriculum":
+            if not self.training or self.variant not in CURRICULA:
                 raise ValueError("Only training curriculum can use a prefix")
             offsets = self.offsets
-            restored = deepcopy(bank(self.level_id)[self.prefix])
+            restored = deepcopy(bank(self.level_id, self.variant)[self.prefix])
             self.__dict__.update(
                 restored.__dict__,
                 prefix=self.prefix,
@@ -42,6 +44,11 @@ class Trial(TransferEnv):
             return self.observe(), dict(
                 true_state=self.state, duration=0, physics_ticks=self.prefix
             )
+        self.steps_detector = (
+            platforms.Steps(self.level_id)
+            if self.variant in platforms.VARIANTS
+            else None
+        )
         self.events = {}
         self.best = {}
         self.launch = {}
@@ -65,6 +72,10 @@ class Trial(TransferEnv):
             if len(self.state["platforms"]) >= 8:
                 raise ValueError("No spare platform slot")
             for a, b in (ROLES, ROLES[::-1]):
+                if self.variant in ("platform_obs", "platform_full"):
+                    if len(self.state["platforms"]) > 6:
+                        raise ValueError("No spare observation slot")
+                    o[a][120:136] = self.steps_detector.features(self.state, a)
                 o[a][136:152] = navigation.features(self, self.state, a, b)
         return o
 
@@ -186,7 +197,7 @@ class Trial(TransferEnv):
                 self.enabled = v in ("rear", "full", "relay", "relay_lr")
                 l05.advance(self, old, s)
             if l >= 6:
-                full = v in ("full", "curriculum")
+                full = v in ("full", *CURRICULA)
                 if l == 7:
                     self.enabled = full or v == "lift"
                     l07.lift(self, old, s)
@@ -196,6 +207,9 @@ class Trial(TransferEnv):
                 if self.training and (self.enabled or v == "no_nav"):
                     self.parts["navigation_progress"] = 0.0
                 navigation.floors(self, old, s)
+                if self.steps_detector:
+                    self.enabled = v in ("platform_reward", "platform_full")
+                    self.steps_detector.tick(self, old, s)
         return (float(sum(self.parts.values())) if self.training else base), t, q, info
 
     def step(self, action):
@@ -219,9 +233,9 @@ class Trial(TransferEnv):
 
 
 @lru_cache(maxsize=2)
-def bank(level):
+def bank(level, variant="curriculum"):
     """Materialize exact native histories once, with no demonstration gradients."""
-    env = Trial(level, "curriculum")
+    env = Trial(level, variant)
     env.reset(seed=0)
     states = {}
     for pair in routes.actions(level):

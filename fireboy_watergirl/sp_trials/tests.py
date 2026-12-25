@@ -110,7 +110,7 @@ class Experiments(unittest.TestCase):
     def test_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
             a, b = Path(tmp) / "a", Path(tmp) / "b"
-            for l, v in [(4, "mixed"), (7, "curriculum")]:
+            for l, v in [(4, "mixed"), (7, "curriculum"), (6, "platform_full")]:
                 cfg = config(l, v, 0, "smoke")
                 x, y = a / str(l), b / str(l)
                 train(cfg, x, stop=4)

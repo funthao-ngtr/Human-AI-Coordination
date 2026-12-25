@@ -14,14 +14,14 @@ from training.common.rollout import Collector, stack
 from training.common.logging import append, trim
 from training.common.checkpoint import load, save, state_digest
 from . import role_ppo
-from .env import Trial, LEVELS, SPLIT, LONG_GAMMA
+from .env import CURRICULA, Trial, LEVELS, SPLIT, LONG_GAMMA
 
 
 class Rollouts(Collector):
     def reset(self, i):
         env = self.envs[i]
         env.prefix = 0
-        if self.cfg["variant"] == "curriculum":
+        if self.cfg["variant"] in CURRICULA:
             f = self.ticks / self.cfg["budget"]
             starts = LEVELS[self.cfg["level"]].STARTS
             # Reverse curriculum. Keep 25% original spawns, finish on 100%.
@@ -114,8 +114,10 @@ def config(l, v, seed, profile):
         cfg["gamma_tick"] = LONG_GAMMA
     if l == 3 and profile != "smoke":
         cfg["checkpoint_interval"] = 100_000
-    if l >= 6 and v in ("features", "path_features", "full", "curriculum"):
+    if l >= 6 and v in ("features", "path_features", "full", *CURRICULA):
         cfg["interface"] = "sp-trials-platform-slot-v1"
+    if v in ("platform_obs", "platform_full"):
+        cfg["interface"] = "sp-trials-step-slot-v2"
     return cfg
 
 

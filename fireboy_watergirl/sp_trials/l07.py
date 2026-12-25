@@ -10,6 +10,9 @@ VARIANTS = (
     "relay",
     "full",
     "curriculum",
+    "platform_obs",
+    "platform_reward",
+    "platform_full",
 )
 STARTS = (72, 116, 208, 240, 284, 362, 480, 550, 630, 842, 934)
 ROUTE = ((None, 0, 0), (3, 190, 350), (2, 370, 190))
