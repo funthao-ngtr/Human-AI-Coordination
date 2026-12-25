@@ -4,13 +4,14 @@ from copy import deepcopy
 from functools import lru_cache
 from environment.transfer_env import TransferEnv
 from environment.transfer_features import GAMMA
-from . import platforms
+from . import platforms, button_pair
 from . import l03, l04, l05, l06, l07, navigation, routes
 
 LEVELS = {3: l03, 4: l04, 5: l05, 6: l06, 7: l07}
 ROLES = ("fire", "water")
 LONG_GAMMA = 0.999
-CURRICULA = ("curriculum", *platforms.VARIANTS)
+PLATFORM = (*platforms.VARIANTS, button_pair.VARIANT)
+CURRICULA = ("curriculum", *PLATFORM)
 SPLIT = ("individual", "mixed", "mixed_hazard")
 
 
@@ -46,7 +47,7 @@ class Trial(TransferEnv):
             )
         self.steps_detector = (
             platforms.Steps(self.level_id)
-            if self.variant in platforms.VARIANTS
+            if self.variant in PLATFORM
             else None
         )
         self.events = {}
@@ -62,6 +63,7 @@ class Trial(TransferEnv):
         super().reset(**kw)
         if self.level_id == 5:
             self.relay = l05.Relay(self.state)
+        self.handoff = button_pair.Handoff(self.state) if self.variant == button_pair.VARIANT else None
         self.ready = True
         return self.observe(), dict(true_state=self.state, duration=0, physics_ticks=0)
 
@@ -72,10 +74,13 @@ class Trial(TransferEnv):
             if len(self.state["platforms"]) >= 8:
                 raise ValueError("No spare platform slot")
             for a, b in (ROLES, ROLES[::-1]):
-                if self.variant in ("platform_obs", "platform_full"):
+                if self.variant in ("platform_obs", "platform_full", button_pair.VARIANT):
                     if len(self.state["platforms"]) > 6:
                         raise ValueError("No spare observation slot")
                     o[a][120:136] = self.steps_detector.features(self.state, a)
+                if self.handoff:
+                    # Unused third row of the button group (24 + 8*16 + 4*16 + 2*16).
+                    o[a][248:264] = self.handoff.features(self, self.state, a, b)
                 o[a][136:152] = navigation.features(self, self.state, a, b)
         return o
 
@@ -138,11 +143,13 @@ class Trial(TransferEnv):
 
     def relay_tick(self, old, s):
         # Only count passage inside the aperture, not running below the gate.
-        u, v, w, h = s["doors"][0]["closed_rect"]
+        pair = self.handoff.pair if self.handoff else None
+        door, front, rear = (pair.door, pair.front, pair.rear) if pair else (0, 0, 1)
+        u, v, w, h = s["doors"][door]["closed_rect"]
         right = u + w
         first = self.first
         if first and not all(self.passed(a) for a in ROLES):
-            self.hold = self.hold + 1 if self.on_button(old, first, 1) else 0
+            self.hold = self.hold + 1 if self.on_button(old, first, rear) else 0
             if self.hold >= 10:
                 self.once("takeover", 0.5)
         for a, b in (ROLES, ROLES[::-1]):
@@ -151,9 +158,9 @@ class Trial(TransferEnv):
             x, y, width, height = s["players"][a]["rect"]
             ox, oy, _, _ = old["players"][a]["rect"]
             inside = v <= y <= v + h - height and v <= oy <= v + h - height
-            idx = int(first is not None)
+            idx = rear if first else front
             help_ok = self.on_button(old, b, idx) and not self.on_button(old, a, idx)
-            phase = "rear" if idx else "front"
+            phase = "rear" if first else "front"
             if inside and help_ok and x > ox:
                 self.progress(phase + "_progress", (x - u + 250) / (250 + w), 1.0)
             if not inside or x + width <= u:
@@ -167,7 +174,7 @@ class Trial(TransferEnv):
                 if not self.first:
                     self.first = a
                 if self.support[a]:
-                    self.once(phase + "_pass", 1.0 if not idx else 1.5)
+                    self.once(phase + "_pass", 1.0 if not first else 1.5)
         if all(self.passed(a) for a in ROLES):
             self.once("both_passed", 1.0)
 
@@ -205,13 +212,16 @@ class Trial(TransferEnv):
                     self.enabled = full or v == "lift"
                     l07.lift(self, old, s)
                 self.enabled = full or v == "relay"
-                self.relay_tick(old, s)
+                if self.handoff:
+                    self.handoff.tick(self, old, s)
+                else:
+                    self.relay_tick(old, s)
                 self.enabled = full or v in ("path", "path_features")
                 if self.training and (self.enabled or v == "no_nav"):
                     self.parts["navigation_progress"] = 0.0
                 navigation.floors(self, old, s)
                 if self.steps_detector:
-                    self.enabled = v in ("platform_reward", "platform_full")
+                    self.enabled = v in ("platform_reward", "platform_full", button_pair.VARIANT)
                     self.steps_detector.tick(self, old, s)
         return (float(sum(self.parts.values())) if self.training else base), t, q, info
 

@@ -49,6 +49,7 @@ def features(env, s, a, b):
     p = s["players"][a]
     u, v, _, h = p["rect"]
     surf = env.surface(s, a)
+    front, rear = (env.handoff.pair.front, env.handoff.pair.rear) if env.handoff else (0, 1)
     return [
         (surf + 1) / 8,
         env.stage[a] / 6,
@@ -62,8 +63,8 @@ def features(env, s, a, b):
         env.riding(s, b),
         env.passed(a),
         env.passed(b),
-        env.on_button(s, a, 0),
-        env.on_button(s, a, 1),
-        env.on_button(s, b, 0),
-        env.on_button(s, b, 1),
+        env.on_button(s, a, front),
+        env.on_button(s, a, rear),
+        env.on_button(s, b, front),
+        env.on_button(s, b, rear),
     ]

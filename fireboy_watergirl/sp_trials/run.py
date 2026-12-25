@@ -120,6 +120,8 @@ def config(l, v, seed, profile):
         cfg["interface"] = "sp-trials-platform-slot-v1"
     if v in ("platform_obs", "platform_full"):
         cfg["interface"] = "sp-trials-step-slot-v2"
+    if v == "platform_button":
+        cfg["interface"] = "sp-trials-button-pair-v1"
     return cfg
 
 

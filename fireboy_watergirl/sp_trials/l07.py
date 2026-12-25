@@ -13,6 +13,7 @@ VARIANTS = (
     "platform_obs",
     "platform_reward",
     "platform_full",
+    "platform_button",
 )
 STARTS = (72, 116, 208, 240, 284, 362, 480, 550, 630, 842, 934)
 ROUTE = ((None, 0, 0), (3, 190, 350), (2, 370, 190))
@@ -47,9 +48,13 @@ def target(env, s, who):
         if x > 630:
             return 670, 875, -1
     if k == 3:
+        if env.handoff and not env.passed(who):
+            return env.handoff.target(env, s, who), env.handoff.pair.floor, 0
         if not env.passed(who):
             return env.button_target(s, who), 665, 0
         if env.must_hold(who):
+            if env.handoff:
+                return env.handoff.target(env, s, who), env.handoff.pair.floor, 0
             return 1200, 665, 0
         return env.exit_target(s, who)
     return next_surface(env, s, who, ROUTE[k])
