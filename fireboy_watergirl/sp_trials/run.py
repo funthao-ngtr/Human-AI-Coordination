@@ -122,6 +122,8 @@ def config(l, v, seed, profile):
         cfg["interface"] = "sp-trials-step-slot-v2"
     if v == "platform_button":
         cfg["interface"] = "sp-trials-button-pair-v1"
+    if v in ("platform_color", "platform_blind"):
+        cfg["interface"] = "sp-trials-" + v + "-v1"
     return cfg
 
 

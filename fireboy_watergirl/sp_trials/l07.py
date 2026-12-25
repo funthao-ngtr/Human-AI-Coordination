@@ -14,6 +14,8 @@ VARIANTS = (
     "platform_reward",
     "platform_full",
     "platform_button",
+    "platform_color",
+    "platform_blind",
 )
 STARTS = (72, 116, 208, 240, 284, 362, 480, 550, 630, 842, 934)
 ROUTE = ((None, 0, 0), (3, 190, 350), (2, 370, 190))
@@ -48,6 +50,8 @@ def target(env, s, who):
         if x > 630:
             return 670, 875, -1
     if k == 3:
+        if env.color_trial:
+            return None
         if env.handoff and not env.passed(who):
             return env.handoff.target(env, s, who), env.handoff.pair.floor, 0
         if not env.passed(who):

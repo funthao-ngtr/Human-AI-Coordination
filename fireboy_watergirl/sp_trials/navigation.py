@@ -30,7 +30,10 @@ def floors(env, old, s):
             and s["players"][a]["rect"][0] <= 1170
         ):
             env.mark("left_of_lever_" + a)
-        x, y, d = spec.target(env, s, a)
+        waypoint = spec.target(env, s, a)
+        if waypoint is None:
+            continue
+        x, y, d = waypoint
         # Bounded, non-repeatable approach credit for each waypoint.
         p = s["players"][a]["rect"]
         if k == env.stage[a]:
@@ -45,12 +48,15 @@ def floors(env, old, s):
 
 def features(env, s, a, b):
     spec = l06 if env.level_id == 6 else l07
-    x, y, d = spec.target(env, s, a)
+    waypoint = spec.target(env, s, a)
+    if waypoint is None:
+        return [0] * 8 + [env.riding(s, a), env.riding(s, b)] + [0] * 6
+    x, y, d = waypoint
     p = s["players"][a]
     u, v, _, h = p["rect"]
     surf = env.surface(s, a)
     front, rear = (env.handoff.pair.front, env.handoff.pair.rear) if env.handoff else (0, 1)
-    return [
+    common = [
         (surf + 1) / 8,
         env.stage[a] / 6,
         env.stage[b] / 6,
@@ -61,6 +67,10 @@ def features(env, s, a, b):
         d,
         env.riding(s, a),
         env.riding(s, b),
+    ]
+    if env.color_trial:
+        return common + [0] * 6
+    return common + [
         env.passed(a),
         env.passed(b),
         env.on_button(s, a, front),

@@ -14,6 +14,8 @@ VARIANTS = (
     "platform_reward",
     "platform_full",
     "platform_button",
+    "platform_color",
+    "platform_blind",
 )
 ROUTE = (
     (3, 1580, 1430),
@@ -37,6 +39,8 @@ def target(env, s, who):
             if p["rect"][0] > edge - 30:
                 return edge, 925, -1
     if k == 4:
+        if env.color_trial:
+            return None
         if env.handoff and not env.passed(who):
             return env.handoff.target(env, s, who), env.handoff.pair.floor, 0
         if not env.passed(who):

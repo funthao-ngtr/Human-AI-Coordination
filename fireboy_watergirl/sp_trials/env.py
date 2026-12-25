@@ -4,13 +4,13 @@ from copy import deepcopy
 from functools import lru_cache
 from environment.transfer_env import TransferEnv
 from environment.transfer_features import GAMMA
-from . import platforms, button_pair
+from . import platforms, button_pair, color_hint
 from . import l03, l04, l05, l06, l07, navigation, routes
 
 LEVELS = {3: l03, 4: l04, 5: l05, 6: l06, 7: l07}
 ROLES = ("fire", "water")
 LONG_GAMMA = 0.999
-PLATFORM = (*platforms.VARIANTS, button_pair.VARIANT)
+PLATFORM = (*platforms.VARIANTS, button_pair.VARIANT, *color_hint.VARIANTS)
 CURRICULA = ("curriculum", *PLATFORM)
 SPLIT = ("individual", "mixed", "mixed_hazard")
 
@@ -21,6 +21,7 @@ class Trial(TransferEnv):
             raise ValueError((level_id, variant))
         super().__init__(level_id)
         self.variant = variant
+        self.color_trial = variant in color_hint.VARIANTS
         self.training = training
         self.prefix = 0
         self.offsets = []
@@ -61,6 +62,8 @@ class Trial(TransferEnv):
         self.support = {a: False for a in ROLES}
         self.ready = False
         super().reset(**kw)
+        if self.color_trial:
+            self.shaping = color_hint.Shaping(self.state)
         if self.level_id == 5:
             self.relay = l05.Relay(self.state)
         self.handoff = button_pair.Handoff(self.state) if self.variant == button_pair.VARIANT else None
@@ -68,13 +71,17 @@ class Trial(TransferEnv):
         return self.observe(), dict(true_state=self.state, duration=0, physics_ticks=0)
 
     def observe(self):
-        o = super().observe()
+        if self.color_trial:
+            o = color_hint.observe(self.state, self.history, self.native.level,
+                                   self.variant == "platform_color")
+        else:
+            o = super().observe()
         if self.extra and self.ready:
             # The last platform slot is padding for both maps (6 and 4 platforms).
             if len(self.state["platforms"]) >= 8:
                 raise ValueError("No spare platform slot")
             for a, b in (ROLES, ROLES[::-1]):
-                if self.variant in ("platform_obs", "platform_full", button_pair.VARIANT):
+                if self.variant in ("platform_obs", "platform_full", button_pair.VARIANT, *color_hint.VARIANTS):
                     if len(self.state["platforms"]) > 6:
                         raise ValueError("No spare observation slot")
                     o[a][120:136] = self.steps_detector.features(self.state, a)
@@ -212,7 +219,9 @@ class Trial(TransferEnv):
                     self.enabled = full or v == "lift"
                     l07.lift(self, old, s)
                 self.enabled = full or v == "relay"
-                if self.handoff:
+                if self.color_trial:
+                    color_hint.record(self, s)
+                elif self.handoff:
                     self.handoff.tick(self, old, s)
                 else:
                     self.relay_tick(old, s)
@@ -221,7 +230,7 @@ class Trial(TransferEnv):
                     self.parts["navigation_progress"] = 0.0
                 navigation.floors(self, old, s)
                 if self.steps_detector:
-                    self.enabled = v in ("platform_reward", "platform_full", button_pair.VARIANT)
+                    self.enabled = v in ("platform_reward", "platform_full", button_pair.VARIANT, *color_hint.VARIANTS)
                     self.steps_detector.tick(self, old, s)
         return (float(sum(self.parts.values())) if self.training else base), t, q, info
 
