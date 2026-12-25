@@ -102,7 +102,7 @@ def config(l, v, seed, profile):
         cfg["budget"] = 5_000_000
     if profile == "smoke":
         cfg["budget"] = 512
-    if v in ("lr", "relay_lr"):
+    if v in ("lr", "relay_lr", "relay_complete_lr"):
         cfg["learning_rate"] = 1e-4
     elif v == "entropy":
         cfg["entropy"] = 0.02
@@ -110,6 +110,8 @@ def config(l, v, seed, profile):
         cfg["epochs"] = 2
     elif v == "clip":
         cfg["ppo_clip"] = 0.1
+    if v == "jump_pulse":
+        cfg["jump_execution"] = "press_then_release"
     if v == "gamma":
         cfg["gamma_tick"] = LONG_GAMMA
     if l == 3 and profile != "smoke":

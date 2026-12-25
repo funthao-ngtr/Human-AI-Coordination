@@ -2,7 +2,10 @@
 
 from supplementary_experiment.level_05.relay import Relay, on_plate, ROLES
 
+COMPLETE = ("relay_complete", "relay_complete_lr")
+
 VARIANTS = (
+    *COMPLETE,
     "baseline",
     "rear",
     "full",
@@ -27,6 +30,22 @@ def advance(env, old, new):
             env.pay(k, v)
     if env.variant in ("full", "rear") or was_done or new["death"]:
         return
+    if env.variant in COMPLETE and "both" not in r.events:
+        if "front" not in r.events:
+            front = new["buttons"][r.front]["rect"][0]
+            best = max((new["players"][a]["rect"][0] - start) /
+                       (front - 30 - start) for a, start in zip(ROLES, r.start))
+            env.progress("front_approach", best, 0.5)
+        else:
+            env.progress("front_approach", 1.0, 0.5)
+        if r.first is not None:
+            rear = new["buttons"][r.rear]
+            x = new["players"][ROLES[r.first]]["rect"][0]
+            # First crosser only. Pay for new best progress to plate center.
+            target = rear["rect"][0] + rear["rect"][2] / 2 - 15
+            env.progress("rear_approach", (x - r.right) / (target - r.right), 1.5)
+            if on_plate(new["players"][ROLES[r.first]]["rect"], rear):
+                env.once("rear_contact", 0.5)
     if first is not None:
         rear = old["buttons"][r.rear]
         helper = old["players"][ROLES[first]]["rect"]

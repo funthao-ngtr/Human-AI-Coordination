@@ -1,6 +1,6 @@
 """L4: redistribute H1N activation/cross/exit credit, keeping the team mean."""
 
-VARIANTS = ("baseline", "individual", "mixed", "hazard", "mixed_hazard")
+VARIANTS = ("baseline", "individual", "mixed", "hazard", "mixed_hazard", "jump_pulse", "hazard_dense")
 
 
 def claims(env):
@@ -32,13 +32,18 @@ def bonus(env, old, new):
         u, _, w, _ = next(o["rect"] for o in new["hazards"] if o["type"] == kind)
         p = new["players"][who]
         x = p["rect"][0]
+        dense = env.variant == "hazard_dense"
+        if dense and p["on_ground"] and u - 110 <= x <= u - 30:
+            env.once("zone_" + who, 0.5)
         if old["players"][who]["on_ground"] and not p["on_ground"] and p["vy"] < 0:
             env.launch[who] = u - 110 <= x <= u - 25 and p["vx"] > 0
+            if env.launch[who] and dense:
+                env.once("takeoff_" + who, 1.0)
         if env.launch.get(who) and not p["on_ground"]:
-            env.progress("flight_" + who, (x + 30 - u) / (w + 30), 0.5)
+            env.progress("flight_" + who, (x + 30 - u) / (w + 30), 1.0 if dense else 0.5)
         if p["on_ground"]:
             if env.launch.get(who) and x >= u + w:
-                env.once("safe_" + who, 1.0)
+                env.once("safe_" + who, 2.0 if dense else 1.0)
             env.launch[who] = False
 
 

@@ -174,6 +174,9 @@ class Trial(TransferEnv):
     def _tick(self, action):
         old = self.state
         l, v = self.level_id, self.variant
+        # Repeat horizontal motion, release the jump bit on tick two.
+        if v == "jump_pulse" and self.substep == 1:
+            action = tuple(int(a) % 3 for a in action)
         if l == 4:
             before = l04.claims(self)
         base, t, q, info = super()._tick(action)
@@ -191,10 +194,10 @@ class Trial(TransferEnv):
                 self.enabled = v == "lever"
                 l03.bonus(self, old, s)
             if l == 4:
-                self.enabled = v in ("hazard", "mixed_hazard")
+                self.enabled = v in ("hazard", "mixed_hazard", "hazard_dense")
                 l04.bonus(self, old, s)
             if l == 5:
-                self.enabled = v in ("rear", "full", "relay", "relay_lr")
+                self.enabled = v in ("rear", "full", "relay", "relay_lr", *l05.COMPLETE)
                 l05.advance(self, old, s)
             if l >= 6:
                 full = v in ("full", *CURRICULA)
