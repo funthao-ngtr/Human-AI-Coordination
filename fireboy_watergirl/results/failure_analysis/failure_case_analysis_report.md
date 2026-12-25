@@ -1,5 +1,7 @@
 # Vì sao đội không hoàn thành Fireboy & Watergirl?
 
+[Self-play từng level và các mốc theo tick](self_play_by_level.md) · [Chênh lệch giữa hai vai và kiểm định McNemar](../role_asymmetry/)
+
 PPO Self-play và PPO-BC với cùng HProxy · 8 level · 3 seed huấn luyện · 2 vai · 9.600 lượt chính
 
 **PPO-BC thắng thêm 401 lượt, chủ yếu nhờ ít hết giờ hơn.** Tuy nhiên, cùng một kết quả hết giờ có thể xuất phát từ các bước hoàn toàn khác nhau. Ở L8, hai nhân vật của đội Self-play thường tới cần gạt chung vào hai thời điểm khác nhau. Trong đội PPO-BC, chính PPO chưa từng tới vùng cần gạt. Cách can thiệp phù hợp cho hai đội vì thế cũng khác nhau.

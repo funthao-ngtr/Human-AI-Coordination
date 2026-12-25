@@ -1,5 +1,7 @@
 # Phân tích thất bại khi phối hợp với HProxy
 
+[Self-play từng level và các mốc theo tick](self_play_by_level.md) · [Chênh lệch giữa hai vai và kiểm định McNemar](../role_asymmetry/)
+
 [Báo cáo](failure_case_analysis_report.md) · [Phân loại](failure_taxonomy.md) · [Notebook](failure_analysis.ipynb) · [39 trajectory](failure_case_replays/README.md) · [Khó khăn](transfer_challenges.md) · [Giới hạn](research_limitations.md)
 
 Có 8.299 thất bại trong 9.600 lượt chính. L8 cho thấy hai kiểu thất bại khác nhau. SP thường đến cần khác lúc với HProxy. PPO-BC chưa vào được vùng cần chung. L7 cho thấy khoảng cách giữa việc đưa thang lên và việc nhân vật thực sự ở trên thang.
