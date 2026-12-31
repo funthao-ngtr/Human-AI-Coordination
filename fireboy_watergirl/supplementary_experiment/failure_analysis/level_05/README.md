@@ -1,6 +1,6 @@
 # Thực nghiệm bổ sung về phối hợp qua cửa ở Level 5
 
-Thư mục này nằm trong `fireboy_watergirl/supplementary_experiment/phan_tich_loi/level_05/`. Chỉ chạy sau khi nhóm đã hoàn thành training và evaluation chính. Đây là thử nghiệm riêng cho PPO Self-play, không dùng HProxy hay PPO-BC. Không có bước nào tự chạy khi import hoặc khi chạy pipeline formal.
+Thư mục này nằm trong `fireboy_watergirl/supplementary_experiment/failure_analysis/level_05/`. Chỉ chạy sau khi nhóm đã hoàn thành training và evaluation chính. Đây là thử nghiệm riêng cho PPO Self-play, không dùng HProxy hay PPO-BC. Không có bước nào tự chạy khi import hoặc khi chạy pipeline formal.
 
 ## Cách chạy
 
@@ -17,7 +17,7 @@ cd ../fwg-l5-supp/fireboy_watergirl
 **Kiểm tra đầu vào, không huấn luyện**
 
 ```bash
-python -m supplementary_experiment.phan_tich_loi.level_05 check --formal FWG_PPO_SP_L05_formal_5M_s0.zip
+python -m supplementary_experiment.failure_analysis.level_05 check --formal FWG_PPO_SP_L05_formal_5M_s0.zip
 ```
 
 Lệnh này xác nhận trạng thái train, method, level, seed, cấu hình, mã nguồn liên quan, hash checkpoint và 100 lượt stochastic self-play. COMPLETE_REVIEW_REQUIRED nghĩa là đã chạy hết ngân sách, nhóm vẫn cần rà soát kết quả. Lệnh không kiểm tra tình trạng toàn bộ các level hay các phương pháp khác.
@@ -25,7 +25,7 @@ Lệnh này xác nhận trạng thái train, method, level, seed, cấu hình, m
 **Chạy khi đã hoàn tất phần chính**
 
 ```bash
-python -m supplementary_experiment.phan_tich_loi.level_05 run --formal FWG_PPO_SP_L05_formal_5M_s0.zip
+python -m supplementary_experiment.failure_analysis.level_05 run --formal FWG_PPO_SP_L05_formal_5M_s0.zip
 ```
 
 Mặc định chạy cả rear và full. Có thể thêm `--variant rear` hoặc `--variant full` để tách phiên. Dùng `--resume` với cùng đầu vào và thư mục kết quả để tiếp tục, kể cả khi chuyển sang chạy nhánh thứ hai. Lưu cả thư mục kết quả khi kết thúc phiên Kaggle. Có thể chọn nơi lưu bằng `--out /kaggle/working/supplementary`. Mỗi lần chạy dùng một seed lấy từ file formal. Lặp lại với ZIP từng seed còn lại.
@@ -65,7 +65,7 @@ Mặc định lưu tại `runs/supplementary_experiment/L05/seed_<n>/`. File com
 ## Kiểm thử
 
 ```bash
-python -m unittest -v supplementary_experiment.phan_tich_loi.level_05.test_relay
+python -m unittest -v supplementary_experiment.failure_analysis.level_05.test_relay
 ```
 
 Sáu kiểm thử bao gồm đối xứng vai trò, nhả nút sớm, chống lặp thưởng, mẫu số bằng 0, tính tương đương với môi trường gốc và hai lần smoke train 512 tick trong thư mục tạm. Kết quả smoke không phải kết quả thực nghiệm.

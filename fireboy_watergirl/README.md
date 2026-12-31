@@ -1,6 +1,6 @@
 # Fireboy & Watergirl
 
-[Thực nghiệm bổ sung](supplementary_experiment/) · [Phân tích lỗi L3–L7](supplementary_experiment/phan_tich_loi/) · [Thử nghiệm HProxy chưa chốt](supplementary_experiment/retrain_hproxy/)
+[Thực nghiệm bổ sung](supplementary_experiment/) · [Phân tích lỗi L3–L7](supplementary_experiment/failure_analysis/) · [Thử nghiệm HProxy chưa chốt](supplementary_experiment/retrain_hproxy/)
 
 [**Hiệu quả và khả năng phối hợp**](results/performance_analysis/performance_evaluation_report.md) · [Hai notebook và kết quả phân tích](results/performance_analysis/) · [Thời điểm hai nhân vật tới đích theo seed](results/performance_analysis/exit_diagnostics.csv)
 
