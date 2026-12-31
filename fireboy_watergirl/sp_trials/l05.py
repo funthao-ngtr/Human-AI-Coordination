@@ -1,6 +1,6 @@
 """Keep the two original L5 arms. relay also tracks the second approach."""
 
-from supplementary_experiment.level_05.relay import Relay, on_plate, ROLES
+from supplementary_experiment.phan_tich_loi.level_05.relay import Relay, on_plate, ROLES
 
 VARIANTS = (
     "baseline",
