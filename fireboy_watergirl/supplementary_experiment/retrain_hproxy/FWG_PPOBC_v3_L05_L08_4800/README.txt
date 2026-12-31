@@ -1,0 +1,1 @@
+PPO-BC, 4800 episodes. v1_vs_v3.csv uses archived HProxy-v1 and fresh HProxy-v3, pbc_bc is the unchanged BC control. sp_vs_ppobc_v3.csv uses archived SP-v3 counts for the same levels and seeds. ALL covers this part only. original_v1.gz contains all eight archived levels. Rates in by_level are fractions.

@@ -1,0 +1,19 @@
+{
+  "episodes": 4800,
+  "frozen": true,
+  "sha256": {
+    "README.txt": "ca6e61ae157f7cd7f2e7c0ab28eff1ea2971c8395326f747f2a1713c43138d95",
+    "cells.csv": "387c03e88f8607c2e714553172025e8f41ce1d5bf58c4172ec3651764e7e7f26",
+    "sp_vs_ppobc_v3.csv": "3fb507b3b68cf96085c2d781554a92b18fb9abda8fd7583efcc0770131eb9d4b",
+    "by_seed.csv": "c52cac3a74aacec6adb213f1bb379ab4094b27e227974c6961f538fb68294b6c",
+    "episodes.jsonl": "2d023a5d73f6638ae3c5821d0067ea548387b7fd59a502aa426f6801a322c663",
+    "v1_vs_v3.csv": "c6a01a05814f4536cd386922ba56b84414d6d7782ddb5debab560a003cbb96a3",
+    "run_pbc.py": "2bffdbec3150165f86894b888db4a163e4a6c0d728e03acd2891718856028550",
+    "by_level.csv": "14a33dc5a6e09be615ab41200930ac91cb7a2abee996ce18dc8a38321e073c69",
+    "original_v1.gz": "1af3fb253e433fb11f5da07ed68b1b51bd2a82a03220442716211959263fd9aa",
+    "manifest.json": "354fa8d5bb637ee40b7f509caac6db137e0795040b08cad9410009563a8264d1",
+    "by_role.csv": "fb67228facf2a20a1b25311a8ca686836940d1abff27fac1e0b1a353f2aad167",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "macro.csv": "7fc25416997f970d273c0af30eddc727546c7c275dfd42afd9770430d018259f"
+  }
+}

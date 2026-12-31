@@ -1,0 +1,20 @@
+{
+  "episodes": 4000,
+  "frozen": true,
+  "sha256": {
+    "README.txt": "b08831aa59c55b8c58a379b0385c0f4b2a26acd796b1c01029d58fce25584868",
+    "cells.csv": "ba681d0c44b361b05236a25841c25d25bed5c28a86acb2125ef8ab9d67192a30",
+    "sp_comparison.csv": "a404e7d7119e433de58fba73b6003c2c7a6762e20a5fea5b82d047f99fe937b8",
+    "run_sp.py": "597eb809cd86c0a4746c8adbb518667a8ba2f27efea72ce8b9a8be9722f9b40d",
+    "success_by_partner.png": "ac1084aff749aea198508b0388ed605423486c997b839608b7a84ec3105d9f49",
+    "by_seed.csv": "3168ae9d6de99901c4830b7faaa8d5cc2e9582d458c97332cd7438b55f407181",
+    "episodes.jsonl": "cad90e7b03e21ee00e0ac4af76866fe1622a9c63cb23af20413089d80f069a1d",
+    "v1_vs_v3.csv": "3ba6ad4a41db2e252c3e61939e2fe11177f1788ed570d90cd2f484fc8e493eef",
+    "by_level.csv": "9d92f5035f38ba67f6447b167474b17458dddc08b4bdf2e9625767697db22f28",
+    "original_v1.gz": "d6aa756524f99c307de992a543ab343c97f786a8c07a453f1b6f3e9f577fa2c6",
+    "manifest.json": "46395497dff6025fbfb1c3421cfaa27ccab91238c5f71c33dda915bb805cf1ef",
+    "by_role.csv": "5207bb39b868893323220be6e851f6cb854a7f592257745d0f1f194a6a0280a4",
+    "metrics_calculator.py": "c714ecbca5ceae8289c40119f0c06b94091697d2ca4e7ce368083db887419f50",
+    "macro.csv": "afd6a53d8327c4e87babf3dd6587116efb64857b33ad4baf6d0738a77d92776e"
+  }
+}
