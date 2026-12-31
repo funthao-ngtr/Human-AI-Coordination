@@ -150,7 +150,7 @@ def train(cfg, out, resume=False, stop=None):
         for p in (ROOT / d).rglob("*.py")
     ]
     files += [
-        ROOT / "supplementary_experiment/level_05/relay.py",
+        ROOT / "supplementary_experiment/phan_tich_loi/level_05/relay.py",
         ROOT / f"game/levels/level_{l:02}.json",
         ROOT / "game/rewards/reward_config.yaml",
     ]

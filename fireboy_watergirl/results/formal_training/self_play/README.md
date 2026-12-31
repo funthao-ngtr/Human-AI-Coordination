@@ -33,7 +33,7 @@ Mỗi mốc trên hình dùng 10 lượt kiểm tra, tách riêng với 100 lư�
 | [checkpoint_manifest.csv](checkpoint_manifest.csv) · [source_archives.csv](source_archives.csv) | SHA-256 của 288 checkpoint và 16 ZIP nguồn, kèm phiên bản môi trường chạy. |
 | [run_provenance.json](run_provenance.json) | Cấu hình chung, commit và SHA-256 từng tệp nguồn từ hồ sơ huấn luyện. |
 
-Đã đối chiếu log cập nhật, run ID, số mẫu PPO, SHA-256 checkpoint, digest trọng số cuối và số liệu từng lượt. Giữ nguyên trạng thái gốc `COMPLETE_REVIEW_REQUIRED`. [Gói đầu vào](../../../coordination_evaluation/inputs/) chứa checkpoint cuối và log cập nhật. ZIP huấn luyện đầy đủ lưu ngoài Git. Kết quả này tách riêng với [pilot](../../../experiments/method_transfer/) và [thí nghiệm bổ sung L05](../../../supplementary_experiment/level_05/).
+Đã đối chiếu log cập nhật, run ID, số mẫu PPO, SHA-256 checkpoint, digest trọng số cuối và số liệu từng lượt. Giữ nguyên trạng thái gốc `COMPLETE_REVIEW_REQUIRED`. [Gói đầu vào](../../../coordination_evaluation/inputs/) chứa checkpoint cuối và log cập nhật. ZIP huấn luyện đầy đủ lưu ngoài Git. Kết quả này tách riêng với [pilot](../../../experiments/method_transfer/) và [thí nghiệm bổ sung L05](../../../supplementary_experiment/phan_tich_loi/level_05/).
 
 ## Đánh giá phối hợp
 
